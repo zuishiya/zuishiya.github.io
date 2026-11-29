@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="author" content="醉食 QQ 2180586028" />
-<meta name="version" content="0.3y" />
+<meta name="version" content="0.3z" />
 <title>跑团战术地图</title>
 <style>
 [hidden]{display:none!important}
@@ -309,7 +309,12 @@ body.player #panel .tk-row,body.player #panel .init-row{pointer-events:none}
   .tools button{width:29px;height:29px}
   .hdr-group button{padding:4px 5px}
 }
-.float-panel{position:fixed;z-index:60;right:18px;top:86px;width:300px;max-height:70vh;display:flex;flex-direction:column;background:#0d131d;border:1px solid #2a3547;border-radius:14px;box-shadow:0 18px 50px #000a;overflow:hidden}
+.sec-head h3{cursor:grab}
+.sec-head h3:active{cursor:grabbing}
+.float-panel.docking{transition:left .16s ease,top .16s ease,opacity .16s ease}
+.float-panel.snap-hint{outline:2px solid #5aa9ff;outline-offset:2px;box-shadow:0 0 0 6px #5aa9ff22,0 18px 50px #000a}
+.float-placeholder{margin:8px 0;padding:10px;border:1px dashed #2c3b53;border-radius:8px;color:#71809a;font-size:12px;text-align:center}
+.float-panel{position:fixed;z-index:60;right:18px;top:86px;width:min(300px,calc(100vw - 16px));max-height:70vh;display:flex;flex-direction:column;background:#0d131d;border:1px solid #2a3547;border-radius:14px;box-shadow:0 18px 50px #000a;overflow:hidden}
 .float-panel[hidden]{display:none!important}
 .fp-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#131b28;cursor:move;user-select:none;border-bottom:1px solid #ffffff10}
 .fp-head b{font-size:13px;letter-spacing:.5px}
@@ -551,7 +556,7 @@ body.player #panel .tk-row,body.player #panel .init-row{pointer-events:none}
       <li><b>Shift+点击</b>棋子可多选：整组一起拖动，<b>Delete</b> 删除整组；再 Shift 点一次取消某个</li>
       <li>选中棋子在「小队」填同一个队名（或面板上方「小队」输入框 + 编组）：同队玩家<b>共享视野</b>；范围区「填充」滑杆调颜色浓度</li>
       <li>顶部 <b>⚙</b> 打开设置：网格显示、自动适配、战争迷雾、先攻锁、默认加入身份（玩家/观众）、范围判定、范围填充、导入导出、清空本机缓存</li>
-      <li>棋子、先攻标题右边的 <b>⇱</b> 可把列表拉成浮窗放在地图旁边；拖动标题移动，点 × 收回原位</li>
+      <li>棋子、先攻<b>直接拖标题</b>就能拉成浮窗（也可以点 <b>⇱</b>）；浮窗可同时开多个，拖动标题移动，<b>拖回右侧面板会自动停靠</b>，点 × 也一样</li>
       <li>联机时主持人点顶部「成员」打开玩家列表：看在线/离线、给玩家绑定棋子、移出房间；玩家加入时可选择「观众」，观众看全图、也能自己画出本机测量</li>
       <li>先攻区会显示「当前行动」并给棋子套金色圈；点先攻行的 ▶ 可切换行动者，「结束回合」轮到下一位；锁定开启时玩家只能动自己的且轮到时才能改 HP</li>
       <li>选择工具下直接拖动棋子；按住 <kbd>Alt</kbd> 拖动可临时不吸附网格</li>
@@ -628,11 +633,7 @@ body.player #panel .tk-row,body.player #panel .init-row{pointer-events:none}
     <div class="modal-foot"><span class="credit">醉食版跑团战斗地图 · QQ 2180586028</span><button id="setClose">关闭</button></div>
   </div>
 </div>
-<div class="float-panel" id="listFloat" hidden>
-  <div class="fp-head" id="listFloatHead"><b id="listFloatTitle">列表</b><button id="listFloatClose" title="收回面板">×</button></div>
-  <div class="fp-body" id="listFloatBody"></div>
-  <div class="fp-foot"><span>可拖动标题移动</span><button id="listFloatAction" class="mini">＋ 添加</button></div>
-</div>
+
 <div class="float-panel" id="playersPanel" hidden>
   <div class="fp-head" id="playersPanelHead"><b>玩家列表</b><button id="playersClose" title="关闭">×</button></div>
   <div class="fp-body" id="playersList"></div>
@@ -894,7 +895,9 @@ function render() {
 
   const sorted = S.tokens.filter(t => S.net.role !== 'player' || !t.hidden)
     .slice().sort((x, y) => (isSel('token', y.id) ? 1 : 0) - (isSel('token', x.id) ? 1 : 0));
+  LABELS = [];
   for (const t of sorted) drawToken(t, isSel('token', t.id) || (S.group || []).includes(t.id));
+  drawNameLabels();
   drawActiveTurn();
 
   drawFog();
@@ -1602,8 +1605,42 @@ function drawToken(t, selected) {
     ctx.strokeRect(p.x - bw / 2, by2, bw, bh);
     tagY = by2 + bh + 13;
   }
-  if (r >= 5) tag(t.name || '未命名', p.x, tagY, '#e9f1ff');
+  if (r >= 5) LABELS.push({ x: p.x, y: tagY, anchor: p.y + r + 3,
+    text: t.name || '未命名', priority: selected ? 3 : 1, id: t.id });
   ctx.restore();
+}
+let LABELS = [];
+let LAST_LABELS = [];
+function drawNameLabels() {
+  const items = LABELS.slice().sort((a, b) => (b.priority - a.priority) || (a.y - b.y) || (a.x - b.x));
+  LABELS = [];
+  const placed = [];
+  ctx.save();
+  ctx.font = '600 11px ' + FONT;
+  const gap = 3, h = 19;
+  for (const it of items) {
+    const w = ctx.measureText(it.text).width + 14;
+    const tries = [it.y, it.y + 22, it.y + 44, it.y + 66, it.y + 88, it.y - 22, it.y - 44, it.y - 66];
+    let box = null;
+    for (const cy of tries) {
+      if (cy - h / 2 < 4 || cy + h / 2 > H - 4) continue;
+      const cand = { x: Math.max(4, Math.min(W - w - 4, it.x - w / 2)), y: cy - h / 2, w, h };
+      const hit = placed.some(q => cand.x < q.x + q.w + gap && cand.x + cand.w + gap > q.x &&
+                                  cand.y < q.y + q.h + gap && cand.y + cand.h + gap > q.y);
+      if (!hit) { box = cand; break; }
+    }
+    if (!box) continue;
+    placed.push(box);
+    const cx = box.x + w / 2, cy = box.y + h / 2;
+    if (Math.abs(cy - it.y) > 2) {
+      ctx.strokeStyle = 'rgba(220,235,255,.32)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(it.x, it.anchor); ctx.lineTo(cx, box.y); ctx.stroke();
+    }
+    tag(it.text, cx, cy, '#e9f1ff');
+  }
+  ctx.restore();
+  LAST_LABELS = placed;
 }
 
 /* ---------------- 战争迷雾 ---------------- */
@@ -4601,32 +4638,151 @@ function netApplyState(st, mapSrc, mapName) {
   syncRotInput(); syncGridInputs(); renderPanel(); renderFog(); updateEmpty(); draw();
 }
 
-const FloatList = { which: '', home: null, next: null, node: null };
-function toggleListFloat(which) {
-  if (FloatList.which) {
-    const same = FloatList.which === which;
-    closeListFloat();
-    if (same) return;
-  }
-  const map = { tokens: ['tokenList', '棋子列表'], init: ['initList', '先攻列表'] };
-  const conf = map[which]; if (!conf) return;
-  const node = $('#' + conf[0]); if (!node) return;
-  FloatList.which = which; FloatList.node = node; FloatList.home = node.parentNode; FloatList.next = node.nextSibling;
-  $('#listFloatTitle').textContent = conf[1];
-  $('#listFloatBody').appendChild(node);
-  const panel = $('#listFloat'); panel.hidden = false;
-  panel.style.left = '16px';
-  panel.style.top = '120px';
-  const act = $('#listFloatAction');
-  if (act) act.textContent = which === 'init' ? '＋ 加入先攻' : '＋ 添加棋子';
-  if (which === 'init') renderInit(); else renderTokens();
+const FLOATS = {};
+let FLOAT_Z = 70;
+const FLOAT_DEFS = {
+  tokens: { title: '棋子列表', list: '#tokenList', add: '#btnAddToken', btn: '#btnTokensFloat', drag: '把棋子列表单独拉出来' },
+  init:   { title: '先攻列表', list: '#initList',  add: '#btnInitAdd',  btn: '#btnInitFloat',  drag: '把先攻列表单独拉出来' },
+};
+function floatEl(kind) { return document.getElementById('float-' + kind); }
+function floatPanel(kind) {
+  let panel = floatEl(kind);
+  if (panel) return panel;
+  const def = FLOAT_DEFS[kind];
+  panel = document.createElement('div');
+  panel.className = 'float-panel';
+  panel.id = 'float-' + kind;
+  panel.hidden = true;
+  panel.innerHTML =
+    '<div class="fp-head"><b>' + def.title + '</b><button class="fp-close" title="收回原位">×</button></div>' +
+    '<div class="fp-body"></div>' +
+    '<div class="fp-foot"><span>拖动标题移动 · 拖回右侧面板自动停靠</span><button class="mini fp-add">＋ 添加</button></div>';
+  document.body.appendChild(panel);
+  panel.querySelector('.fp-close').addEventListener('click', () => dockList(kind));
+  panel.querySelector('.fp-add').addEventListener('click', () => { const b = $(def.add); if (b) b.click(); });
+  makePanelDraggable(panel, panel.querySelector('.fp-head'), {
+    onMove: (p, e) => p.classList.toggle('snap-hint', nearDock(p, e)),
+    onDrop: (p, e) => {
+      p.classList.remove('snap-hint');
+      if (nearDock(p, e)) snapDock(kind); else clampFloat(p);
+    },
+  });
+  return panel;
 }
-function closeListFloat() {
-  if (!FloatList.which) return;
-  const node = FloatList.node;
-  if (node && FloatList.home) FloatList.home.insertBefore(node, FloatList.next);
-  FloatList.which = ''; FloatList.node = null; FloatList.home = null; FloatList.next = null;
-  $('#listFloat').hidden = true;
+function placeFloat(panel, x, y) {
+  const w = panel.offsetWidth || 300;
+  const h = Math.min(panel.offsetHeight || 300, innerHeight - 40);
+  panel.style.left = Math.max(8, Math.min(innerWidth - w - 8, x == null ? 16 : x - 40)) + 'px';
+  panel.style.top = Math.max(56, Math.min(innerHeight - Math.min(h, innerHeight - 80) - 8, y == null ? 120 : y - 18)) + 'px';
+  panel.style.right = 'auto';
+}
+function clampFloat(panel) {
+  const w = panel.offsetWidth || 300, h = Math.min(panel.offsetHeight || 300, innerHeight - 40);
+  panel.style.left = Math.max(8, Math.min(innerWidth - w - 8, parseFloat(panel.style.left) || 16)) + 'px';
+  panel.style.top = Math.max(56, Math.min(innerHeight - Math.min(h, innerHeight - 80) - 8, parseFloat(panel.style.top) || 120)) + 'px';
+  panel.style.right = 'auto';
+}
+function nearDock(panel, e) {
+  const sb = $('#panel').getBoundingClientRect();
+  if (!sb.width) return false;
+  const r = panel.getBoundingClientRect();
+  const x = e ? e.clientX : r.left + r.width / 2;
+  return x >= sb.left - 70 || r.right >= sb.left + 30;
+}
+function renderFloatHint(kind) {
+  const sec = document.querySelector('.sec[data-sec="' + kind + '"]');
+  if (!sec) return;
+  let ph = sec.querySelector('.float-placeholder');
+  if (FLOATS[kind]) {
+    if (!ph) {
+      ph = document.createElement('div');
+      ph.className = 'float-placeholder';
+      ph.textContent = '列表已拉出 · 拖回这里停靠';
+      const head = sec.querySelector('.sec-head');
+      sec.insertBefore(ph, head ? head.nextSibling : sec.firstChild);
+    }
+  } else if (ph) ph.remove();
+}
+function floatList(kind, x, y) {
+  if (FLOATS[kind]) return FLOATS[kind].panel;
+  const def = FLOAT_DEFS[kind]; if (!def) return null;
+  const node = $(def.list); if (!node) return null;
+  const panel = floatPanel(kind);
+  FLOATS[kind] = { panel, node, home: node.parentNode, next: node.nextSibling };
+  panel.querySelector('.fp-body').appendChild(node);
+  panel.hidden = false;
+  placeFloat(panel, x, y);
+  panel.style.zIndex = ++FLOAT_Z;
+  const btn = $(def.btn); if (btn) { btn.textContent = '⇲'; btn.title = '收回列表'; }
+  if (kind === 'init') renderInit(); else renderTokens();
+  renderFloatHint(kind);
+  return panel;
+}
+function dockList(kind) {
+  const f = FLOATS[kind]; if (!f) return;
+  const node = f.node;
+  if (f.next && f.next.parentNode === f.home) f.home.insertBefore(node, f.next);
+  else f.home.appendChild(node);
+  f.panel.hidden = true;
+  delete FLOATS[kind];
+  const def = FLOAT_DEFS[kind];
+  const btn = $(def.btn); if (btn) { btn.textContent = '⇱'; btn.title = def.drag; }
+  if (kind === 'init') renderInit(); else renderTokens();
+  renderFloatHint(kind);
+}
+function snapDock(kind) {
+  const f = FLOATS[kind]; if (!f) return;
+  const sb = $('#panel').getBoundingClientRect();
+  const p = f.panel;
+  p.classList.add('docking');
+  p.style.left = Math.max(8, sb.left + 18) + 'px';
+  p.style.top = Math.max(64, Math.min(innerHeight - 120, sb.top + 50)) + 'px';
+  p.style.opacity = '0';
+  setTimeout(() => { p.classList.remove('docking'); p.style.opacity = ''; dockList(kind); }, 180);
+}
+function toggleListFloat(kind) {
+  if (FLOATS[kind]) { dockList(kind); return; }
+  const def = FLOAT_DEFS[kind]; if (!def) return;
+  const sb = $('#panel').getBoundingClientRect();
+  const other = Object.keys(FLOATS).length;
+  // 第一个浮窗贴在侧栏左边，第二个放左侧，避免两个窗口叠在一起
+  const left = other ? 16 : Math.max(16, sb.left - 330);
+  const top = other ? 120 : 140;
+  floatList(kind, left + 40, top + 18);
+}
+function bindDockDrag(kind, h) {
+  let sx = 0, sy = 0, on = false, dragging = false;
+  h.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,input,a,select')) return;
+    on = true; dragging = false; sx = e.clientX; sy = e.clientY;
+    try { h.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  h.addEventListener('pointermove', e => {
+    if (!on) return;
+    if (!dragging) {
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) < 7) return;
+      dragging = true;
+      if (!FLOATS[kind] && !floatList(kind, e.clientX, e.clientY)) { on = false; return; }
+    }
+    const f = FLOATS[kind]; if (!f) return;
+    f.panel.style.left = Math.max(8, Math.min(innerWidth - (f.panel.offsetWidth || 300) - 8, e.clientX - 40)) + 'px';
+    f.panel.style.top = Math.max(56, Math.min(innerHeight - 80, e.clientY - 18)) + 'px';
+    f.panel.classList.toggle('snap-hint', nearDock(f.panel, e));
+  });
+  function end(e) {
+    if (!on) return;
+    on = false;
+    if (!dragging) return;
+    dragging = false;
+    h.dataset.skipClick = String(Date.now());
+    const f = FLOATS[kind];
+    if (f) {
+      f.panel.classList.remove('snap-hint');
+      if (nearDock(f.panel, e)) snapDock(kind);
+    }
+  }
+  h.addEventListener('pointerup', end);
+  h.addEventListener('pointercancel', end);
 }
 function renderPlayersPanel() {
   const panel = $('#playersPanel'), list = $('#playersList'); if (!panel || !list) return;
@@ -4671,22 +4827,35 @@ function togglePlayersPanel() {
     renderPlayersPanel();
   } else panel.hidden = true;
 }
-function makePanelDraggable(panel, handle) {
+function makePanelDraggable(panel, handle, opts) {
   if (!panel || !handle) return;
-  let sx = 0, sy = 0, ox = 0, oy = 0, on = false;
+  opts = opts || {};
+  let sx = 0, sy = 0, ox = 0, oy = 0, on = false, moved = false;
   handle.addEventListener('pointerdown', e => {
-    if (e.target.closest('button')) return;
-    on = true; sx = e.clientX; sy = e.clientY;
+    if (e.target.closest('button,input,select,a')) return;
+    on = true; moved = false; sx = e.clientX; sy = e.clientY;
     const r = panel.getBoundingClientRect(); ox = r.left; oy = r.top;
-    handle.setPointerCapture(e.pointerId);
+    panel.style.zIndex = ++FLOAT_Z;
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
   });
   handle.addEventListener('pointermove', e => {
     if (!on) return;
-    panel.style.left = Math.max(0, ox + e.clientX - sx) + 'px';
-    panel.style.top = Math.max(0, oy + e.clientY - sy) + 'px';
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    moved = true;
+    panel.style.left = Math.max(0, Math.min(innerWidth - 80, ox + dx)) + 'px';
+    panel.style.top = Math.max(0, Math.min(innerHeight - 40, oy + dy)) + 'px';
     panel.style.right = 'auto';
+    if (opts.onMove) opts.onMove(panel, e);
   });
-  handle.addEventListener('pointerup', () => { on = false; });
+  function end(e) {
+    if (!on) return;
+    on = false;
+    if (opts.onDrop && moved) opts.onDrop(panel, e);
+    moved = false;
+  }
+  handle.addEventListener('pointerup', end);
+  handle.addEventListener('pointercancel', end);
 }
 function netReceive(msg) {
   if (!msg || msg.from === S.net.pid) return;
@@ -5092,12 +5261,6 @@ function bindUI() {
   const bp = $('#btnPlayers'); if (bp) bp.addEventListener('click', togglePlayersPanel);
   const tf = $('#btnTokensFloat'); if (tf) tf.addEventListener('click', () => toggleListFloat('tokens'));
   const inf = $('#btnInitFloat'); if (inf) inf.addEventListener('click', () => toggleListFloat('init'));
-  const lc = $('#listFloatClose'); if (lc) lc.addEventListener('click', closeListFloat);
-  const la = $('#listFloatAction'); if (la) la.addEventListener('click', () => {
-    if (FloatList.which === 'init') $('#btnInitAdd').click();
-    else if (FloatList.which === 'tokens') $('#btnAddToken').click();
-  });
-  makePanelDraggable($('#listFloat'), $('#listFloatHead'));
   const pc = $('#playersClose'); if (pc) pc.addEventListener('click', () => { $('#playersPanel').hidden = true; });
   const pw = $('#btnPlayersWho'); if (pw) pw.addEventListener('click', () => { netSend('who', {}); renderPlayersPanel(); });
   makePanelDraggable($('#playersPanel'), $('#playersPanelHead'));
@@ -5426,10 +5589,12 @@ function bindUI() {
     const h = sec.querySelector('h3');
     if (!h) return;
     h.addEventListener('click', () => {
+      if (h.dataset.skipClick && Date.now() - Number(h.dataset.skipClick) < 450) return;
       S.ui.collapsed[sec.dataset.sec] = !sec.classList.contains('collapsed');
       applyCollapsed();
       autosave();
     });
+    if (sec.dataset.sec === 'tokens' || sec.dataset.sec === 'init') bindDockDrag(sec.dataset.sec, h);
   });
   applyCollapsed();
 }
@@ -5564,7 +5729,7 @@ function init() {
 
 { const vt = document.getElementById('verTag'); const mv = document.querySelector('meta[name="version"]'); if (vt && mv) vt.textContent = 'v' + mv.content; }
 window.__TRPG = S;
-window.__TRPG_API = { tokensInArea, hitNames, addLog, undo, redo, pushHistory, gridCellForImage, renderPanel, visionPolygon, wallSegs, raySegT, losBlocked, wallAt, netPublish, netFullFor, netState, bindPlayer, netMapData, netPlayers: () => Array.from(NET.players.entries()),
+window.__TRPG_API = { tokensInArea, hitNames, labelRects: () => LAST_LABELS, addLog, undo, redo, pushHistory, gridCellForImage, renderPanel, visionPolygon, wallSegs, raySegT, losBlocked, wallAt, netPublish, netFullFor, netState, bindPlayer, netMapData, netPlayers: () => Array.from(NET.players.entries()),
   netDrop: () => { NET.suppressClose = false; if (NET.ws) NET.ws.close(); },
   netSession: () => netLoadSession() };
 init();
