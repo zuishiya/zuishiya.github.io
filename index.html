@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="author" content="醉食 QQ 2180586028" />
-<meta name="version" content="0.3x" />
+<meta name="version" content="0.3y" />
 <title>跑团战术地图</title>
 <style>
 [hidden]{display:none!important}
@@ -600,7 +600,7 @@ body.player #panel .tk-row,body.player #panel .init-row{pointer-events:none}
       <li><kbd>V</kbd> 选择 · <kbd>T</kbd> 棋子 · <kbd>C</kbd> 圆 · <kbd>F</kbd> 扇形 · <kbd>M</kbd> 测距 · <kbd>G</kbd> 网格</li>
       <li><kbd>Delete</kbd> 删除选中 · <kbd>Esc</kbd> 取消 / 回到选择</li>
     </ul>
-    <div class="modal-foot"><span class="credit">作者：<b>醉食</b> · QQ 2180586028 · v0.3s</span><span style="flex:1"></span><button id="modalTour" class="ghost">新手教程</button><button id="modalClose">知道了</button></div>
+    <div class="modal-foot"><span class="credit">作者：<b>醉食</b> · QQ 2180586028 · <span id="verTag">v0.3x</span></span><span style="flex:1"></span><button id="modalTour" class="ghost">新手教程</button><button id="modalClose">知道了</button></div>
   </div>
 </div>
 
@@ -1647,6 +1647,7 @@ function visionPolygon(cx, cy, R) {
     const dx = Math.cos(a), dy = Math.sin(a);
     let t = R;
     for (const w of S.walls) {
+      if (w.door) continue;
       for (const s of wallSegs(w)) {
         const tt = raySegT(cx, cy, dx, dy, s[0], s[1], s[2], s[3]);
         if (tt < t) t = tt;
@@ -2019,6 +2020,9 @@ function select(sel) {
 function deleteSelected() {
   const sel = S.selected;
   if (!sel) return;
+  if (S.net.role === 'player' || S.net.role === 'audience') {
+    if (sel.type !== 'local') { toast('只能删除自己的本机测量'); return; }
+  }
   if (sel.type === 'token') {
     const ids = (S.group && S.group.length) ? S.group.slice() : [sel.id];
     S.tokens = S.tokens.filter(t => !ids.includes(t.id));
@@ -2601,7 +2605,7 @@ function buildPlayerEditor(box, t) {
     if (isFinite(xv)) nx = xv * S.grid.ppm;
     if (isFinite(yv)) ny = yv * S.grid.ppm;
     const ox = t.x, oy = t.y;
-    if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t); return; }
+    if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t, true); return; }
     logMove(t, ox, oy);
     netSend('move', { id: t.id, x: t.x, y: t.y });
     draw(); autosave(); syncTokenPos(t); pushHistory();
@@ -2621,7 +2625,7 @@ function buildPlayerEditor(box, t) {
     let nx = t.x + wx * step * k * S.grid.ppm;
     let ny = t.y + wy * step * k * S.grid.ppm;
     if (S.grid.snap) { const sp = snapPoint(nx, ny); nx = sp.x; ny = sp.y; }
-    if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t); return; }
+    if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t, true); return; }
     logMove(t, ox, oy);
     netSend('move', { id: t.id, x: t.x, y: t.y });
     draw(); autosave(); syncTokenPos(t); pushHistory();
@@ -2704,7 +2708,7 @@ function buildEditor() {
     if (isFinite(xv)) nx = xv * S.grid.ppm;
     if (isFinite(yv)) ny = yv * S.grid.ppm;
     const ox = t.x, oy = t.y;
-    if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t); return; }
+    if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t, true); return; }
     logMove(t, ox, oy);
     if (S.net.role === 'player') netSend('move', { id: t.id, x: t.x, y: t.y });
     draw(); autosave(); syncTokenPos(t); pushHistory();
@@ -2726,7 +2730,7 @@ function buildEditor() {
       const sp = snapPoint(nx, ny);
       nx = sp.x; ny = sp.y;
     }
-    if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t); return; }
+    if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t, true); return; }
     if (S.net.role === 'player') netSend('move', { id: t.id, x: t.x, y: t.y });
     draw(); autosave(); syncTokenPos(t); pushHistory();
   }));
@@ -2735,13 +2739,13 @@ function buildEditor() {
   $('#tkDel').addEventListener('click', deleteSelected);
 }
 
-function syncTokenPos(t) {
+function syncTokenPos(t, force) {
   if (!t) return;
   const x = document.getElementById('tkX'), y = document.getElementById('tkY');
   if (!x || !y) return;
   const ppm = S.grid.ppm;
-  if (document.activeElement !== x) x.value = (t.x / ppm).toFixed(1);
-  if (document.activeElement !== y) y.value = (t.y / ppm).toFixed(1);
+  if (force || document.activeElement !== x) x.value = (t.x / ppm).toFixed(1);
+  if (force || document.activeElement !== y) y.value = (t.y / ppm).toFixed(1);
 }
 function syncSelectedPos() {
   if (!S.selected || S.selected.type !== 'token') return;
@@ -3490,6 +3494,7 @@ function exportScene() {
     wallT: S.wallT,
     init: S.init,
     settings: S.settings,
+    log: S.log,
     rot: Math.round(((S.view.rot || 0) * 180 / Math.PI) * 100) / 100,
   };
   const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
@@ -4509,8 +4514,8 @@ function netState() {
 let netPublishT = null;
 function netStateFor(pid) {
   const st = netState();
-  if (pid) st.tokens = st.tokens.filter(t => !t.hidden || t.owner === pid);
-  else st.tokens = st.tokens.filter(t => !t.hidden);
+  // 主持人的隐藏棋子不进入任何玩家快照（广播只有一条 topic，客户端过滤不可信）
+  st.tokens = st.tokens.filter(t => !t.hidden);
   st.settings = { initLock: !!S.settings.initLock };
   return st;
 }
@@ -5475,7 +5480,7 @@ function bindKeys() {
         if (S.grid.snap) { const sp = snapPoint(nx, ny); nx = sp.x; ny = sp.y; }
         if (!canActWithToken(t)) { toast('还没轮到你行动'); return; }
         const ox = t.x, oy = t.y;
-        if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t); return; }
+        if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t, true); return; }
         logMove(t, ox, oy);
         if (S.net.role === 'player') netSend('move', { id: t.id, x: t.x, y: t.y });
         syncTokenPos(t); draw(); autosave(); pushHistory();
@@ -5557,6 +5562,7 @@ function init() {
   }
 }
 
+{ const vt = document.getElementById('verTag'); const mv = document.querySelector('meta[name="version"]'); if (vt && mv) vt.textContent = 'v' + mv.content; }
 window.__TRPG = S;
 window.__TRPG_API = { tokensInArea, hitNames, addLog, undo, redo, pushHistory, gridCellForImage, renderPanel, visionPolygon, wallSegs, raySegT, losBlocked, wallAt, netPublish, netFullFor, netState, bindPlayer, netMapData, netPlayers: () => Array.from(NET.players.entries()),
   netDrop: () => { NET.suppressClose = false; if (NET.ws) NET.ws.close(); },
