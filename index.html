@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f131a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="author" content="醉食 QQ 2180586028" />
-<meta name="version" content="0.4a" />
+<meta name="version" content="0.4b" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpolygon points='32 10 52 21 52 43 32 54 12 43 12 21' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M32 10v44M12 21l20 11 20-11M12 43l20-11 20 11' fill='none' stroke='%23fff' stroke-width='2.5' opacity='.75'/%3E%3C/svg%3E" />
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E8%B7%91%E5%9B%A2%E6%88%98%E6%9C%AF%E5%9C%B0%E5%9B%BE%22%2C%22short_name%22%3A%22%E8%B7%91%E5%9B%A2%E5%9C%B0%E5%9B%BE%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a0d12%22%2C%22theme_color%22%3A%22%230f131a%22%7D" />
 <title>跑团战术地图</title>
 <style>
 [hidden]{display:none!important}
@@ -402,6 +408,10 @@ body.player #panel .tk-row,body.player #panel .init-row{pointer-events:none}
 .hp-quick button.dmg{color:#ff9bb0}
 .hp-quick button.heal{color:#86efac}
 #avaModal{position:fixed;inset:0;background:#05070be0;backdrop-filter:blur(4px);display:grid;place-items:center;z-index:130;padding:20px}
+#dlgModal{position:fixed;inset:0;background:#05070be0;backdrop-filter:blur(4px);display:grid;place-items:center;z-index:150;padding:20px}
+#dlgModal .modal-card{width:min(380px,100%);padding:18px 20px}
+#dlgMsg{color:#b9c8dd;font-size:13px;line-height:1.7;margin:6px 0 12px}
+#dlgInput{width:100%;margin-bottom:4px}
 #avaModal .modal-card{width:min(380px,100%);padding:18px 20px}
 .ava-stage{
   position:relative;width:240px;height:240px;margin:10px auto 12px;border-radius:14px;overflow:hidden;
@@ -570,6 +580,7 @@ body.player #panel .tk-row,body.player #panel .init-row{pointer-events:none}
         <div class="row"><label class="check"><input type="checkbox" id="boundsOn" checked> 限制棋子在地图边界内</label></div>
         <div class="row"><button id="btnBounds" class="grow">设置地图边界</button><button id="btnBoundsClear" class="mini">重置</button></div>
         <div class="hint-row" id="boundsInfo"></div>
+        <div class="row" id="propEditRow" hidden><span class="lbl">大小</span><input id="propSize" type="number" min="0.2" max="20" step="0.1" style="width:62px"><span>格</span><span class="lbl">旋转</span><input id="propRot" type="number" min="-180" max="180" step="15" style="width:62px"><span>°</span></div>
         <div class="hint-row" id="sceneSel"></div>
       </section>
 
@@ -745,6 +756,15 @@ body.player #panel .tk-row,body.player #panel .init-row{pointer-events:none}
     </div>
     <div class="row"><span class="lbl">缩放</span><input id="avaZoom" type="range" min="1" max="3" step="0.05" value="1" class="grow"><span class="lbl tag" id="avaZoomVal">1.0×</span></div>
     <div class="modal-foot"><button id="avaCancel" class="ghost">取消</button><span style="flex:1"></span><button id="avaOk" style="background:#2f6fe0;border-color:#5b93ff;color:#fff">应用头像</button></div>
+  </div>
+</div>
+
+<div class="modal" id="dlgModal" hidden>
+  <div class="modal-card">
+    <h3 id="dlgTitle" style="margin:0 0 4px">确认</h3>
+    <div id="dlgMsg"></div>
+    <input id="dlgInput" type="text" hidden>
+    <div class="modal-foot"><button id="dlgCancel" class="ghost">取消</button><span style="flex:1"></span><button id="dlgOk" style="background:#2f6fe0;border-color:#5b93ff;color:#fff">确定</button></div>
   </div>
 </div>
 <script>
@@ -951,6 +971,67 @@ function toast(msg) {
   setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 2400);
 }
 
+/* ---------------- 暗黑内联弹窗（替代原生 confirm / prompt） ---------------- */
+let _dlgResolve = null;
+function closeDlg(val) {
+  const m = $('#dlgModal');
+  if (m) m.hidden = true;
+  if (_dlgResolve) { const r = _dlgResolve; _dlgResolve = null; r(val); }
+}
+function openDlg(opts) {
+  if (_dlgResolve) closeDlg(opts.mode === 'prompt' ? null : false);
+  const m = $('#dlgModal'), t = $('#dlgTitle'), msg = $('#dlgMsg'), inp = $('#dlgInput');
+  if (!m) return Promise.resolve(opts.mode === 'prompt' ? (opts.def || '') : true);
+  t.textContent = opts.title || '确认';
+  msg.textContent = opts.msg || '';
+  if (opts.mode === 'prompt') {
+    inp.hidden = false;
+    inp.value = opts.def || '';
+    setTimeout(() => { inp.focus(); inp.select(); }, 20);
+  } else {
+    inp.hidden = true;
+    setTimeout(() => { $('#dlgOk')?.focus(); }, 20);
+  }
+  m.hidden = false;
+  return new Promise(res => { _dlgResolve = res; });
+}
+function uiConfirm(msg, title) { return openDlg({ mode: 'confirm', title: title || '确认操作', msg }); }
+function uiPrompt(msg, def, title) { return openDlg({ mode: 'prompt', title: title || '请输入', msg, def }); }
+
+/* ---------------- 地图 Ping 信号 ---------------- */
+const PINGS = [];
+function triggerPing(wx, wy, who, color, remote) {
+  if (!isFinite(wx) || !isFinite(wy)) return;
+  PINGS.push({ x: wx, y: wy, t0: performance.now(), color: color || '#4dc8ff', who: who || '' });
+  if (PINGS.length > 12) PINGS.shift();
+  if (!remote && S.net.connected) netSend('ping', { x: wx, y: wy, color: color || '#4dc8ff' });
+  draw();
+}
+function drawPings() {
+  if (!PINGS.length) return;
+  const now = performance.now(), dur = 2000;
+  for (let i = PINGS.length - 1; i >= 0; i--) {
+    const pg = PINGS[i], age = now - pg.t0;
+    if (age >= dur) { PINGS.splice(i, 1); continue; }
+    const k = age / dur;
+    const p = w2s(pg.x, pg.y);
+    const r1 = 10 + k * 68, r2 = 6 + ((k * 1.4) % 1) * 52;
+    const a1 = Math.max(0, 1 - k), a2 = Math.max(0, 1 - ((k * 1.4) % 1)) * .75;
+    ctx.save();
+    ctx.strokeStyle = hexA(pg.color, a1); ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r1, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = hexA(pg.color, a2); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r2, 0, TAU); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(p.x - 8, p.y); ctx.lineTo(p.x + 8, p.y);
+    ctx.moveTo(p.x, p.y - 8); ctx.lineTo(p.x, p.y + 8);
+    ctx.strokeStyle = hexA(pg.color, a1); ctx.lineWidth = 1.6; ctx.stroke();
+    if (pg.who && a1 > .15) tag(pg.who, p.x, p.y - 18, hexA(pg.color, Math.min(1, a1 * 1.2)));
+    ctx.restore();
+  }
+  if (PINGS.length) draw();
+}
+
 /* 图片缓存：按 dataURL 键，带 LRU 上限 */
 const imgCache = new Map();
 function imgOf(src) {
@@ -1053,6 +1134,7 @@ function render() {
 
   drawDraftSnaps();
   drawTokenDrag();
+  drawPings();
   updateHud();
 }
 
@@ -1462,7 +1544,11 @@ function addWall(x1, y1, x2, y2, opts) {
 function duplicateProp(p) {
   if (!p) return null;
   const c = addProp(p.x + cellWorld() * .8, p.y + cellWorld() * .8, p.kind, { size: p.size, noSnap: true });
-  if (c && p.kind === 'custom') { c.imgSrc = p.imgSrc; c.name = p.name; c.aspect = p.aspect; }
+  if (c) {
+    if (p.rot) c.rot = p.rot;
+    if (p.kind === 'custom') { c.imgSrc = p.imgSrc; c.name = p.name; c.aspect = p.aspect; }
+    draw(); autosave();
+  }
   return c;
 }
 function rrect(g, x, y, w, h, r) {
@@ -1589,12 +1675,19 @@ function drawProps() {
   ctx.translate(S.view.tx, S.view.ty); ctx.rotate(viewRot()); ctx.scale(k, k);
   for (const p of S.props) {
     ctx.save(); ctx.translate(p.x, p.y);
+    if (p.rot) ctx.rotate(p.rot);
     drawPropShape(ctx, p);
     if (isSel('prop', p.id)) {
+      const hr = propWorldSize(p) * .6;
       ctx.setLineDash([5 / k, 4 / k]);
       ctx.lineWidth = 2 / k; ctx.strokeStyle = '#ffd166';
-      ctx.beginPath(); ctx.arc(0, 0, propWorldSize(p) * .6, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, hr, 0, TAU); ctx.stroke();
       ctx.setLineDash([]);
+      const hy = -(hr + Math.max(10 / k, 12 / k));
+      ctx.beginPath(); ctx.moveTo(0, -hr); ctx.lineTo(0, hy); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, hy, Math.max(4, 5 / k), 0, TAU);
+      ctx.fillStyle = 'rgba(255,210,120,.95)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(20,24,30,.85)'; ctx.lineWidth = 1.5 / k; ctx.stroke();
     }
     ctx.restore();
   }
@@ -2431,13 +2524,37 @@ function deleteSelected() {
 
 /* ---------------- 撤销 / 重做 ---------------- */
 const HIST = { stack: [], idx: -1, max: 80 };
+const MAP_POOL = new Map();
+let _mapSeq = 0;
+function registerMapRef(mp) {
+  if (!mp || !mp.src) return '';
+  for (const [id, rec] of MAP_POOL.entries()) {
+    if (rec.src === mp.src) {
+      MAP_POOL.delete(id);
+      MAP_POOL.set(id, { img: mp.img || rec.img, src: mp.src, name: mp.name || rec.name || '' });
+      return id;
+    }
+  }
+  const id = 'm' + (++_mapSeq);
+  MAP_POOL.set(id, { img: mp.img, src: mp.src, name: mp.name || '' });
+  if (MAP_POOL.size > 12) {
+    for (const oldId of MAP_POOL.keys()) {
+      if (MAP_POOL.get(oldId).src !== S.map.src) { MAP_POOL.delete(oldId); break; }
+    }
+  }
+  return id;
+}
 function cloneSnap() {
   return {
+    mapRef: registerMapRef(S.map),
+    bounds: S.settings.bounds ? Object.assign({}, S.settings.bounds) : null,
+    boundsOn: !!S.settings.boundsOn,
+    gridAlign: { ox: S.grid.ox || 0, oy: S.grid.oy || 0, cell: S.grid.cell, meters: S.grid.meters, ppm: S.grid.ppm },
     tokens: S.tokens.map(t => Object.assign({}, t)),
     areas: S.areas.map(a => Object.assign({}, a)),
     props: S.props.map(p => Object.assign({}, p)),
     walls: S.walls.map(w => Object.assign({}, w)),
-    fog: Object.assign({}, S.fog, { revealed: (S.fog.revealed || []).map(p => Object.assign({}, p)) }),
+    fog: Object.assign({}, S.fog, { _mem: undefined, revealed: (S.fog.revealed || []).map(p => Object.assign({}, p)) }),
     init: { list: S.init.list.map(e => Object.assign({}, e)), activeId: S.init.activeId, round: S.init.round },
     selected: S.selected ? Object.assign({}, S.selected) : null,
     log: (S.log || []).map(e => Object.assign({}, e)),
@@ -2460,6 +2577,21 @@ function pushHistory() {
   syncHistBtns();
 }
 function applyHistory(snap) {
+  const curRef = registerMapRef(S.map);
+  const mapChanged = snap.mapRef !== undefined && snap.mapRef !== curRef;
+  if (mapChanged) {
+    if (!snap.mapRef) {
+      S.map = { img: null, src: '', name: '' };
+    } else {
+      const rec = MAP_POOL.get(snap.mapRef);
+      if (rec) S.map = { img: rec.img, src: rec.src, name: rec.name };
+    }
+    saveMapAsset();
+    if (S.net.role === 'gm' && !S.settings.setup) netFullFor('');
+  }
+  if (snap.bounds !== undefined) S.settings.bounds = snap.bounds ? Object.assign({}, snap.bounds) : null;
+  if (snap.boundsOn !== undefined) S.settings.boundsOn = !!snap.boundsOn;
+  if (snap.gridAlign) { Object.assign(S.grid, snap.gridAlign); syncGridInputs(); }
   S.tokens = snap.tokens.map(t => Object.assign({}, t));
   S.areas = snap.areas.map(a => Object.assign({}, a));
   S.props = (snap.props || []).map(p => Object.assign({}, p));
@@ -2479,7 +2611,9 @@ function applyHistory(snap) {
   if (S.selected && S.selected.type === 'prop' && !getProp(S.selected.id)) S.selected = null;
   if (S.selected && S.selected.type === 'wall' && !getWall(S.selected.id)) S.selected = null;
   S.drag = null; S.draft = null; S._editorKey = '';
-  renderPanel(); draw(); autosave(); syncHistBtns();
+  renderPanel();
+  if (mapChanged) { if (S.map.img) fitView(); else if (S.tokens.length || S.areas.length) fitContent(); }
+  draw(); autosave(); syncHistBtns();
 }
 function undo() {
   if (HIST.idx <= 0) { toast('没有可撤销的操作'); return; }
@@ -2781,11 +2915,15 @@ function renderScene() {
   }
   const bo = $('#boundsOn'); if (bo) bo.checked = !!S.settings.boundsOn;
   const il = $('#initLock'); if (il) il.checked = !!S.settings.initLock;
+  const prRow = $('#propEditRow'), prSz = $('#propSize'), prRt = $('#propRot');
+  const selP = (S.selected && S.selected.type === 'prop') ? getProp(S.selected.id) : null;
+  if (prRow) prRow.hidden = !selP;
+  if (selP && prSz && document.activeElement !== prSz) prSz.value = String(Math.round((Number(selP.size) || PROP_SIZES[selP.kind] || 1) * 100) / 100);
+  if (selP && prRt && document.activeElement !== prRt) prRt.value = String(Math.round((((selP.rot || 0) * 180 / Math.PI) % 360) * 10) / 10);
   const row = $('#sceneSel');
   if (!row) return;
-  if (S.selected && S.selected.type === 'prop') {
-    const p = getProp(S.selected.id);
-    row.textContent = p ? '选中：' + propLabel(p) + ' · 可拖动 · Delete 删除' : '';
+  if (selP) {
+    row.textContent = '选中：' + propLabel(selP) + ' · 拖上方圆点可旋转 · Delete 删除';
   } else if (S.selected && S.selected.type === 'wall') {
     const ww = getWall(S.selected.id);
     row.textContent = '选中：' + (ww && ww.door ? '门' : '墙体') + (ww ? ' · 墙厚 ' + (Number(ww.t) || .3) + ' 米' : '') + ' · 拖两端可改长度 · Delete 删除';
@@ -3326,7 +3464,7 @@ async function importMap(file) {
     fitView();
     const aligned = alignGridToImage(true);
     toast('底图已导入 · ' + img.width + '×' + img.height + ' · 已自动适配' + (aligned ? ' · 已按图片对齐格子' : ''));
-    autosave(); saveMapAsset();
+    autosave(); saveMapAsset(); pushHistory();
     if (S.net.role === 'gm' && !S.settings.setup) netFullFor('');
   } catch (err) {
     toast('图片读取失败');
@@ -3340,7 +3478,7 @@ function removeMap() {
   renderMapInfo();
   updateEmpty();
   draw();
-  autosave(); saveMapAsset();
+  autosave(); saveMapAsset(); pushHistory();
   if (S.net.role === 'gm' && !S.settings.setup) netFullFor('');
 }
 
@@ -3702,7 +3840,7 @@ async function applyPreset(kind) {
     renderMapInfo();
     updateEmpty();
     fitView();
-    autosave(); saveMapAsset();
+    autosave(); saveMapAsset(); pushHistory();
     toast('已铺预设底图 · ' + name);
     if (S.net.role === 'gm' && !S.settings.setup) netFullFor('');
   } catch (e) {
@@ -3951,6 +4089,7 @@ async function hydrateAssets(hadData) {
         if (!S.settings.bounds) setMapBounds(S.map.img, true);
         renderMapInfo(); updateEmpty(); fitView(); draw();
         gotMap = true;
+        if (HIST.stack.length <= 1) { const snap = cloneSnap(); HIST.stack = [{ key: JSON.stringify(snap), snap }]; HIST.idx = 0; syncHistBtns(); }
         toast('已恢复上次场景（含底图）');
       } catch (e) {}
     }
@@ -4136,13 +4275,13 @@ async function importPack(file) {
 
   const hasScene = d.scene && typeof d.scene === 'object';
   toast('素材包：新增预设 ' + addedP + '、物品 ' + addedB + '、棋子 ' + addedT + (hasScene ? '；包里还有场景' : ''));
-  if (hasScene && confirm('素材包里还有一份场景布置（地图/棋子/范围等），要现在载入吗？')) {
+  if (hasScene && await uiConfirm('素材包里还有一份场景布置（地图/棋子/范围等），要现在载入吗？', '载入场景')) {
     await importScene(new File([JSON.stringify(d.scene)], 'pack-scene.json', { type: 'application/json' }));
   }
 }
 
-function clearAll() {
-  if (!confirm('清空整个场景？包括底图、棋子和范围。')) return;
+async function clearAll() {
+  if (!await uiConfirm('清空整个场景？包括底图、棋子和范围。', '清空场景')) return;
   S.tokens = [];
   S.areas = [];
   S.props = [];
@@ -4237,6 +4376,19 @@ function onDown(e) {
       draw();
       return;
     }
+    const selProp = (S.selected && S.selected.type === 'prop') ? getProp(S.selected.id) : null;
+    if (selProp) {
+      const hr = propWorldSize(selProp) * .6 + Math.max(10 / S.view.scale, 12 / S.view.scale);
+      const ang = (selProp.rot || 0) - Math.PI / 2;
+      const hx = selProp.x + Math.cos(ang) * hr, hy = selProp.y + Math.sin(ang) * hr;
+      if (Math.hypot(w.x - hx, w.y - hy) <= 12 / S.view.scale) {
+        S.drag = { kind: 'propRot', id: selProp.id, rot0: selProp.rot || 0 };
+        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+        canvas.style.cursor = 'grabbing';
+        draw();
+        return;
+      }
+    }
     const pr = propAt(w.x, w.y, e.pointerType === 'touch' ? 12 : 0);
     if (pr) {
       select({ type: 'prop', id: pr.id });
@@ -4310,6 +4462,7 @@ function onDown(e) {
       return;
     }
     select(null);
+    if (e.altKey) { triggerPing(w.x, w.y, S.net.name); return; }
     startPan(e);
     return;
   }
@@ -4408,6 +4561,11 @@ function updateAt(w, alt) {
   if (S.drag && S.drag.kind === 'areaRot') {
     const a = getArea(S.drag.id);
     if (a) { a.angle = Math.atan2(w.y - a.y, w.x - a.x); draw(); }
+    return;
+  }
+  if (S.drag && S.drag.kind === 'propRot') {
+    const pr = getProp(S.drag.id);
+    if (pr) { pr.rot = Math.atan2(w.y - pr.y, w.x - pr.x) + Math.PI / 2; renderScene(); draw(); }
     return;
   }
   if (S.drag && S.drag.kind === 'wallEnd') {
@@ -4586,6 +4744,11 @@ function onUp(e, cancelled) {
     canvas.style.cursor = 'default';
     return;
   }
+  if (S.drag && S.drag.kind === 'propRot') {
+    autosave(); pushHistory(); S.drag = null; renderScene(); draw();
+    canvas.style.cursor = 'default';
+    return;
+  }
   if (S.drag && S.drag.kind === 'wallEnd') {
     autosave();
     if (S.drag.moved) pushHistory();
@@ -4704,8 +4867,13 @@ function openCtxAt(cx, cy) {
   } else if (wl) {
     const head = document.createElement('div');
     head.className = 'ctx-title';
-    head.textContent = '墙体';
+    head.textContent = wl.door ? '门' : '墙体';
     body.appendChild(head);
+    body.appendChild(ctxBtn(wl.door ? '改回墙体（挡移动与视线）' : '切换为门（可通行/不挡视线）', () => {
+      wl.door = !wl.door;
+      draw(); autosave(); pushHistory(); renderScene();
+      toast(wl.door ? '已设为门：可通行、不挡视线' : '已改回墙');
+    }));
     body.appendChild(ctxBtn('选中墙体', () => { setTool('select'); select({ type: 'wall', id: wl.id }); }));
     body.appendChild(ctxBtn('拖动移动（选中后按住拖）', () => { setTool('select'); select({ type: 'wall', id: wl.id }); }));
     body.appendChild(ctxSep());
@@ -4720,6 +4888,7 @@ function openCtxAt(cx, cy) {
     body.appendChild(ctxSep());
     body.appendChild(ctxBtn('删除范围', () => { select({ type: 'area', id: a.id }); deleteSelected(); }, true));
   } else {
+    body.appendChild(ctxBtn('发信号（Ping）', () => triggerPing(w.x, w.y, S.net.name)));
     body.appendChild(ctxBtn('在这里加棋子', () => addToken(w.x, w.y)));
     body.appendChild(ctxBtn('画墙（W）', () => setTool('wall')));
     body.appendChild(ctxBtn('导入底图…', () => $('#mapFile').click()));
@@ -4804,7 +4973,8 @@ async function shrinkForPreset(img) {
 async function saveCurrentPreset() {
   if (!S.map.img) { toast('先导入一张底图再存预设'); return; }
   const def = (S.map.name || '我的地图').replace(/\.[^.]+$/, '');
-  const name = (prompt('预设名称（显示在地图按钮里，最多 8 字）', def) || '').trim().slice(0, 8);
+  const rawName = await uiPrompt('预设名称（显示在地图按钮里，最多 8 字）', def, '存为地图预设');
+  const name = (rawName || '').trim().slice(0, 8);
   if (!name) return;
   let list = userPresets().filter(p => p.name !== name);
   try {
@@ -4832,14 +5002,14 @@ async function applyUserPreset(id) {
     if (typeof p.rotDeg === 'number') S.view.rot = p.rotDeg * Math.PI / 180;
     syncGridInputs(); syncRotInput();
     renderMapInfo(); updateEmpty(); fitView();
-    autosave(); saveMapAsset();
+    autosave(); saveMapAsset(); pushHistory();
     if (S.net.role === 'gm' && !S.settings.setup) netFullFor('');
     toast('已切换预设 · ' + p.name);
   } catch (e) { toast('预设加载失败'); }
 }
-function deleteUserPreset(id) {
+async function deleteUserPreset(id) {
   const p = userPresets().find(x => x.id === id);
-  if (!p || !confirm('删除预设「' + p.name + '」？')) return;
+  if (!p || !await uiConfirm('删除预设「' + p.name + '」？', '删除预设')) return;
   writeUserPresets(userPresets().filter(x => x.id !== id));
   renderPresetButtons();
   toast('已删除预设 · ' + p.name);
@@ -4906,7 +5076,6 @@ function syncRadiusUI() {
   const el = $('#rangeHint');
   if (el) el.textContent = '单击放置：半径 ' + fmtM(S.opts.radius) + ' 的圆 · 张角 ' + Math.round(S.opts.angle) + '° 的扇形；拖拽则以松手距离为准';
 }
-
 
 /* ---------------- 联机（Supabase Realtime） ---------------- */
 const NET = {
@@ -5416,6 +5585,10 @@ function netReceive(msg) {
   if (!msg || msg.from === S.net.pid) return;
   const known = NET.players.get(msg.from);
   if (known) known.lastSeen = Date.now();
+  if (msg.t === 'ping') {
+    triggerPing(Number(msg.x), Number(msg.y), msg.name || '', msg.color || '#4dc8ff', true);
+    return;
+  }
   if (msg.t === 'kick' && S.net.role === 'player' && msg.to === S.net.pid) {
     leaveNet(true); toast('你已被主持人移出房间'); return;
   }
@@ -5647,7 +5820,7 @@ function bindSettings() {
   const settingsBtn = $('#btnSettings'); if (settingsBtn) settingsBtn.addEventListener('click', openSettings);
   const ex = $('#setExport'); if (ex) ex.addEventListener('click', () => $('#btnExport').click());
   const im = $('#setImport'); if (im) im.addEventListener('click', () => $('#btnImportScene').click());
-  const cc = $('#setClearCache'); if (cc) cc.addEventListener('click', () => { if (confirm('清空本机缓存会删除自动存档、底图、物品库，确定？')) { localStorage.clear(); try { indexedDB.deleteDatabase('trpg-map'); } catch (e) {} setTimeout(() => location.reload(), 400); } });
+  const cc = $('#setClearCache'); if (cc) cc.addEventListener('click', async () => { if (await uiConfirm('清空本机缓存会删除自动存档、底图、物品库、棋子存档，确定？', '清空本机缓存')) { localStorage.clear(); try { indexedDB.deleteDatabase('trpg-map'); } catch (e) {} setTimeout(() => location.reload(), 400); } });
 }
 function openNet() {
   renderNetUI();
@@ -5749,6 +5922,29 @@ function bindUI() {
       if (w) w.t = v;
     }
     draw(); autosave(); pushHistory(); renderScene();
+  });
+  $('#propSize')?.addEventListener('change', e => {
+    const p = (S.selected && S.selected.type === 'prop') ? getProp(S.selected.id) : null;
+    if (!p) return;
+    const v = clamp(parseFloat(e.target.value) || 1, .2, 20);
+    p.size = v; e.target.value = String(v);
+    draw(); autosave(); pushHistory(); renderScene();
+  });
+  $('#propRot')?.addEventListener('change', e => {
+    const p = (S.selected && S.selected.type === 'prop') ? getProp(S.selected.id) : null;
+    if (!p) return;
+    let deg = parseFloat(e.target.value);
+    if (!isFinite(deg)) deg = 0;
+    deg = ((deg % 360) + 540) % 360 - 180;
+    p.rot = deg * Math.PI / 180;
+    e.target.value = String(Math.round(deg * 10) / 10);
+    draw(); autosave(); pushHistory(); renderScene();
+  });
+  $('#dlgCancel')?.addEventListener('click', () => closeDlg($('#dlgInput')?.hidden ? false : null));
+  $('#dlgOk')?.addEventListener('click', () => closeDlg($('#dlgInput')?.hidden ? true : ($('#dlgInput')?.value ?? '')));
+  $('#dlgInput')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); $('#dlgOk')?.click(); }
+    else if (e.key === 'Escape') { e.preventDefault(); $('#dlgCancel')?.click(); }
   });
   $('#btnPropImport')?.addEventListener('click', () => $('#propFile').click());
   $('#propFile')?.addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) importPropImage(f); e.target.value = ''; });
@@ -6158,9 +6354,9 @@ function bindUI() {
   $('#btnInitAdd').addEventListener('click', addInitEntry);
   $('#btnInitNext').addEventListener('click', () => initStep(1));
   $('#btnInitPrev').addEventListener('click', () => initStep(-1));
-  $('#btnInitClear').addEventListener('click', () => {
+  $('#btnInitClear').addEventListener('click', async () => {
     if (!S.init.list.length) return;
-    if (!confirm('清空先攻列表？')) return;
+    if (!await uiConfirm('清空先攻列表？', '清空先攻')) return;
     S.init = { list: [], activeId: null, round: 1 };
     renderInit();
     autosave();
@@ -6291,6 +6487,7 @@ function bindKeys() {
       return;
     }
     if (e.key === 'Escape') {
+      const dm = $('#dlgModal'); if (dm && !dm.hidden) { $('#dlgCancel')?.click(); return; }
       const am = $('#avaModal'); if (am && !am.hidden) { $('#avaCancel')?.click(); return; }
       if ($('#tour').classList.contains('open')) { closeTour(true); return; }
       if ($('#modal').classList.contains('open')) { $('#modal').classList.remove('open'); return; }
@@ -6358,12 +6555,15 @@ function init() {
     try {
       if (!localStorage.getItem(TOUR_KEY)) setTimeout(() => openTour(), 450);
     } catch (e) {}
+    if (/^https?:/.test(location.protocol) && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   }
 }
 
 { const vt = document.getElementById('verTag'); const mv = document.querySelector('meta[name="version"]'); if (vt && mv) vt.textContent = 'v' + mv.content; }
 window.__TRPG = S;
-window.__TRPG_API = { tokensInArea, hitNames, labelRects: () => LAST_LABELS, addLog, undo, redo, pushHistory, gridCellForImage, renderPanel, visionPolygon, wallSegs, raySegT, losBlocked, wallAt, netPublish, netFullFor, netState, bindPlayer, netMapData, netPlayers: () => Array.from(NET.players.entries()), renderTokenBook, saveTokenToBook, renderAvatarCrop,
+window.__TRPG_API = { tokensInArea, hitNames, labelRects: () => LAST_LABELS, addLog, undo, redo, pushHistory, gridCellForImage, renderPanel, visionPolygon, wallSegs, raySegT, losBlocked, wallAt, netPublish, netFullFor, netState, bindPlayer, netMapData, netPlayers: () => Array.from(NET.players.entries()), renderTokenBook, saveTokenToBook, renderAvatarCrop, triggerPing, pings: () => PINGS,
   netDrop: () => { NET.suppressClose = false; if (NET.ws) NET.ws.close(); },
   netSession: () => netLoadSession() };
 init();
