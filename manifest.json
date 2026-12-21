@@ -1,0 +1,18 @@
+{
+  "name": "跑团战术地图",
+  "short_name": "跑团地图",
+  "description": "醉食版跑团地图，十张原创战场、棋子、先攻、联机与立体沙盘预览",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1118",
+  "theme_color": "#0d1118",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
