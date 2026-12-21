@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0f131a" />
+<meta name="theme-color" content="#0e1a1d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="author" content="醉食 QQ 2180586028" />
-<meta name="version" content="0.6.0" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpolygon points='32 10 52 21 52 43 32 54 12 43 12 21' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M32 10v44M12 21l20 11 20-11M12 43l20-11 20 11' fill='none' stroke='%23fff' stroke-width='2.5' opacity='.75'/%3E%3C/svg%3E" />
+<meta name="version" content="0.7.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23102523%22/%3E%3Cg%20transform%3D%22translate%285%205%29%20scale%28.84375%29%22%3E%3Cg%20stroke%3D%22%23d8b775%22%20stroke-width%3D%222.4%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2224%22/%3E%3Cpath%20d%3D%22M14%2014l36%2036M14%2050l36-36%22%20opacity%3D%22.62%22%20stroke-width%3D%221.8%22/%3E%3C/g%3E%3Cpath%20fill%3D%22%23f3d693%22%20d%3D%22M32%200%2039%2025%2064%2032%2039%2039%2032%2064%2025%2039%200%2032%2025%2025Z%22/%3E%3Cpath%20fill%3D%22%23af874b%22%20d%3D%22m32%200%207%2025-7%207zm32%2032-25%207-7-7zM32%2064l-7-25%207-7zm-32-32%2025-7%207%207z%22/%3E%3Cpath%20fill%3D%22%23112422%22%20d%3D%22m32%2022%2010%2010-10%2010-10-10z%22/%3E%3Cpath%20fill%3D%22%23f7e5bb%22%20d%3D%22m32%2027%205%205-5%205-5-5z%22/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="manifest" href="./manifest.json">
 <title>跑团战术地图</title>
 <style>
@@ -657,70 +657,9 @@ button:disabled:active{transform:none}
 #app .hdr-group #btnNet{color:#a3caff;font-weight:600}
 #app .hdr-group #btnNet.on{color:#fff}
 body.starting #app{visibility:hidden}
-body.at-home #panel,body.at-home :is(#drawTools,#toolFold,#hudPill,#hud,#hint,#coords,#btnFit,#zoomOut,#zoomIn,#zoomLabel,#btnSnap,#btnUndo,#btnRedo,#btnDiorama,#btnPanel,#btnTables){display:none!important}
-body.at-home #app header{background:#0e1621;height:64px;gap:12px;padding-inline:max(calc((100vw - 1100px)/2),4vw);flex-wrap:nowrap}
-body.at-home .brand{font-size:17px;display:flex;gap:10px}
-body.at-home .brand .logo{background:#2359d4;box-shadow:none;width:32px;height:32px}
-body.at-home #app header .spacer{display:block}
-body.at-home #app header .hdr-group{background:none;border:0;gap:6px}
-body.at-home #app header :is(.hdr-group button,.icon-btn){border:0;background:transparent;color:#b9cbe3;min-height:36px}
-body.at-home #app header .hdr-group button{font-size:14px;padding-inline:10px}
-body.at-home #app header :is(.hdr-group button,.icon-btn):hover{color:#fff;background:#1c2b41}
-body.at-home #board{opacity:.21;pointer-events:none}
-body.at-home #stage{background:radial-gradient(ellipse at 52% 20%,#172941 0,#0d1724 50%,#091019 100%)}
-#empty:not(.hide){display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;pointer-events:auto;padding:clamp(22px,5vh,80px) 4vw 6vh;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#445774 transparent}
-#empty .lobby{width:min(100%,1020px);margin:auto;min-width:0}
-#empty .lobby button{font-size:14px;min-height:36px;line-height:1.4;font-weight:500}
-#empty .lobby-title{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-#empty h1{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.25;margin:0;color:var(--frost);letter-spacing:.02em}
-#lobbyVersion{font-size:12px;color:#92afd0;border:1px solid #3a526f;border-radius:6px;line-height:22px;padding:0 8px;font-variant-numeric:tabular-nums}
-.lobby-grid{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(330px,1fr);border-radius:22px;border:1px solid #31445d;background:#111c2b;box-shadow:0 24px 64px #02071254;overflow:hidden}
-.lobby-host,.lobby-player{min-width:0;padding:clamp(22px,2.7vw,36px)}
-.lobby-host{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:#142133}
-.lobby-player{display:flex;flex-direction:column;justify-content:center;border-left:1px solid #30425b;background:#101a29}
 .home-label,.lobby-foot,.home-links,.manage-top,.manage-tools,.manage-label,.manage-foot,.turn-top,.turn-actions,#tableStrip,.room-buttons,.approval{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#empty .lobby h2{font-size:20px;color:#f0f6ff;letter-spacing:.02em;line-height:1.4;margin:0}
 .lobby svg,#turnCard svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
-#empty .lobby :is(#allCampaigns,#quickAdvanced,.home-links button){background:none;border:none;min-height:30px;padding:0;color:#b4c9e1;font-size:13px}
-#empty .lobby :is(#allCampaigns,#quickAdvanced,.home-links button):hover{color:#fff}
-.lobby button>span:not([class]){font-size:16px;margin-left:3px}
-#feature{position:relative;isolation:isolate;flex:1 0 188px;display:flex;align-items:end;justify-content:space-between;gap:10px;padding:22px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px #fff2}
-#feature #welcomeArt{position:absolute;inset:0;z-index:-1;background-position:center 35%;background-size:cover;opacity:1;mask:none;filter:none;height:100%}
-#feature #welcomeArt::after{content:'';position:absolute;inset:0;background:linear-gradient(12deg,#06101bf5 0%,#06111bd1 16%,#09132043 53%,transparent 75%)}
-.feature-name{color:#d5e4f6;font-size:13px;line-height:1.6;text-shadow:0 1px 5px #0009}
-.feature-name>span{font-size:12px;letter-spacing:.15em;color:#fbdea0}
-.feature-name strong{display:block;line-height:1.45;font-size:26px;color:white;margin:3px 0}
-#empty #useFeatured{background:#091725bb;border-color:#e6f0ff5c;font-size:13px;backdrop-filter:blur(6px);flex:none;padding:7px 12px}
-#battlePicks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-#empty #battlePicks button{display:block;min-width:0;line-height:0;min-height:0;padding:0;overflow:hidden;border-radius:8px;opacity:.7;border:1px solid #ffffff26}
-#empty #battlePicks button[aria-pressed=true]{outline:2px solid #80baff;outline-offset:2px;opacity:1}
-#empty #battlePicks button:hover{opacity:1}
-#battlePicks img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover}
-.lobby-actions,.role-switch{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
-#empty .lobby-actions button,#empty #quickEnter{display:flex;align-items:center;justify-content:center;min-height:46px;gap:8px;font-size:15px;padding:8px 10px;border-radius:10px}
 #empty .lobby button.primary-action,.primary-action,#btnInitNext,#btnNetCreate,#btnImportMap{background:#2864dc;border:1px solid #407ff0;font-weight:600;color:#fff;box-shadow:none}
-#empty #blankDesk{background:#1b2b41;border-color:#3c506b}
-#empty .lobby .home-links{justify-content:center;gap:clamp(10px,1.5vw,20px)}
-.home-links i{height:13px;width:1px;background:#3b506b}
-#empty .lobby .lobby-foot{color:#96acc6;font-size:13px;margin:13px 2px 0}
-#empty #quickAdvanced{color:#93bced}
-.role-icon{display:grid;place-items:center;color:#9abce4;width:28px;height:28px}
-.lobby-player>label{display:block;margin:20px 0 8px;font-size:14px;color:#cbd9ec}
-#quickJoin>input{display:block;background:#0a121f;border-color:#32445c;border-radius:10px;padding:12px 15px;font-size:16px;color:#f0f6ff;min-height:48px;user-select:text}
-#quickJoin>input::placeholder{font-size:14px;font-weight:400;letter-spacing:0;color:#899eb9}
-#quickJoin>input:focus{border-color:#7cbaff;box-shadow:0 0 0 3px #4583ee21;outline:none}
-#quickJoin #quickCode{letter-spacing:.21em;font-weight:600;font-size:20px;height:50px}
-#quickCode::placeholder{vertical-align:middle}
-.role-switch{margin:22px 0 14px;min-inline-size:0;border:0;padding:0;grid-template-columns:1fr 1fr}
-.role-switch>legend,.role-switch input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.role-switch label span{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 0;min-height:42px;border:1px solid #32445c;border-radius:9px;color:#b6c7dd;font-size:14px;cursor:pointer}
-.role-switch input:checked+span{border-color:#609aff;background:#1b365d;color:#d5eaff;font-weight:600}
-.role-switch input:checked+span:before{content:'✓';font-size:13px;margin-right:6px}
-.role-switch input:focus-visible+span{outline:2px solid #a6d8ff;outline-offset:3px}
-#empty #quickRoleHint,#empty #quickError{font-size:12px;line-height:1.65;margin:12px 0 0;color:#a0b5cc;text-align:center}
-#empty #quickError{color:#ffbba0;margin:0 0 12px}
-#recentGames{display:grid;gap:12px}
-#recentGames:empty{display:none}
 #recentGames .save-card,#savedGames .save-card{display:flex;align-items:center;gap:16px;background:#101b2b;color:var(--frost);border:1px solid #35485f;border-radius:12px;min-width:0;text-align:left;padding:10px}
 #recentGames .save-card:hover,#savedGames .save-card:hover{border-color:#6baeff;background:#192a3f}
 .save-card .grid-mark,.save-card img{object-fit:cover;flex:none;width:29%;height:96px;border-radius:8px}
@@ -821,111 +760,25 @@ button[data-remove],button[data-reject]{color:#ffb2b8}
 .approval{gap:4px}
 .approval button{padding:6px 9px;font-size:12px;white-space:nowrap}
 #playersList .fp-row.pending{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-@media(min-width:1191px) and (max-width:1280px){
- header{gap:6px;padding-inline:8px}
- #btnSnap:after{display:none}
- .hdr-group button{padding-inline:6px}
-}
-@media(max-width:1060px){
- .hdr-group #zoomLabel,.hdr-group #zoomOut,.hdr-group #zoomIn{display:none}
-}
 @media(max-width:900px){
- body.at-home #app header{height:56px}
- #empty:not(.hide){padding:25px 3vw 32px}
- .lobby-grid{grid-template-columns:1.2fr 1fr}
- .lobby-host,.lobby-player{padding:20px}
- #empty .lobby .home-links{gap:10px}
  body.previewing #panel{display:none}
- .lobby-actions{gap:8px}
- #empty .lobby-actions button{font-size:14px;padding-inline:4px}
 }
 @media(max-width:760px){
- .lobby-grid{display:flex;flex-direction:column;max-width:510px;margin:auto}
- .lobby-player{order:-1;border:0;border-bottom:1px solid #30425b;gap:0}
- #empty .lobby{max-width:510px}
- .lobby-player>label{margin:12px 0 6px;font-size:13px}
- .role-switch{margin:16px 0 12px}
- #empty .lobby-title{margin-bottom:16px}
- #empty .lobby h2{font-size:18px}
- body.at-home #app header{gap:6px;padding-inline:14px;padding-block:4px}
- body.at-home #app header .hdr-group button{font-size:13px;padding-inline:5px}
- body.at-home .brand{display:flex;font-size:15px;gap:8px}
- body.at-home .brand .logo{width:28px;height:28px}
- body.at-home #app header #btnSettings{display:none}
- #empty .lobby .lobby-foot{flex-wrap:wrap;gap:3px;font-size:12px}
- #empty #quickAdvanced{padding:4px 0}
- #empty:not(.hide){padding:20px 14px max(22px,env(safe-area-inset-bottom))}
- #feature{flex-basis:165px;padding:16px}
- .feature-name strong{font-size:22px}
- #featuredDesc{font-size:12px}
- #empty #useFeatured{padding:6px 9px;font-size:12px}
- #app .hdr-group #btnTables{padding:3px 5px}
- #app header #btnVideo svg{display:none}
  #manager .modal-card{padding:16px}
  #manager .manage-tools{gap:6px}
  .manage-tools button,.manage-foot button{padding:8px;font-size:12px}
  #netModal{padding:12px}
  #netModal .modal-card{padding:16px;max-height:calc(100dvh - 24px)}
  #netModal :is(#netCode,#netName){font-size:16px}
- #netSolo{display:flex;flex-direction:column}
- #netSolo .row:nth-child(n+5):nth-child(-n+7){order:-2}
- #netSolo .join-divider{display:none}
- #netSolo p.hint{margin-top:18px}
- #netSolo #btnNetJoin{background:#2561d4;border-color:#407ff0}
- #netSolo #btnNetCreate{background:#1e3e67;border-color:#456c9f}
- #netSolo .net-note{margin-bottom:6px}
  #app #panel{max-height:65dvh}
  #playersPanel{max-width:calc(100vw - 24px)}
 }
-@media(max-width:480px){
- body:not(.at-home) #app header #btnSnap{display:none}
- #empty .lobby .home-links{gap:9px}
- #empty #battlePicks{gap:6px}
- .save-card img,.save-card .grid-mark{height:72px}
- #recentGames .save-card{gap:10px}
- #app header{gap:3px}
- .lobby-grid{border-radius:16px}
- #empty #quickRoleHint{margin-top:10px}
-}
 @media(max-width:385px){
- body:not(.at-home) #app header #btnHelp{display:none}
- body.at-home #app header{gap:3px;padding-inline:10px}
- body.at-home #app header #btnHelp{display:none}
- #app header :is(#btnVideo,#btnFit){display:none}
- body.at-home #app header #btnVideo{display:inline-flex}
- .lobby-host,.lobby-player{padding:16px}
- #empty:not(.hide){padding:16px 10px 24px}
- #empty .lobby .home-links{gap:6px}
- #empty .lobby .home-links button{font-size:12px}
- #empty .lobby-actions button{font-size:13px}
- #empty .lobby-actions button svg{display:none}
- #featuredDesc{display:none}
- #empty #feature{flex-basis:140px}
  #manager{padding:8px}
  #manager .modal-card{padding:14px}
  .manage-tools button,.manage-foot button{padding:7px}
  #savedGames .save-card{gap:8px}
  #savedGames .save-card img,#savedGames .grid-mark{display:none}
-}
-@media(max-height:520px) and (min-width:540px){
- body.at-home #app header{height:44px;padding-block:2px}
- #empty:not(.hide){padding-block:12px}
- #empty .lobby-title{display:none}
- .lobby-grid{display:grid;grid-template-columns:1fr 1fr;max-width:none}
- .lobby-player{order:0;align-self:start}
- .lobby-player .home-label{display:none}
- #empty .lobby{max-width:none}
- .lobby-player>label{margin:4px 0}
- #quickJoin>input,#quickJoin #quickCode{min-height:36px;height:36px;padding:5px 10px}
- .role-switch{margin:10px 0}
- .role-switch label span{min-height:32px;padding:5px 0}
- #empty #quickEnter{min-height:38px}
- .lobby-player,.lobby-host{padding:12px}
- #empty #feature{flex-basis:135px;padding:14px}
- #featuredDesc{display:none}
- #empty .lobby .home-links{flex-wrap:wrap}
- #empty .lobby-actions button{font-size:12px}
- #empty .lobby-actions svg{display:none}
 }
 
 /* Layer controls stay inside the viewport, clear of coordinates and hints. */
@@ -957,7 +810,6 @@ body:not(.at-home) #toast{left:14px;transform:none;align-items:flex-start;max-wi
 
 /* Give the canvas real space above an open phone drawer. The stage observer
    then fits the map to the visible area, also after entering player preview. */
-#feature #welcomeArt{display:block}
 @media(max-width:900px){
  #main{flex-direction:column;min-width:0}
  #stage{min-height:0}
@@ -974,108 +826,872 @@ body:not(.at-home) #toast{left:14px;transform:none;align-items:flex-start;max-wi
  #app #panel{width:min(332px,47vw);height:100%;border-radius:0;border-left:1px solid var(--outline);border-top:0}
  #app #panel #turnCard{padding:9px 12px}
 }
+/* 开团大厅 */
+:root{
+  --coal:#0a1316;--ink:#0e1a1d;--ink-raised:#142327;--ink-hover:#1c3034;
+  --rule:#2b4145;--paper:#eef2ea;--smoke:#a3b6b6;--brass:#edca8e;--jade:#8dd8c3;
+  --display-font:"STSong","Songti SC","Source Han Serif SC","SimSun",serif;
+  --lobby-width:1152px;--contour:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgOTMwIDY1MCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8cGF0aCBpZD0icmlkZ2UiIGQ9Ik0tNDg1LTE1NkMtNTAyLTc2LTM3MC05OS0zMzgtMTA0Uy0yNjQtMTM5LTE5OS05NFMtMTgwIDEzLTIzMyA3N1MtMzA3IDEzNS0yODIgMTkyUy0xNTAgMjc3LTExNCAyNTVTLTMzIDE2MiAxNSAxNzBTOTIgMjM5IDE4OCAyMTFTMjA2IDU0IDI3NiA2NFMzNzAgOTAgMzczLTJTMjY1LTE0MiAxOTktMTk2UzEwNC0zMDMtNS0yNjlTLTEyMS0xOTctMjA5LTIwOFMtNDc2LTIzNi00ODUtMTU2WiIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIi8+CiAgPC9kZWZzPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg0OCA0OSkgcm90YXRlKC0yMikiIHN0cm9rZT0iIzc5YWQ5MyIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIuMTE1Ij4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDAuMTY1KSByb3RhdGUoLTQuOTUpIiBvcGFjaXR5PSIwLjYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDAuMjMpIHJvdGF0ZSgtNC40KSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgwLjI5NSkgcm90YXRlKC0zLjg1KSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgwLjM2KSByb3RhdGUoLTMuMykiIG9wYWNpdHk9IjAuNiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMC40MjUpIHJvdGF0ZSgtMi43NSkiIG9wYWNpdHk9IjAuOTYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDAuNDkpIHJvdGF0ZSgtMi4yKSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgwLjU1NSkgcm90YXRlKC0xLjY1KSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgwLjYyKSByb3RhdGUoLTEuMSkiIG9wYWNpdHk9IjAuNiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMC42ODUpIHJvdGF0ZSgtMC41NSkiIG9wYWNpdHk9IjAuNiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMC43NSkgcm90YXRlKDAuMCkiIG9wYWNpdHk9IjAuOTYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDAuODE1KSByb3RhdGUoMC41NSkiIG9wYWNpdHk9IjAuNiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMC44OCkgcm90YXRlKDEuMSkiIG9wYWNpdHk9IjAuNiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMC45NDUpIHJvdGF0ZSgxLjY1KSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjAxKSByb3RhdGUoMi4yKSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjA3NSkgcm90YXRlKDIuNzUpIiBvcGFjaXR5PSIwLjk2Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjE0KSByb3RhdGUoMy4zKSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjIwNSkgcm90YXRlKDMuODUpIiBvcGFjaXR5PSIwLjYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDEuMjcpIHJvdGF0ZSg0LjQpIiBvcGFjaXR5PSIwLjYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDEuMzM1KSByb3RhdGUoNC45NSkiIG9wYWNpdHk9IjAuNiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMS40KSByb3RhdGUoNS41KSIgb3BhY2l0eT0iMC45NiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMS40NjUpIHJvdGF0ZSg2LjA1KSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjUzKSByb3RhdGUoNi42KSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNyaWRnZSIgdHJhbnNmb3JtPSJzY2FsZSgxLjU5NSkgcm90YXRlKDcuMTUpIiBvcGFjaXR5PSIwLjYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDEuNjYpIHJvdGF0ZSg3LjcpIiBvcGFjaXR5PSIwLjYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDEuNzI1KSByb3RhdGUoOC4yNSkiIG9wYWNpdHk9IjAuOTYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDEuNzkpIHJvdGF0ZSg4LjgpIiBvcGFjaXR5PSIwLjYiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiB0cmFuc2Zvcm09InNjYWxlKDEuODU1KSByb3RhdGUoOS4zNSkiIG9wYWNpdHk9IjAuNiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcmlkZ2UiIHRyYW5zZm9ybT0ic2NhbGUoMS45Mikgcm90YXRlKDkuOSkiIG9wYWNpdHk9IjAuNiIvPgogIDwvZz4KPC9zdmc+Cg==');
+}
+body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+button,input,select,textarea{font-family:inherit}
+body.at-home{background:var(--coal)}
+body.at-home #app :is(#drawTools,#backLobby,#toolFold,#moreToggle,#panel,#hudPill,#hud,#hint,#coords,#btnFit,#zoomOut,#zoomIn,#zoomLabel,#btnSnap,#btnUndo,#btnRedo,#btnDiorama,#btnPanel,#btnTables,#btnPlayers){display:none!important}
+body.at-home #stage{background:radial-gradient(ellipse 85% 90% at 38% 0%,#152928 0,transparent 72%),#0a1316;touch-action:pan-y}
+body.at-home #board{visibility:hidden;pointer-events:none}
+body.at-home #empty{
+  display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;pointer-events:auto;
+  padding:clamp(22px,4vh,58px) max(4vw,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom));
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#365055 transparent;
+  background:var(--contour) no-repeat 101% -75px / clamp(500px,60vw,1100px) auto;
+  touch-action:pan-y;user-select:none;
+}
+#empty .lobby{width:min(100%,var(--lobby-width));min-width:0;margin:auto;display:flex;flex-direction:column;gap:20px;text-align:left;color:var(--paper)}
+#empty .lobby button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;font-size:14px;line-height:1.4;font-weight:500;letter-spacing:.01em;border-radius:9px;transition:background .15s,border-color .15s,color .15s,filter .15s}
+#empty .lobby button:not(:disabled):hover{filter:brightness(1.1)}
+#empty .lobby button:focus-visible{outline-color:#ffdc97}
+#empty .lobby-title,.recent-heading{display:flex;align-items:center;gap:18px;min-width:0}
+#empty h1,#empty .lobby h2{margin:0;color:var(--paper);font-weight:650;line-height:1.3;letter-spacing:.035em}
+#empty .lobby-title h1{font-size:clamp(27px,2.3vw,34px);white-space:nowrap;outline:none}
+.lobby-title::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d6b68055,transparent);order:1}
+#empty .lobby #allCampaigns{order:3;background:#152527;border:1px solid #405250;color:#e5ece6;padding:8px 14px}
+#allCampaigns svg{color:var(--brass)}
+#saveCount{font-size:12px;color:var(--brass);border-radius:6px;padding:1px 6px;background:#3d382a;line-height:1.5}
+#roomReturn{order:2;display:flex;align-items:center;gap:12px;color:#c7d8d3;min-width:0}
+#lastRoomLabel{display:flex;align-items:center;min-width:0;gap:7px;max-width:min(36vw,403px);font-size:13px}
+#lastRoomLabel span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#lastRoomLabel b{color:#cfebe3;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#empty .lobby #resumeRoom{background:#20453d;color:#bcf4e1;border-color:#447469;padding-inline:14px}
+#empty .lobby #forgetRoom{background:none;border-color:transparent;color:var(--smoke);font-size:22px;min-width:32px;padding:2px}
+#empty .lobby #forgetRoom:hover{background:var(--ink-hover)}
+.lobby-grid{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(335px,1fr);gap:24px;min-width:0}
+.lobby-host{min-width:0;display:flex;flex-direction:column;gap:14px}
+#feature{
+  isolation:isolate;position:relative;flex:1 1 auto;min-height:clamp(322px,38vh,432px);overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+  padding:clamp(20px,2.2vw,34px);border-radius:18px;color:white;box-shadow:inset 0 0 0 1px #ffe7b632,0 8px 24px #03070838;
+}
+#feature #welcomeArt{display:block;position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center 38%;opacity:1;mask:none;filter:none;width:100%;height:100%}
+#feature::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(0deg,#071312e8,transparent 64%),linear-gradient(90deg,#071411c7,#07141136 57%,transparent),linear-gradient(#06131326,transparent 22%)}
+#feature::after{content:"";pointer-events:none;position:absolute;inset:0;border:1px solid #eff6cf30;border-radius:inherit}
+.feature-top,.feature-top>span,#featurePager,.hero-buttons,.home-label h2{display:flex;align-items:center}
+.feature-top{width:100%;justify-content:space-between;margin-bottom:auto;padding-bottom:18px}
+.feature-top>span{gap:9px;font-size:15px;font-weight:600;letter-spacing:.06em;text-shadow:0 1px 6px #000}
+#homeHostTitle svg{width:20px;height:20px;color:#ffda93}
+#featurePager{background:#071312ad;border:1px solid #f3e3b64f;border-radius:40px;backdrop-filter:blur(10px)}
+#empty .lobby #featurePager button{background:transparent;color:white;border:none;min-width:38px;padding:0;min-height:36px;border-radius:50%}
+#empty .lobby #featurePager button:hover{background:#ffffff20}
+#featurePager svg{width:17px}
+#mapNumber{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.feature-name{text-shadow:0 2px 8px #0008}
+#featureTag{font-size:13px;color:#ffe5ad;font-weight:600;letter-spacing:.075em;display:flex;align-items:center;gap:10px;white-space:pre}
+#featureTag:before{content:"";width:22px;height:1px;background:#f6d798}
+#empty .lobby #featuredName{font-size:clamp(34px,3.6vw,50px);font-family:var(--display-font);font-weight:700;letter-spacing:.09em;margin:6px 0 4px;color:#fffdf5;line-height:1.2}
+#featuredDesc{display:block;font-size:15px;line-height:1.65;color:#f0f2e8;letter-spacing:.02em}
+.hero-buttons{gap:12px;margin-top:22px}
+#empty .lobby .hero-buttons button{min-height:46px;padding:10px 20px;font-size:15px}
+#empty .lobby #featuredStart{color:#231e15;background:#f1cd8d;border:1px solid #faddac;font-weight:700;box-shadow:0 2px 8px #0002;gap:14px}
+#empty .lobby #useFeatured{color:#fffdf6;background:#0915188f;border:1px solid #fff8;backdrop-filter:blur(8px)}
+#empty .lobby #useFeatured:hover{background:#172522cc}
+.pick-row{display:flex;align-items:stretch;gap:14px}
+#battlePicks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;gap:10px;min-width:0}
+#empty .lobby #battlePicks button{position:relative;overflow:hidden;padding:0;min-width:0;min-height:0;height:clamp(60px,6vw,80px);border:1px solid #394947;box-shadow:none;opacity:.8}
+#empty .lobby #battlePicks button:is([aria-pressed=true],:hover,:focus-visible){opacity:1;border-color:var(--brass)}
+#empty .lobby #battlePicks button[aria-pressed=true]{box-shadow:0 0 0 2px var(--brass);border-color:#102021}
+#battlePicks img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+#empty .lobby #btnEmptyAtlas{flex:none;align-self:stretch;font-weight:600;padding:6px 16px;background:#142326;color:#e2e9e6;border:1px solid #374947}
+#btnEmptyAtlas svg{color:var(--brass)}
+#quickJoin{display:flex;min-width:0;flex-direction:column;justify-content:space-between;gap:clamp(14px,1.9vh,22px);padding:clamp(22px,2.15vw,32px);border-radius:18px;background:linear-gradient(124deg,#172b2d,#111f23 78%);border:1px solid #304648;box-shadow:0 10px 34px #03070830}
+#empty .lobby #quickJoin h2{font-size:22px;gap:11px;letter-spacing:.02em}
+#quickJoin h2 svg{color:var(--jade);width:23px;height:23px}
+#empty .lobby :is(#quickAdvanced,#btnTour,#recentMore){background:none;border:0;padding:4px 0;gap:2px;font-size:13px;color:#b2c6c4;min-height:32px}
+#empty .lobby :is(#quickAdvanced,#btnTour,#recentMore):hover{color:white}
+#quickAdvanced svg{width:14px}
+.join-fields{display:grid;gap:16px}
+.join-fields label{font-size:14px;color:#dbe7e3;font-weight:500;min-width:0}
+.join-fields label>span{color:var(--smoke);font-size:12px;font-weight:400}
+#quickJoin input[type=text]{margin-top:7px;width:100%;height:46px;border:1px solid #385052;border-radius:9px;color:#f3f7eb;background:#0b181b;font-size:16px;padding:0 14px;box-shadow:none}
+#quickJoin input[type=text]:focus{border-color:var(--jade);outline:none;box-shadow:0 0 0 3px #89d6bf1c}
+#quickJoin input[type=text]::placeholder{font-size:14px;color:#82999b;letter-spacing:0;font-weight:400}
+#quickJoin #quickCode{font-size:20px;letter-spacing:.15em;font-weight:650;font-variant-numeric:tabular-nums}
+#quickJoin #quickCode[aria-invalid=true]{border-color:#f5a183}
+.role-switch{display:grid;grid-template-columns:1fr 1fr;min-width:0;border:1px solid #2c4144;gap:4px;padding:3px;margin:0;background:#0d1a1c;border-radius:10px}
+.role-switch>legend,.role-switch input{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%);padding:0;margin:-1px}
+.role-switch label{display:block;cursor:pointer}
+.role-switch label span{display:flex;align-items:center;justify-content:center;gap:7px;height:36px;border:1px solid transparent;border-radius:7px;color:#b3c7c6;font-size:14px}
+.role-switch svg{width:17px;height:17px}
+.role-switch input:checked+span{color:#c0f4e4;font-weight:600;background:#21443e;border:1px solid #407267}
+.role-switch input:focus-visible+span{outline:2px solid #9cdacb}
+#empty .lobby #quickEnter{min-height:46px;background:#8ad6be;color:#09251e;border:1px solid #a3dfc9;font-size:16px;font-weight:700;letter-spacing:.04em}
+#empty #quickRoleHint,#empty #quickError{font-size:13px;line-height:1.55;margin:0;color:var(--smoke);text-align:center}
+#empty #quickError{color:#ffbc9f;text-align:left;font-size:14px}
+.lobby-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#empty .lobby .lobby-actions button{background:#111f22;border:1px solid #2b3f42;justify-content:flex-start;gap:15px;min-width:0;min-height:80px;text-align:left;padding:14px clamp(14px,1.5vw,22px);font-size:15px;color:#ebede6;font-weight:600;border-radius:12px}
+#empty .lobby .lobby-actions button:hover,#empty .lobby #btnEmptyAtlas:hover,#empty .lobby #allCampaigns:hover{background:#192827;border-color:#73664d}
+.lobby-actions button>svg{height:25px;width:25px;flex:none;color:var(--brass);stroke-width:1.55}
+.lobby-actions small{font-size:12px;display:block;font-weight:400;color:var(--smoke);margin-top:4px}
+.lobby-foot{color:#97adad;font-size:13px}
+.lobby-foot .warn{color:#ffd397}
+#recentSection{order:0}
+#empty .recent-heading h2{font-size:18px}
+.recent-heading span{color:var(--smoke);font-size:13px}
+#recentMore{margin-left:auto}
+#recentGames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+#empty .lobby #recentGames .save-card{justify-content:flex-start;gap:14px;background:#122124;border-color:#324749}
+#recentGames .save-card img,#recentGames .grid-mark{width:30%;height:72px}
+#recentGames .save-card .chev{font-size:22px;margin:0 4px;color:var(--brass)}
+#empty .lobby #recentGames .save-card:hover{border-color:var(--brass);background:#192827}
+#empty .lobby:has(#recentGames button) #recentSection{order:-1}
+#empty .lobby-title{order:-2}
+@media(min-width:761px){#empty .lobby:has(#recentGames button) #feature{min-height:284px}}
+#empty .lobby:has(#recentGames button){gap:16px}
+
+@media(min-width:901px) and (max-height:840px){
+  body.at-home #empty{padding-block:24px}
+  #empty .lobby{gap:16px}
+  #empty .lobby .lobby-actions button{min-height:72px}
+  #empty .lobby:has(#recentGames button){gap:12px}
+  #quickJoin{padding:22px 26px;gap:13px}
+  .join-fields{gap:13px}
+  #feature{min-height:312px}
+  #empty .lobby #battlePicks button{height:62px}
+  #recentGames{margin-top:5px}
+  #recentGames .save-card img,#recentGames .grid-mark{height:64px;width:27%}
+}
+@media(min-width:761px) and (max-width:1070px){
+  body.at-home #empty{padding-inline:3vw}
+  .lobby-grid{gap:16px;grid-template-columns:minmax(0,1.65fr) minmax(299px,1fr)}
+  #quickJoin{padding:21px 19px}
+  #empty .lobby #btnEmptyAtlas{padding:8px 10px;font-size:13px;flex-direction:column;gap:3px}
+  #empty .lobby .lobby-actions button{font-size:14px;gap:10px;padding:12px}
+  .lobby-actions button>svg{width:21px;height:21px}
+  #battlePicks{gap:7px}
+  #recentGames .save-card img,#recentGames .grid-mark{width:26%;height:55px}
+  #empty .lobby #recentGames .save-card{gap:8px}
+  #empty .lobby #recentGames .chev{display:none}
+  #empty .lobby .hero-buttons button{padding-inline:15px}
+}
+@media(max-width:760px) and (min-height:521px),(max-width:620px){
+  body.at-home #empty{padding:17px 14px 24px}
+  #empty .lobby{max-width:530px;gap:14px;margin-block:0}
+  #empty .lobby-title{gap:10px;flex-wrap:wrap}
+  #empty .lobby-title h1{font-size:24px}
+  #empty .lobby #allCampaigns{font-size:13px;min-height:36px;padding:6px 10px}
+  #roomReturn{width:100%;order:4;gap:10px}
+  #lastRoomLabel{max-width:none;font-size:14px;flex:1}
+  .lobby-grid{display:flex;flex-direction:column;gap:14px}
+  #empty .lobby #feature{min-height:222px;border-radius:14px;padding:16px 18px}
+  #empty .lobby #featuredName{font-size:33px}
+  .feature-top{padding-bottom:12px}
+  #featuredDesc{font-size:14px}
+  .feature-top>span{font-size:14px}
+  .hero-buttons{margin-top:14px;gap:10px}
+  #empty .lobby .hero-buttons button{min-height:42px;font-size:14px;padding:8px 12px;gap:8px}
+  #empty .lobby #featuredStart{gap:8px}
+  #featureTag{font-size:12px}
+  #featurePager svg{width:16px}
+  .lobby-host{gap:10px}
+  .pick-row{gap:10px}
+  #battlePicks{gap:6px}
+  #empty .lobby #battlePicks button{border-radius:6px;height:42px}
+  #empty .lobby #btnEmptyAtlas{padding:4px 8px;font-size:13px;gap:6px}
+  #quickJoin{padding:15px 17px;gap:12px;border-radius:14px}
+  #empty .lobby #quickJoin h2{font-size:19px;gap:8px}
+  #quickJoin h2 svg{width:20px}
+  .join-fields{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+  .join-fields label{font-size:13px}
+  #quickJoin input[type=text]{height:43px;padding-inline:10px;margin-top:4px}
+  #quickJoin input[type=text]::placeholder{font-size:13px}
+  #quickJoin #quickCode{font-size:17px;letter-spacing:.085em}
+  #empty .lobby #quickEnter{min-height:43px}
+  #empty #quickRoleHint{font-size:12px}
+  .lobby-actions{gap:9px;grid-template-columns:1fr 1fr}
+  #empty .lobby .lobby-actions button{padding:11px;min-height:57px;gap:10px;font-size:14px}
+  .lobby-actions button>svg{width:21px;height:21px}
+  .lobby-actions small{font-size:11px;margin-top:2px}
+  .lobby-foot{font-size:12px;flex-wrap:wrap}
+  #empty .lobby:has(#recentGames button) #recentSection{order:0}
+  #recentSection .recent-heading{gap:12px}
+  #recentGames{grid-template-columns:1fr;gap:9px}
+  #recentGames .save-card img,#recentGames .grid-mark{height:66px}
+  #empty .lobby:has(#roomReturn:not([hidden])) .lobby-player{order:-1}
+}
+@media(max-width:385px){
+  body.at-home #empty{padding:10px}
+  #empty .lobby,#empty .lobby:has(#recentGames button),.lobby-grid{gap:10px}
+  #empty .lobby #feature{padding:12px 14px;min-height:188px}
+  .feature-top{padding-bottom:8px}
+  #empty .lobby #featuredName{font-size:29px;margin-top:4px}
+  .hero-buttons{gap:8px;margin-top:10px}
+  #empty .lobby .hero-buttons button{padding:7px 9px;gap:6px;font-size:13px}
+  #empty .lobby #btnEmptyAtlas svg,.lobby-actions small{display:none}
+  #empty .lobby .lobby-actions button{min-height:48px}
+  #quickJoin{padding:10px 12px;gap:9px}
+  #quickJoin input[type=text]::placeholder{font-size:12px}
+  #empty .lobby #battlePicks button{height:36px}
+  .lobby-foot{font-size:11px}
+}
+@media(max-width:620px) and (max-height:620px){
+  .lobby-player{order:-1}
+}
+@media(max-height:520px) and (min-width:621px){
+  body.at-home #empty{padding:10px max(13px,env(safe-area-inset-left)) 18px}
+  #empty .lobby,#empty .lobby:has(#recentGames button){gap:10px}
+  #empty .lobby-title{display:flex;height:30px}
+  #empty .lobby #allCampaigns{min-height:30px;padding:4px 10px;background:transparent;border:none}
+  #empty .lobby-title h1{font-size:20px}
+  .lobby-grid{display:grid;gap:12px;grid-template-columns:minmax(305px,1.55fr) minmax(280px,1fr)}
+  .lobby-host{gap:9px}
+  #empty .lobby #feature{min-height:198px;border-radius:13px;padding:12px 16px}
+  #empty .lobby #featuredName{font-size:30px}
+  .hero-buttons{margin-top:12px}
+  .feature-top{padding-bottom:8px}
+  #empty .lobby .hero-buttons button{min-height:39px;font-size:13px;padding:7px 10px;gap:6px}
+  #empty .lobby #battlePicks button{height:42px}
+  #empty .lobby #btnEmptyAtlas{font-size:13px;padding:6px 9px}
+  #btnEmptyAtlas svg{display:none}
+  #quickJoin{gap:8px;padding:10px 13px;border-radius:13px}
+  #empty .lobby #quickJoin h2{font-size:17px}
+  .join-fields{grid-template-columns:1.16fr 1fr;gap:8px}
+  .join-fields label{font-size:12px}
+  #quickJoin input[type=text]{height:39px;margin-top:3px;padding-inline:8px}
+  #quickJoin input[type=text]::placeholder{font-size:12px}
+  #quickJoin #quickCode{letter-spacing:.05em;font-size:17px}
+  #empty #quickRoleHint{font-size:12px}
+  #empty .lobby #quickEnter{min-height:39px;font-size:15px}
+  #empty .lobby:has(#recentGames button) #recentSection{order:0}
+  .lobby-actions{gap:9px}
+  #empty .lobby .lobby-actions button{min-height:46px;font-size:13px;padding:10px;gap:7px}
+  .lobby-actions small{display:none}
+  .lobby-actions button>svg{width:19px}
+}
+
+/* Recents remain compact with one table, many tables or a return-to-room link. */
+@media(min-width:761px) and (min-height:521px){
+  #empty .lobby:has(#recentGames button) #recentSection{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:12px}
+  .recent-heading{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+  .recent-heading span{font-size:12px}
+  #empty .lobby #recentMore{margin:0;min-height:21px;padding:0;font-size:12px;color:var(--jade)}
+  #recentGames{display:flex;gap:10px;margin:0}
+  #empty .lobby #recentGames .save-card{padding:9px 11px;flex:1 1 0;min-width:0;gap:12px}
+  #recentGames .save-card img,#recentGames .grid-mark{width:26%;max-width:103px;height:60px}
+  #recentGames .save-lines{gap:1px}
+  #recentGames .save-lines strong{font-size:16px;letter-spacing:.02em}
+  #recentGames .save-lines small{font-size:12px}
+  #recentGames .save-lines>span{font-size:12px}
+  #recentGames .save-card:only-child .save-lines{grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding-right:10px}
+  #recentGames .save-card:only-child .save-lines small{grid-column:2;grid-row:1/3;align-self:center;font-size:13px}
+  #recentGames .save-card:only-child .save-lines strong{font-size:18px}
+  #recentGames .save-card:only-child .chev{display:flex;align-items:center;gap:8px}
+  #recentGames .save-card:only-child .chev:before{content:"打开存档";font-size:14px}
+}
+@media(max-width:960px) and (min-width:761px){
+  #recentGames:has(.save-card:nth-child(3)) :is(img,.grid-mark){display:none}
+}
+@media(max-width:760px){
+  #empty .lobby:not(:has(#roomReturn:not([hidden]))) #recentSection{order:-1}
+  #empty .lobby:has(#recentGames button){gap:11px}
+  .recent-heading{display:none}
+  #recentGames{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#3d5b58 transparent;margin:0;gap:9px}
+  #empty .lobby #recentGames .save-card{flex:0 0 91%;padding:6px 9px;gap:10px;scroll-snap-align:start}
+  #empty .lobby #recentGames .save-card:only-child{flex-basis:100%}
+  #recentGames .save-card img,#recentGames .save-card .grid-mark{height:49px;width:21%}
+  #recentGames .save-lines{gap:3px}
+  #recentGames .save-lines strong{font-size:15px}
+  #recentGames .save-lines span{font-size:12px}
+  #recentGames .save-lines small{display:none}
+  #recentGames .save-card .chev{display:flex;align-items:center;gap:4px}
+  #recentGames .save-card .chev:before{content:"打开";font-size:13px}
+}
+@media(max-width:760px) and (max-height:729px){
+  #empty .lobby:not(:has(#roomReturn:not([hidden]))) #recentSection{order:0}
+}
+/* Common UI and map tools */
+:root{
+  --bg:var(--coal);--panel:var(--ink);--card:var(--ink-raised);--text:var(--paper);--muted:var(--smoke);
+  --accent:var(--jade);--frost:var(--paper);--guide:#bacbc9;--soft-ink:var(--smoke);--outline:var(--rule);--surface:var(--ink);
+  --studio-edge:var(--rule);--studio-blue:var(--jade);--az:var(--jade);--line:#ecfff012;--line2:#ecfff024;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+#app header{
+  display:flex;align-items:center;justify-content:flex-start;gap:14px;background:#0e1a1d;height:58px;flex-wrap:nowrap;
+  padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));border-bottom:1px solid var(--rule);
+}
+body.at-home #app header{height:66px;padding-inline:max(calc((100vw - var(--lobby-width))/2),4vw)}
+#app header .brand{display:flex;gap:11px;font-size:17px;letter-spacing:.045em;color:#f3eee2;align-items:center;font-weight:650}
+#app header .brand .logo{background:none;box-shadow:none;width:33px;height:33px;border-radius:0}
+.brand .logo svg{width:100%;height:100%}
+#lobbyVersion{display:none;font-size:12px;letter-spacing:.02em;color:#8ba4a3;font-weight:400}
+body.at-home #lobbyVersion{display:block}
+#app .spacer{display:block;flex:1}
+#app header .hdr-group{display:flex;align-items:center;gap:4px;border:0;padding:0;background:none}
+#extras{display:contents}
+#app header #moreToggle,.small-name{display:none}
+#backLobby svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+#app header :is(.hdr-group button,#backLobby,#toolFold){
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;width:auto;
+  flex:none;height:37px;padding:6px 10px;color:#c2d2d0;background:transparent;border:1px solid transparent;
+  font-size:14px;font-weight:500;line-height:1;border-radius:8px;box-shadow:none;
+}
+#app header #toolFold{display:none}
+#app header .hdr-group .icon-btn:not(#btnPanel){padding:6px}
+#app header .hdr-group svg{flex:none;width:18px;height:18px}
+#app header :is(.hdr-group button,#backLobby,#toolFold):hover:not(:disabled){border-color:var(--rule);background:#1c3034;color:white}
+#app header :is(#backLobby,#btnPanel){border-color:#34484b;padding-inline:11px;background:#142326}
+#app header .hdr-group #btnNet{order:7;background:#214a42;color:#b7f3df;border-color:#386b60;font-weight:600;min-width:78px;margin-inline:6px;padding-inline:14px}
+#app header .hdr-group #btnNet.on{background:#91d6c0;color:#09261e;border-color:#b4e4d4}
+#app header .hdr-group #btnNet:hover{filter:brightness(1.12)}
+#app header .hdr-group #btnPlayers{order:6;color:var(--brass)}
+#app header .hdr-group #btnPanel{order:9;margin:0}
+#app header .hdr-group #btnDiorama{color:var(--brass);font-weight:650}
+#app header .hdr-group #btnUndo,#app header .hdr-group #btnRedo{order:-6;padding:6px}
+#app header .hdr-group #btnSnap{order:-5;margin-inline:3px 10px}
+#app header .hdr-group #btnSnap.on{background:#253935;border-color:#3c5851;color:#c4eddd}
+#app header .hdr-group :is(#zoomIn,#zoomOut,#zoomLabel,#btnFit){order:-4}
+#app header .hdr-group :is(#zoomOut,#zoomIn){padding-inline:6px;min-width:33px}
+#app header #zoomLabel{font-size:13px;color:#b9caca;min-width:39px}
+#app header .hdr-group #btnFit{margin-right:9px}
+#app header .hdr-group #btnSettings{margin-left:4px;order:4}
+#app header .hdr-group #btnHelp{order:5}
+body.at-home #app header .hdr-group{gap:10px}
+body.at-home #app header #btnNet{order:2;background:transparent;color:#c2d2d0;border-color:transparent;margin:0;padding-inline:10px;min-width:0}
+body.at-home #app header #btnNet:hover{background:var(--ink-hover)}
+body.at-home #app header .hdr-group #btnSettings{border-left:1px solid var(--rule);margin-left:0;padding-left:20px;border-radius:0}
+body.at-home #app header .hdr-group svg{width:19px;height:19px}
+#app header .hdr-group #btnVideo svg{width:15px;height:15px}
+body:not(.at-home) #app{display:grid;grid-template-areas:"head head" "tools desk";grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#app header{grid-area:head}
+#main{grid-area:desk;min-width:0}
+#app #drawTools{
+  grid-area:tools;display:flex;gap:7px;align-items:center;flex-direction:column;justify-content:flex-start;
+  padding:14px 7px 10px;background:#0e1a1d;box-shadow:none;border:0;border-right:1px solid #2b4042;border-radius:0;
+  min-height:0;overflow:auto;scrollbar-width:thin;
+}
+#app #drawTools button{
+  flex:none;width:51px;min-width:0;height:56px;padding:5px 1px;display:flex;flex-direction:column;gap:5px;
+  align-items:center;justify-content:center;color:#b1c3c3;font-size:12px;line-height:1.25;border-radius:10px;
+}
+#drawTools button svg{width:22px;height:22px}
+#app #drawTools button:hover{background:var(--ink-hover);color:#fff}
+#app #drawTools button.active{background:#443b29;border-color:#76603c;color:#ffdc9d;font-weight:600;box-shadow:inset 0 1px 0 #ffe4af12}
+body.player #app #drawTools [data-tool=token],body.player #app #drawTools [data-tool=wall],
+body.player #app header .hdr-group :is(#btnTables,#btnAtlas,#btnDiorama,#btnUndo,#btnRedo){display:none}
+#stage{background:radial-gradient(ellipse at 50% 50%,#112124,#070e10)}
+#empty.desk-hint:before{color:#c7d7d4;background:#132429f5;border:1px solid #30474b;text-align:center}
+@media(min-width:901px) and (max-width:1279px){
+  #app header{gap:8px;padding-inline:10px}
+  body:not(.at-home) #app header .brand span{display:none}
+  #app header .hdr-group{gap:2px}
+  #app header :is(.hdr-group button,#backLobby){padding-inline:7px;font-size:13px}
+  #app header .hdr-group :is(#btnFit,#btnSnap){margin-inline:1px}
+  #app header .hdr-group #btnNet{min-width:58px;margin-inline:2px;padding-inline:8px}
+}
+@media(min-width:901px) and (max-width:1080px){
+  body:not(.at-home) #app header .brand,body:not(.at-home) #app header .hdr-group :is(#btnTables,#btnAtlas,#btnDiorama,#btnVideo,#btnPanel,#btnNet) svg{display:none}
+  #app header #zoomLabel{display:block}
+}
+@media(max-width:900px){
+  #app header{height:51px;padding-inline:9px;gap:5px}
+  body.at-home #app header{height:57px;padding-inline:3vw}
+  body:not(.at-home) #app header .brand{display:none}
+  #app header #moreToggle,#app header #toolFold{display:inline-flex}
+  #app header .hdr-group{gap:5px}
+  #app header :is(.hdr-group button,#backLobby,#toolFold){height:38px;min-width:36px;padding:6px 9px}
+  #app header #toolFold{padding:6px}
+  #app header .hdr-group #btnNet{margin-inline:2px;padding:6px 10px;min-width:0;order:3}
+  #app header .hdr-group #moreToggle{order:8;padding:6px}
+  #app header .hdr-group #btnUndo{order:-2}
+  body:not(.at-home) #extras{display:none;position:fixed;top:55px;right:10px;max-width:calc(100vw - 20px);width:342px;padding:12px;background:#142327fa;border:1px solid #3a5052;border-radius:14px;box-shadow:0 14px 38px #0008;z-index:90;max-height:calc(100dvh - 64px);overflow:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  body:not(.at-home) #extras.expanded{display:grid}
+  body:not(.at-home) #app header .hdr-group #extras :is(button,#zoomLabel){display:flex;min-height:42px;align-items:center;justify-content:center;padding:4px 2px;gap:5px;margin:0;font-size:13px;background:#1a2d31;border-radius:7px}
+  body:not(.at-home) #app header .hdr-group #extras .small-name{display:inline}
+  body:not(.at-home) #extras #btnSnap:after{display:none}
+  body:not(.at-home) #app header .hdr-group #extras :is(#zoomIn,#zoomOut,#zoomLabel){order:-8}
+  body:not(.at-home) #app header .hdr-group #extras #btnSnap.on{color:#c0f1e2;background:#235043}
+  body.player #app header .hdr-group #extras :is(#btnAtlas,#btnDiorama,#btnRedo){display:none}
+  #app #drawTools{padding:5px 4px;gap:3px}
+  #app #drawTools button{width:45px;height:48px;gap:3px}
+  #app #drawTools button svg{width:20px;height:20px}
+  body.folded #app #drawTools{display:none}
+  body.folded #toolFold svg{transform:rotate(180deg)}
+}
+@media(max-width:900px) and (orientation:portrait),(max-width:689px){
+  body:not(.at-home) #app{grid-template-areas:"head" "tools" "desk";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  #app #drawTools{flex-direction:row;justify-content:center;padding:3px 8px 5px;border-right:0;border-bottom:1px solid #2b4042}
+  #app #drawTools button{flex:1;max-width:91px;height:48px;gap:3px}
+}
+@media(max-width:900px) and (orientation:landscape) and (min-width:690px){
+  #app #drawTools{justify-content:center}
+  #app #drawTools button{height:min(48px,13dvh);padding-block:2px}
+}
+@media(max-width:630px){
+  body.at-home #app header{height:54px;padding-inline:14px}
+  #app header .brand{gap:8px;font-size:15px;padding:0}
+  #app header .brand .logo{width:28px;height:28px}
+  body.at-home #app header #lobbyVersion,body.at-home #app header .hdr-group #btnSettings{display:none}
+  body.at-home #app header .hdr-group{gap:2px}
+  body.at-home #app header .hdr-group button,body.at-home #app header .hdr-group #btnNet{font-size:13px;padding-inline:7px}
+  body.at-home #app header .hdr-group :is(#btnAtlas,#btnNet,#btnVideo) svg{display:none}
+  #app header{gap:3px;padding-inline:7px}
+  #app header .hdr-group{gap:2px}
+  #app header :is(.hdr-group button,#backLobby,#toolFold),#app header .hdr-group :is(#btnPanel,#btnNet,#btnPlayers){font-size:13px;margin:0;padding-inline:7px}
+  #app header .hdr-group :is(#btnTables,#btnPanel,#btnNet) svg{display:none}
+  #app header #backLobby{gap:4px}
+}
+@media(max-width:439px){
+  #app header{padding-inline:5px;gap:1px}
+  #app header :is(.hdr-group button,#backLobby,#toolFold),#app header .hdr-group :is(#btnPanel,#btnNet,#btnPlayers){padding-inline:4px}
+  #app header .hdr-group button#btnNet{font-size:13px;padding-inline:7px}
+  #app header #backLobby svg{display:none}
+}
+@media(max-width:379px){
+  #app header .hdr-group #btnNet.on span{font-size:0}
+  #app header .hdr-group #btnNet.on span:before{content:"联机";font-size:13px}
+  #app header .hdr-group{gap:1px}
+  #app header :is(.hdr-group button,#backLobby,#toolFold){min-width:34px}
+  body.at-home #app header{padding-inline:10px}
+}
+@media(max-height:520px){
+  body.at-home #app header{height:46px}
+}
+
+@media(min-width:901px){#app header .hdr-group #moreToggle{display:none}}
+#mapPane{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1;container-type:inline-size}
+body.at-home #actionBar{display:none}
+#actionBar{flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:4px 12px;color:var(--smoke);background:var(--ink);border-top:1px solid var(--rule);min-width:0}
+#actionBar :is(#coords,#hint,#hud){position:static;inset:auto;transform:none;opacity:1;border:none;margin:0;padding:0;z-index:auto;background:none;backdrop-filter:none;color:var(--smoke);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#actionBar #coords{font-size:12px;min-width:147px}
+#actionBar #scalebar{flex-direction:row;align-items:center;gap:10px;padding-right:3px}
+#actionBar #scaleBar{border-color:#78928f}
+#actionBar :is(#hud,#coords){flex:none}
+#toolAdvice,#pieceActions,#quickLife,#actionBar button{display:flex;align-items:center;gap:6px}
+#actionBar button{height:34px;min-width:34px;padding:5px 12px;flex:none;background:#16282b;color:#d8e4e2;justify-content:center;border-color:#314649;border-radius:7px;white-space:nowrap;font-size:13px;box-shadow:none}
+#actionBar button:not(:disabled):hover{background:#253b3f;border-color:#53716f}
+#actionBar button svg,#tokenList button svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+#actionBar #pieceActions,#actionBar #toolAdvice{flex:1;min-width:0;gap:10px}
+#toolAdvice #hint{color:#b9cdcb}
+#actionBar #stopTool{color:var(--brass);border-color:#715e40;background:#352e21}
+#actionBar #locatePiece{min-width:0;max-width:min(245px,33%);padding-inline:2px 6px;flex:0 1 auto;gap:9px;border-color:transparent;background:transparent;color:var(--brass)}
+#activePiece{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+#quickLife{gap:0}
+#actionBar #lifeValue{font-variant-numeric:tabular-nums;font-weight:600;color:#c1e3de;font-size:13px;min-width:72px}
+#actionBar :is(#lifeMinus,#lifePlus,#pieceUnselect){padding:2px 5px;font-size:19px}
+#quickLife:has(#lifeMinus:not([hidden])) #lifeValue{border-radius:0;border-inline:0}
+#actionBar #lifeMinus{color:#ffb7ac;border-radius:7px 0 0 7px}
+#actionBar #lifePlus{color:#8ae5bf;border-radius:0 7px 7px 0}
+#actionBar #pieceUnselect{border-color:transparent;background:transparent;color:var(--smoke)}
+#actionBar #fitQuick{display:none}
+#layerBar{bottom:12px}
+@container (max-width:850px){
+  #actionBar #coords{display:none}
+}
+@container (max-width:700px){
+  #actionBar #hud{display:none}
+  #actionBar #fitQuick{display:flex;min-width:35px;padding:4px}
+  #actionBar #pieceActions:not([hidden])~#fitQuick{display:none}
+}
+@container (max-width:510px){
+  #actionBar{height:49px;padding:4px 6px;gap:6px}
+  #actionBar button{height:39px;min-width:37px;padding:4px 9px}
+  #actionBar #pieceActions,#actionBar #toolAdvice{gap:6px}
+  #actionBar #pieceCopy{display:none}
+  #actionBar #locatePiece{padding:1px;flex:1;justify-content:flex-start;max-width:none;gap:4px}
+  #actionBar #activePiece{font-size:13px}
+  #actionBar #pieceUnselect{padding-inline:4px}
+  #actionBar #lifeValue{padding-inline:6px;min-width:60px}
+  #actionBar #hint{font-size:12px}
+}
+@container (max-width:360px){
+  #actionBar #locatePiece svg{display:none}
+  #actionBar #pieceActions{gap:4px}
+  #actionBar #lifeValue{font-size:12px;padding-inline:4px}
+}
+@media(max-width:900px){
+  #actionBar #fitQuick{display:flex;min-width:36px;padding:4px}
+  #actionBar #pieceActions:not([hidden])~#fitQuick{display:none}
+  #actionBar{height:calc(49px + env(safe-area-inset-bottom));padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  body:not(.panel-hidden) #actionBar{padding-bottom:4px;height:47px}
+  body:not(.at-home) #app #panel{overflow:auto}
+}
+@media(max-height:510px){
+  #actionBar,body:not(.panel-hidden) #actionBar{height:40px;padding-block:2px}
+  #actionBar button{height:35px}
+}
+#app #panel{background:#0e191d;border-color:var(--rule);color:var(--paper);scrollbar-color:#31474a #101c1f;scrollbar-width:thin;overscroll-behavior:contain}
+@media(min-width:901px){#app #panel{width:clamp(318px,24vw,374px)}}
+#tableStrip{min-height:34px;gap:12px}
+#tableStrip button{font-size:13px;color:#e1ebe8}
+#tableStrip #saveState{font-size:12px;color:var(--jade)}
+#panelNav{background:#0e191df5;gap:4px;padding-block:7px 10px}
+#panelNav button{font-size:13px;color:#adc1c0;background:transparent;border-color:transparent;min-height:36px}
+#panelNav button:hover{background:var(--ink-raised);color:white}
+#panelNav button.on{background:#24453e;border:1px solid #3c675d;color:#ccf7e8}
+#panel .sec{background:#142327;border-color:#283c3f;padding:12px;gap:10px}
+#panel .sec h3{color:#e0eae7;font-size:14px;font-weight:600;letter-spacing:.04em}
+#panel .sec h3:before{background:#ceac6c}
+#panel .sec .hint-row,#panel .sec .empty-row,.tk-book-head,.tk-book-wrap,#panel .sec .hint{color:#9eb4b4!important;line-height:1.65;font-size:12px}
+#panel .sec .row,#panel .sec .check{font-size:13px;color:#cfddda}
+#panel .sec .row .lbl,#panel .lbl{color:#a6bdbb;font-size:12px}
+#panel .count{font-weight:400;font-size:12px;background:#223439;color:#bbcecd}
+#panel :is(button,input,select),.modal-card :is(button,input,select),.studio button{border-radius:8px}
+#panel :is(input:not([type=range],[type=checkbox],[type=color]),select),.modal-card :is(input:not([type=range],[type=checkbox],[type=color]),select){
+  min-height:34px;color:#e5eeeb;background:#0b181b;border:1px solid #304548;box-shadow:none
+}
+#panel :is(input,select):focus,.modal-card :is(input,select):focus{border-color:#679387;box-shadow:0 0 0 2px #88d2bd1c;outline:0}
+#panel input::placeholder,.modal-card input::placeholder{color:#879b9c}
+#panel :is(input[type=range],input[type=checkbox]),.modal-card input[type=checkbox],dialog input{accent-color:#79cbb3}
+#panel .sec button:not(.danger,.x,.ico,.del,.active,.on,.primary-action,.dmg,.heal,.team-chip,[data-preset],[data-prop]),.modal-card button:not(.primary-action,.danger,.save-card,[data-scene],[data-drop-sheet],.on){background:#1c3034;border:1px solid #33494d;color:#d2e2df}
+#panel .sec button:not(:disabled):hover,.modal-card button:not(:disabled):hover{border-color:#647c7c;filter:brightness(1.1)}
+#app #panel .sec :is(#btnAddToken,#btnInitNext,#toBattle,#btnSavePreset),#manager .modal-card :is(#saveCampaign,#createGame,#createScene),#netModal .modal-card #btnNetJoin{color:#bcf4df;background:#1e453d;border:1px solid #3a6d60}
+#app #panel .sec :is(#btnImportMap,#btnInitNext),#app #panel #turnAdvance,#netModal .modal-card #btnNetCreate,dialog.studio .primary-action{color:#10231e;background:#90d6bf;border-color:#a8e1ce;font-weight:650}
+#app #panel .sec .mini{min-height:31px;font-size:12px;padding:5px 9px}
+#app #panel .sec :is(#btnAddToken,#toBattle,#btnImportMap){min-height:35px;font-size:13px}
+#panel[data-mode=tokens] #turnCard{padding:13px 14px;background:linear-gradient(125deg,#1e3935,#15282b);border-color:#355951}
+#turnCard .turn-top,#turnCard #turnStatus{color:#c1e4d9;font-size:13px}
+#turnCard #turnStatus{color:var(--jade)}
+#turnCard :is(#turnNext,#turnVitals){color:#b8cecc}
+#turnCard #turnAdvance{min-height:35px}
+#turnCard.preparing #turnActor{display:none}
+#turnCard.preparing .turn-actions{margin-top:9px}
+body.player #turnCard.preparing .turn-actions{display:none}
+#battleVision{order:3}
+#teamQuickRow,#teamQuickList{order:4}
+#teamSummary{order:5}
+#tokenBookWrap{order:6}
+#teamSummary:empty,#editor:has(>.hint-row:only-child):not(:has(input)){display:none}
+#panel .sec:has(#tokenCount) #editor{gap:8px}
+#editor .row:has(#tkName){order:-6}
+#editor .row:has(#tkHp){order:-5}
+#editor .hp-quick{order:-4}
+#editor .row:has(#tkStatus){order:-3}
+#editor .row:has(#tkAva){order:-2}
+#editor .hp-quick button{font-size:14px;min-height:33px;border:1px solid #304649}
+#editor .hp-quick button.dmg{background:#382529;border-color:#62383a;color:#ffb2af}
+#editor .hp-quick button.heal{background:#173631;border-color:#34584d;color:#a1e4c8}
+#editor .dpad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,36px)}
+.tk-row.sel,.ar-row.sel{border-color:#43796d;background:#20413c}
+#tokenList .tk-row{min-height:48px;color:#deebe7;padding:5px;gap:7px}
+#tokenList .tk-row .ava{width:32px;height:32px;flex-shrink:0}
+#tokenList .tk-row .nm{flex:1;min-width:0;font-size:14px}
+#tokenList .tk-row .nm i{color:#a2b7b5}
+#tokenList .tk-row :is(.ico,.x){padding:3px;display:grid;place-items:center;background:transparent;border-color:transparent;width:33px;height:34px;color:#9bb4b2;font-size:19px}
+#tokenList .tk-row .x:hover{color:#ffc0bb;background:#4b282b}
+.piece-hp{color:#b5dfd1;font-size:12px;white-space:nowrap}
+.piece-tag{background:#493b29;color:#efd1a0;font-size:11px;border-radius:4px;padding:2px 4px}
+#app #panel #bridgeOptions{background:#142e31;border-color:#395657}
+#app #panel #bridgeNote{color:var(--smoke)}
+@media(max-width:900px){
+  #app #panel .sec button:not(.x,.ico,.del,[data-preset]),#app #panel .sec .mini,#panelNav button{min-height:37px}
+  #panel :is(input:not([type=range],[type=checkbox],[type=color]),select){min-height:37px;font-size:14px}
+  #app #panel .sec{padding:10px}
+  #app #panel .sec :is(#btnTokensFloat,#btnInitFloat){min-width:36px}
+  #app #panel .sec .row{gap:5px}
+  #app #panel .sec .row input.grow{width:0;min-width:0}
+}
+
+#panelHandle{display:none}
+@media(max-width:900px) and (orientation:portrait){
+  body:not(.panel-hidden,.at-home,.previewing) #app #panelHandle{display:grid;place-items:center;cursor:ns-resize;border-top:1px solid var(--rule);touch-action:none;flex:none;height:16px;background:var(--ink)}
+  #panelHandle::before{content:"";width:66px;height:5px;border-radius:4px;background:#55716f}
+  #panelHandle:is(:hover,:active,:focus)::before{background:var(--jade)}
+  #app #main #panel{height:min(var(--drawer,46dvh),66%);min-height:0;border-radius:0;box-shadow:none;border-top:0;padding-top:5px}
+  #app #main #tableStrip{min-height:27px}
+  #app #main #panelNav{top:-5px}
+}
+
+/* Dialogs and local records */
+#manager .modal-card,.modal-card,.tour-card,dialog.studio,.ctx,.float-panel{background:#112024;border:1px solid #354b4d;color:#ebf2ee;box-shadow:0 24px 94px #0009}
+:where(.modal-card,.tour-card) :is(p,li),.modal-card ul,#manager p,.studio p{color:#b8ccca;line-height:1.75;font-size:13px}
+.modal-card :is(h2,h3),dialog.studio :is(h2,h3),.tour-card h2{color:#f6f2e7}
+.modal-card h2{font-size:20px;letter-spacing:.025em}
+.modal-card h4{color:var(--brass);font-size:13px}
+#manager .modal-card{width:min(658px,100%)}
+#manager .modal-card .manage-label b{font-size:15px}
+#manager .modal-card :is(.manage-tools,.manage-foot,.manage-label) button{min-height:36px;font-size:13px}
+#manager .modal-card :is(.manage-foot,.manage-tools){gap:9px}
+#manager .modal-card .manage-label button{font-size:12px}
+#manager #sceneCards button[data-scene]{background:#192b2f;color:#e0eae8;border:1px solid #344a4b}
+#manager #sceneCards button[data-scene][aria-pressed=true]{background:#1e4039;border-color:#629c87}
+#manager #sceneCards small,.save-lines>span,.save-lines small,#manager p{color:#afc4c3}
+#saveSearch{display:flex;gap:8px;margin-top:12px}
+#saveSearch #findGame{flex:1;min-width:110px;max-width:100%;height:38px}
+#saveSearch #sortGames{min-width:90px;height:38px}
+#manager #savedGames .save-card{background:#14272b;border-color:#31494b;text-align:left}
+#manager #savedGames .save-card:hover{background:#192d31;border-color:#967c50}
+.save-card .chev{color:var(--brass)}
+#manager .modal-card [data-remove],#manager .modal-card [data-drop-sheet]{color:#ffb8ac}
+#manager .modal-card [data-remove]{background:#312426;border-color:#543638}
+#manager .modal-card [data-remove]:hover{background:#552d31}
+#manager .modal-card #newTableTab{color:var(--jade);font-weight:550}
+#manager .modal-card #loadCampaign{border-color:#886f4d;color:#f2cd95;background:#342e24}
+#manager .modal-card #closeManager{min-width:38px;height:38px;font-size:22px}
+.grid-mark{background:repeating-linear-gradient(0deg,#9bdaba14 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,#9bdaba14 0 1px,transparent 1px 16px),#1b3939;color:#c3ded6}
+.studio-bar,.fp-head,.ctx-item:hover{background:#15272b;border-color:#2b4246}
+.studio-bar :is(h2,span),.atlas-name span,.atlas-detail p,.studio :is(.check,.atlas-fine){color:#c3d5d4}
+.atlas-browser{background:#0d1a1d}
+.atlas-tile[aria-pressed=true],#presetMaps .atlas-strip button.on{border-color:#ffe3a9;outline-color:#e6bb77}
+.atlas-filters button[aria-pressed=true],#chapters button.current,#layerBar button[aria-pressed=true],#cutDeck[aria-pressed=true]{background:#22463f;border-color:#487f6f;color:#c2f1e1}
+#layerBar,#previewBar,#roomProgress,#hudPill,.toast-item{background:#102527f5;border-color:#415b59;color:#e4f0ed}
+#roomProgress.warn{background:#412f1e;color:#ffe1ae}
+#layerBar button:hover{background:#2a4546}
+#netModal:has(#netSolo:not([hidden])) .modal-card{width:min(720px,100%)}
+#netModal .modal-card{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a5556 transparent}
+#netModal .modal-card h2{font-size:21px}
+#netSolo .net-choices{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:13px}
+.net-choices>section{display:flex;flex-direction:column;min-width:0;border-radius:13px;background:#0d1a1d;border:1px solid #2e4144;padding:16px 17px}
+#netModal .net-choices :is(input,button,select){min-width:0;font-size:14px}
+#netSolo .net-choices h3{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--jade)}
+#netSolo .net-host h3{color:var(--brass)}
+#netSolo .net-choices p{font-size:13px;color:#afc4c3;margin:0;line-height:1.65}
+#netSolo .net-guest #joinRoute{min-height:44px;margin-bottom:auto}
+#netSolo .net-choices label{padding-top:16px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#d7e3dc;font-size:13px}
+.net-choices label span{font-size:12px;color:#9cb2b0}
+#netModal .modal-card #btnNetCreate{background:#efcc8e;border-color:#f6d99f;color:#272115;min-height:43px;font-size:15px;font-weight:650}
+#netModal .modal-card #btnNetJoin{background:#8cd7c0;border-color:#a6e4d2;color:#0c221e;min-height:43px;font-size:15px;font-weight:650}
+#netModal .modal-card #netCode{flex:1.2!important;letter-spacing:.1em}
+#netCode::placeholder{letter-spacing:normal;font-size:13px}
+#netModal #netSolo .net-note{font-size:12px;color:#a0b5b5;margin:12px 0 0}
+#netModal .modal-foot{margin-top:15px;border-color:var(--rule)}
+#netStatus{font-size:14px;color:var(--jade)}
+#netStatus.warn{padding:11px 13px;color:#ffda9c;border:1px solid #685235;background:#342c20;border-radius:9px}
+#netLive .room-code{font-size:23px;color:var(--brass);background:#1d2e2f;border-color:#465957}
+#networkTest{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:12px;color:#b3c6c5}
+#networkTest #runNetTest,#netModal .modal-card #netClose{min-height:38px;padding-inline:16px;color:#dceae6}
+#netReport{flex-basis:100%;font-size:13px;line-height:1.75;color:#dcebe6;background:#1b3432;border:1px solid #31534d;border-radius:9px;padding:10px 12px}
+#netModal #netTransport{color:#9db3b2}
+@media(max-width:659px){
+  #netSolo .net-choices{grid-template-columns:1fr;gap:11px}
+  #netSolo .net-guest{order:-1}
+  #netSolo .net-choices :is(.net-host,.net-guest){padding:12px}
+  #netSolo .net-guest #joinRoute{min-height:0}
+  #netSolo .net-choices label{padding-top:9px}
+  #netSolo .net-choices h3{margin-bottom:4px}
+  #netSolo .net-choices .row{margin-top:8px}
+  #netModal .net-choices input{font-size:16px}
+  #netModal #netSolo #networkTest{margin-top:12px;gap:7px}
+  #netModal .modal-card .modal-foot{position:sticky;bottom:-16px;background:#112024;padding-bottom:10px;box-shadow:0 -6px 10px #112024}
+}
+@media(max-width:460px){
+  #manager .modal-card{padding:14px 12px}
+  #manager .modal-card :is(.manage-tools,.manage-foot){gap:6px}
+  #manager .modal-card .manage-tools button{flex:1 0 40%}
+  #manager .modal-card .manage-tools #findGame{width:0;min-width:90px}
+  #manager .modal-card .manage-foot button{font-size:12px;padding:6px 9px}
+  #manager .modal-card .manage-foot #newTableTab{margin-left:0}
+  #manager .modal-card .save-card{padding:6px}
+  #manager #savedGames .save-card img,#manager #savedGames .grid-mark{max-width:28%;height:52px}
+  #savedGames .save-card .chev{display:none}
+  #manager .modal-card .save-card .save-lines{gap:2px}
+  .save-lines small,#manager .modal-card .save-lines>span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #app *,dialog.studio *{scroll-behavior:auto;transition-duration:0s!important;animation-duration:.01ms!important}
+}
+
+/* Keep the search field and footer accessible while the topics scroll. */
+body.at-home #setFiles{display:none}
+#modal{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#modal .modal-card{
+  width:min(650px,100%);height:min(730px,91dvh);max-height:100%;overflow:hidden;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0;
+  --help-pad:clamp(14px,3.6vw,26px)
+}
+#modal .help-head{padding:var(--help-pad) var(--help-pad) 15px;border-bottom:1px solid var(--rule)}
+#modal .help-head h2{font-size:clamp(18px,3vw,22px);line-height:1.25;margin:0 0 14px}
+#modal #helpSearch{font-size:15px;width:100%;min-height:42px;padding:7px 12px;outline-offset:1px;border-radius:9px}
+#helpTopics{overflow:auto;overscroll-behavior:contain;padding:0 var(--help-pad) 14px;scrollbar-color:#456769 transparent;scrollbar-width:thin}
+#helpTopics details{border-bottom:1px solid var(--rule)}
+#helpTopics summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;font-weight:550;min-height:51px;padding:12px 0;font-size:15px;line-height:1.55;gap:8px}
+#helpTopics summary::-webkit-details-marker{display:none}
+#helpTopics summary:after{content:"";width:7px;height:7px;border-bottom:1.6px solid;border-right:1.6px solid;transform:rotate(45deg);margin:-3px 5px 0 0;color:var(--smoke)}
+#helpTopics summary:focus-visible{outline:2px solid var(--jade);outline-offset:-2px;border-radius:6px}
+#helpTopics summary:hover,#helpTopics details[open] summary{color:var(--jade)}
+#helpTopics details[open] summary:after{transform:rotate(225deg);color:var(--jade);margin-top:3px}
+#helpTopics ul{font-size:14px;line-height:1.8;color:#c5d3d0;margin:0 0 17px;padding-left:20px}
+#helpTopics li+li{margin-top:7px}
+#helpTopics li::marker{color:var(--brass)}
+#helpTopics b{color:#f3d9a8;font-weight:550}
+#helpEmpty{font-size:14px;line-height:1.8;color:var(--smoke);padding:12px 0}
+#modal .modal-foot{position:static;margin:0;background:#142327;gap:6px;padding:12px var(--help-pad);border-color:var(--rule)}
+#modal .modal-foot .credit{color:var(--smoke);line-height:1.55;overflow-wrap:anywhere}
+#modal .modal-foot button{min-height:40px;padding:6px clamp(8px,2vw,16px);font-size:14px;white-space:nowrap}
+#modal .modal-foot #modalClose,#tour .tour-nav #tourNext{background:var(--jade);border-color:#abdfce;color:#0e211e;font-weight:600}
+#tour .tour-card{max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain}
+#tour #tourBody p{color:#c7d5d3;font-size:14px;line-height:1.85}
+#tour #tourBody b,#tour #tourKicker{color:var(--jade)}
+#tour #tourDots i.on{background:var(--jade)}
+@media(max-width:460px){
+  #modal .modal-card{height:min(720px,96dvh)}
+  #modal .modal-foot{flex-wrap:wrap;justify-content:flex-end}
+  #modal .modal-foot .credit{width:100%;max-width:none;text-align:center}
+  #modal .modal-foot span[style]{display:none}
+  #modal .modal-foot button{flex:1}
+  #modal #helpSearch{font-size:16px}
+}
+@media(max-height:480px){
+  #modal .help-head,#modal .modal-foot{padding-block:8px}
+  #modal .help-head h2{display:none}
+  #modal .modal-card{height:100%}
+}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/><path d="M12 2v20M4 7l8 5 8-5M4 17l8-5 8 5" opacity=".75"/></svg></div>跑团地图</div>
-    <div class="tools" id="drawTools" aria-label="绘图工具">
-      <button data-tool="select" title="选择 / 移动棋子 (V)">
-        <svg viewBox="0 0 24 24"><path d="M5.5 3.5 19 11l-6.2 1.7L9.9 19z"/></svg>
-      </button>
-      <button data-tool="token" title="放置棋子 (T)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.8 19.5c.6-3.6 3-5.8 6.2-5.8s5.6 2.2 6.2 5.8"/></svg>
-      </button>
-      <button data-tool="circle" title="圆形范围 (C)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
-      </button>
-      <button data-tool="cone" title="扇形范围 (F)">
-        <svg viewBox="0 0 24 24"><path d="M12 12 20.4 6.4A9 9 0 0 1 20.4 17.6Z"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
-      </button>
-      <button data-tool="measure" title="测距 (M)">
-        <svg viewBox="0 0 24 24"><path d="M3.6 16.4 16.4 3.6l4 4L7.6 20.4z"/><path d="M8.4 11.6l2 2M11.2 8.8l2 2M14 6l2 2"/></svg>
-      </button>
-      <button data-tool="wall" title="画墙 (W) · 挡移动与视线">
-        <svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="9" rx="1.4"/><path d="M9.2 7.5v9M14.8 7.5v9M3.5 12h5.7M14.8 12h5.7M9.2 7.5h5.6M9.2 16.5h5.6"/></svg>
-      </button>
-    </div>
+    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#d8b775" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M14 14l36 36M14 50l36-36" opacity=".62" stroke-width="1.8"/></g><path fill="#f3d693" d="M32 0 39 25 64 32 39 39 32 64 25 39 0 32 25 25Z"/><path fill="#af874b" d="m32 0 7 25-7 7zm32 32-25 7-7-7zM32 64l-7-25 7-7zm-32-32 25-7 7 7z"/><path fill="#112422" d="m32 22 10 10-10 10-10-10z"/><path fill="#f7e5bb" d="m32 27 5 5-5 5-5-5z"/></svg></div><span>跑团地图</span><small id="lobbyVersion">v0.7.0</small></div>
+    <button id="backLobby" title="保存进度并回到大厅" aria-label="回到大厅"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-2v11h5v-6h4v6h5V9"/></svg><span>大厅</span></button>
     <button id="toolFold" class="icon-btn" aria-label="收起绘图工具" aria-expanded="true" aria-controls="drawTools"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
     <div class="spacer"></div>
     <div class="hdr-group">
-      <button id="btnSnap" class="on" title="捕捉：格子中心 / 棋子（关闭后自由放置）"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.2 3h3.6v8.6a2.2 2.2 0 0 0 4.4 0V3h3.6v8.6a5.8 5.8 0 0 1-11.6 0Z" fill="currentColor"/><path d="M6.2 3h3.6v3.2H6.2zM14.2 3h3.6v3.2h-3.6z" fill="rgba(10,18,30,.55)"/></svg></button>
-      <button id="btnUndo" title="撤销 (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-      <button id="btnRedo" title="重做 (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
-      <button id="btnTables" title="战局与场景">战局</button>
-      <button id="btnNet" title="联机跑团">联机</button>
+      <button aria-label="撤销" id="btnUndo" title="撤销 (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="small-name">撤销</span></button>
+      <button id="btnTables" title="战局与场景"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 2h9v12H3Zm0-9h18"/></svg>战局</button>
       <button id="btnPlayers" hidden title="玩家列表（在线/离线、绑定、踢人）">成员</button>
-      <button id="btnAtlas" title="浏览原创地图">图库</button>
-      <button id="btnDiorama" title="查看 3D 沙盘，回到平面后编辑" aria-label="3D 沙盘预览">3D</button>
-      <button id="btnVideo" title="观看开团教学视频"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>教程</button>
-      <button id="zoomOut" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-      <span id="zoomLabel">100%</span>
-      <button id="zoomIn" title="放大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button id="btnFit" title="适配视图（导入地图或窗口变化时自动适配）">适配</button>
+      <button id="btnNet" title="联机跑团"><svg viewBox="0 0 24 24"><circle cx="12" cy="17" r="1"/><path d="M3 9a13 13 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 3a5 5 0 0 1 6 0"/></svg><span>联机</span></button>
+      <button id="moreToggle" aria-label="更多操作" title="更多操作" aria-controls="extras" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button>
+      <div id="extras">
+        <button aria-label="重做" id="btnRedo" title="重做 (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span class="small-name">重做</span></button>
+        <button aria-label="网格吸附" id="btnSnap" class="on" title="捕捉：格子中心 / 棋子（关闭后自由放置）"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.2 3h3.6v8.6a2.2 2.2 0 0 0 4.4 0V3h3.6v8.6a5.8 5.8 0 0 1-11.6 0Z" fill="currentColor"/><path d="M6.2 3h3.6v3.2H6.2zM14.2 3h3.6v3.2h-3.6z" fill="rgba(10,18,30,.55)"/></svg><span class="small-name">网格吸附</span></button>
+        <button id="btnAtlas" title="浏览原创地图"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg>图库</button>
+        <button id="btnDiorama" title="查看 3D 沙盘，回到平面后编辑" aria-label="3D 沙盘预览"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10"/></svg>3D</button>
+        <button id="btnVideo" title="观看开团教学视频"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>教程</button>
+        <button aria-label="缩小" id="zoomOut" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span class="small-name">缩小</span></button>
+        <span id="zoomLabel">100%</span>
+        <button aria-label="放大" id="zoomIn" title="放大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="small-name">放大</span></button>
+        <button aria-label="适配视图" id="btnFit" title="适配视图（导入地图或窗口变化时自动适配）">适配</button>
+        <button aria-label="设置" class="icon-btn" id="btnSettings" title="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.44 1.06H21a2 2 0 1 1 0 4h-.09c-.65.06-1.18.46-1.51 1.06z"/></svg><span class="small-name">设置</span></button>
+        <button aria-label="帮助" class="icon-btn" id="btnHelp" title="帮助"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.1-2.5 3.8"/><circle cx="12" cy="17.2" r=".8" fill="currentColor" stroke="none"/></svg><span class="small-name">帮助</span></button>
+      </div>
+      <button aria-label="展开或收起面板" class="icon-btn" id="btnPanel" title="收起 / 展开面板"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/></svg><span>面板</span></button>
     </div>
-    <button class="icon-btn" id="btnPanel" title="收起 / 展开面板"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <button class="icon-btn" id="btnSettings" title="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.44 1.06H21a2 2 0 1 1 0 4h-.09c-.65.06-1.18.46-1.51 1.06z"/></svg></button><button class="icon-btn" id="btnHelp" title="帮助"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.1-2.5 3.8"/><circle cx="12" cy="17.2" r=".8" fill="currentColor" stroke="none"/></svg></button>
   </header>
 
+    <div class="tools" id="drawTools" role="group" aria-label="绘图工具">
+      <button data-tool="select" title="选择 / 移动棋子 (V)">
+        <svg viewBox="0 0 24 24"><path d="M5.5 3.5 19 11l-6.2 1.7L9.9 19z"/></svg><span>选择</span>
+      </button>
+      <button data-tool="token" title="放置棋子 (T)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.8 19.5c.6-3.6 3-5.8 6.2-5.8s5.6 2.2 6.2 5.8"/></svg><span>棋子</span>
+      </button>
+      <button data-tool="circle" title="圆形范围 (C)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>圆形</span>
+      </button>
+      <button data-tool="cone" title="扇形范围 (F)">
+        <svg viewBox="0 0 24 24"><path d="M12 12 20.4 6.4A9 9 0 0 1 20.4 17.6Z"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><span>扇形</span>
+      </button>
+      <button data-tool="measure" title="测距 (M)">
+        <svg viewBox="0 0 24 24"><path d="M3.6 16.4 16.4 3.6l4 4L7.6 20.4z"/><path d="M8.4 11.6l2 2M11.2 8.8l2 2M14 6l2 2"/></svg><span>测距</span>
+      </button>
+      <button data-tool="wall" title="画墙 (W) · 挡移动与视线">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="9" rx="1.4"/><path d="M9.2 7.5v9M14.8 7.5v9M3.5 12h5.7M14.8 12h5.7M9.2 7.5h5.6M9.2 16.5h5.6"/></svg><span>画墙</span>
+      </button>
+    </div>
   <main id="main">
+    <div id="mapPane">
     <div id="stage">
       <canvas id="board"></canvas>
       <div id="hudPill" hidden></div>
       <div id="empty">
         <div class="lobby">
-          <div class="lobby-title"><h1>开团大厅</h1><span id="lobbyVersion">v0.6.0</span></div>
+          <div class="lobby-title">
+            <h1 tabindex="-1" id="lobbyTitle">开团大厅</h1>
+            <div id="roomReturn" hidden>
+              <span class="room-note" id="lastRoomLabel"></span>
+              <button id="resumeRoom"></button>
+              <button id="forgetRoom" aria-label="清除本页的房间记录" title="清除本页的房间记录">×</button>
+            </div>
+            <button id="allCampaigns"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 2h9v12H3Zm0-9h18"/></svg>战局管理<span id="saveCount" hidden></span></button>
+          </div>
           <div class="lobby-grid">
-            <section class="lobby-host">
-              <div class="home-label"><h2 id="homeHostTitle">开始主持</h2><button id="allCampaigns">管理战局 <span>›</span></button></div>
-              <div id="recentGames"></div>
+            <section class="lobby-host" aria-label="选择地图开局">
               <div id="feature">
                 <div id="welcomeArt" aria-hidden="true"></div>
-                <div class="feature-name"><span>推荐战场</span><strong id="featuredName"></strong><div id="featuredDesc"></div></div>
-                <button id="useFeatured" title="预览所选地图">预览地图 <span>↗</span></button>
+                <div class="feature-top">
+                  <span id="homeHostTitle"><svg viewBox="0 0 24 24"><path d="M4 18 2 6l6 5 4-8 4 8 6-5-2 12H4Zm1 3h14"/></svg>主持开团</span>
+                  <div id="featurePager">
+                    <button id="prevArt" aria-label="上一张地图"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+                    <span id="mapNumber">01 / 10</span>
+                    <button id="nextArt" aria-label="下一张地图"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+                  </div>
+                </div>
+                <div class="feature-name" aria-live="polite" aria-atomic="true">
+                  <div id="featureTag"></div>
+                  <h2 id="featuredName"></h2>
+                  <span id="featuredDesc"></span>
+                </div>
+                <div class="hero-buttons">
+                  <button id="featuredStart">用这张图开局 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+                  <button id="useFeatured" title="预览地图，调整网格与墙体"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>预览设置</button>
+                </div>
               </div>
-              <div id="battlePicks" aria-label="推荐战场"></div>
-              <div class="lobby-actions">
-                <button id="btnEmptyAtlas" class="primary-action"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg>浏览 10 张地图</button>
-                <button id="blankDesk">新建空白战局</button>
+              <div class="pick-row">
+                <div id="battlePicks" aria-label="快速选图"></div>
+                <button id="btnEmptyAtlas"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg>浏览 10 张地图</button>
               </div>
-              <div class="home-links"><button id="btnEmptyImport">导入底图</button><i></i><button id="startImport">导入存档</button><i></i><button id="btnEmptyVideo">视频教学</button><i></i><button id="btnTour">图文指南</button></div>
             </section>
             <form id="quickJoin" class="lobby-player" novalidate>
-              <div class="home-label"><h2>加入房间</h2><span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 12H3m7-4 4 4-4 4M13 4h7v16h-7"/></svg></span></div>
-              <label for="quickCode">六位房间码</label>
-              <input id="quickCode" type="text" placeholder="输入房间码" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-              <label for="quickName">角色名</label>
-              <input id="quickName" type="text" placeholder="你的名字" maxlength="24" autocomplete="off">
+              <div class="home-label"><h2><svg viewBox="0 0 24 24"><path d="M14 12H2m8-4 4 4-4 4M9 6V3h12v18H9v-3"/></svg>加入房间</h2><button id="quickAdvanced" type="button" title="联机设置与四位码">联机设置<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+              <div class="join-fields">
+                <label for="quickCode">房间码
+                  <input id="quickCode" type="text" placeholder="六位码或邀请链接" maxlength="512" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="quickError" required>
+                </label>
+                <label for="quickName">角色名 <span>选填</span>
+                  <input id="quickName" type="text" placeholder="你的名字" maxlength="24" autocomplete="off">
+                </label>
+              </div>
               <fieldset class="role-switch"><legend>加入身份</legend>
-                <label><input name="joinRole" type="radio" value="player" checked><span>玩家</span></label>
-                <label><input name="joinRole" type="radio" value="audience"><span>申请旁观</span></label>
+                <label><input name="joinRole" type="radio" value="player" checked><span><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>玩家</span></label>
+                <label><input name="joinRole" type="radio" value="audience"><span><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>申请旁观</span></label>
               </fieldset>
               <p id="quickError" role="alert" hidden></p>
               <button id="quickEnter" class="primary-action" type="submit">加入房间</button>
-              <p id="quickRoleHint">进入后，由主持人为你分配棋子。</p>
+              <p id="quickRoleHint">加入后，主持人会为你分配棋子。</p>
             </form>
           </div>
-          <div class="lobby-foot"><span>战局保存在当前浏览器，可导出存档备份。</span><button id="quickAdvanced">联机设置与四位码 <span>›</span></button></div>
+          <div class="lobby-actions">
+            <button id="blankDesk"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 12h9M12 7.5v9"/></svg><span>新建空白战局<small>从空白网格开始</small></span></button>
+            <button id="btnEmptyImport"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m3.5 17 4-4 3 3 5.5-6 5 6"/></svg><span>导入底图<small>使用自己的图片</small></span></button>
+            <button id="startImport"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>导入存档<small>单场景或整团存档</small></span></button>
+            <button id="btnEmptyVideo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg><span>视频教学<small>三分钟学会开团</small></span></button>
+          </div>
+          <section id="recentSection" hidden aria-label="最近战局">
+            <div class="recent-heading"><h2>最近战局</h2><span>仅在本机打开</span><button id="recentMore">查看全部 ›</button></div>
+            <div id="recentGames"></div>
+          </section>
+          <div class="lobby-foot"><span id="storageNote">存档保存在当前浏览器，换设备前请导出。</span><button id="btnTour">图文指南</button></div>
         </div>
       </div>
       <div id="roomProgress" role="status" hidden></div>
       <div id="layerBar" hidden aria-label="石桥显示层"><button data-layer="all">全部</button><button data-layer="deck">桥上</button><button data-layer="ground">地面与桥下</button></div>
       <div id="previewBar"  hidden><b></b><button id="quitPreview">退出预览</button></div>
-      <div id="hud">
-        <div id="scalebar"><div id="scaleBar"></div><span id="scaleLabel">2 m</span></div>
-      </div>
-      <div id="coords"></div>
-      <div id="hint"></div>
       <div id="bindOverlay" hidden><div><h3>等待主持人绑定棋子…</h3><p>主持人把你分配到棋子后，画面会自动出现。</p></div></div>
       <button id="btnSetupFinish" hidden>布场中 · 完成布场</button>
       <div id="toast"></div>
   <div id="ctx" class="ctx" hidden><div id="ctxBody"></div></div>
     </div>
 
+    <div id="actionBar" role="group" aria-label="地图快捷操作">
+      <div id="toolAdvice"><span id="hint"></span><button id="stopTool">结束工具</button></div>
+      <div id="pieceActions" hidden>
+        <button id="locatePiece" title="定位到选中棋子" aria-label="定位到选中棋子"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg><b id="activePiece"></b></button>
+        <div id="quickLife">
+          <button id="lifeMinus" title="扣除 1 点生命" aria-label="扣除 1 点生命">−</button>
+          <button id="lifeValue" title="编辑生命值"></button>
+          <button id="lifePlus" title="恢复 1 点生命" aria-label="恢复 1 点生命">+</button>
+        </div>
+        <button id="pieceEdit">编辑</button>
+        <button id="pieceCopy" title="复制选中的棋子">复制</button>
+        <button id="pieceUnselect" title="取消选择" aria-label="取消选择">×</button>
+      </div>
+      <button id="findMine" hidden>定位我的棋子</button>
+      <button id="fitQuick" title="适配地图" aria-label="适配地图"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      <div id="hud">
+        <div id="scalebar"><div id="scaleBar"></div><span id="scaleLabel">2 m</span></div>
+      </div>
+      <div id="coords"></div>
+    </div>
+    </div>
+    <div id="panelHandle" role="separator" tabindex="0" aria-label="拖动调整地图和面板高度" aria-controls="panel" aria-orientation="horizontal"></div>
     <aside id="panel" data-mode="map">
       <div id="tableStrip"><button id="tableName" title="管理战局与场景"></button><button id="saveState" title="本机保存状态 · 点击导出备份">编辑后自动保存</button></div>
       <nav class="panel-nav" id="panelNav" aria-label="面板快捷跳转">
@@ -1241,6 +1857,10 @@ body:not(.at-home) #toast{left:14px;transform:none;align-items:flex-start;max-wi
     </div>
     <div id="localGames">
       <div class="manage-label"><b>本机战局</b><button id="createGame" class="mini">＋ 新战局</button></div>
+      <div class="manage-tools" id="saveSearch" hidden>
+        <input id="findGame" type="search" autocomplete="off" placeholder="搜索团名、场景或底图" aria-label="搜索本机战局">
+        <select id="sortGames" aria-label="战局排序"><option value="recent">最近编辑</option><option value="name">按名称</option></select>
+      </div>
       <div id="savedGames"></div>
     </div>
     <div class="manage-foot"><button id="goLobby">回到大厅</button><button id="saveCurrent">导出单场</button><button id="saveCampaign">导出整团</button><button id="loadCampaign">导入存档</button><a target="_blank" rel="noopener" href="./" id="newTableTab">另开一团 ↗</a></div>
@@ -1254,14 +1874,28 @@ body:not(.at-home) #toast{left:14px;transform:none;align-items:flex-start;max-wi
     <p id="netStatus" role="status" aria-live="polite" hidden></p>
     <div id="netPending" hidden><button id="netCancel">取消连接</button></div>
     <div id="netSolo">
-      <p class="hint">默认使用六位码直连。开房后保持页面打开，在「成员」中把棋子分给玩家。只把房间码分享给信任的人。</p>
-      <div class="row"><select id="netRoute" class="grow" aria-label="开房方式"><option value="direct">六位码直连 · WebRTC</option><option value="legacy">四位码兼容 · Supabase</option></select></div>
-      <div class="row"><button class="grow primary-action" id="btnNetCreate">开房间（我是主持人）</button></div>
-      <div class="join-divider">或加入已有房间</div>
-      <div class="row"><input id="netCode" placeholder="房间码" aria-label="房间码" autocomplete="off" autocapitalize="characters" maxlength="6" style="flex:1;min-width:0"><input id="netName" placeholder="你的名字" maxlength="24" aria-label="你的名字" style="flex:1;min-width:0"></div>
-      <div class="row"><select id="netJoinAs" class="grow" aria-label="加入身份"><option value="player">玩家（等待主持人绑定）</option><option value="audience">申请旁观（需主持人批准）</option></select></div>
-      <div class="row"><button class="grow" id="btnNetJoin">加入房间</button></div>
-      <p class="net-note">六位码使用 PeerJS 公共信令和 Google STUN 建立直连，对方可能看到你的网络地址。部分网络无法直连。四位码依赖原 Supabase 服务。</p>
+      <div class="net-choices">
+        <section class="net-host">
+          <h3>创建房间</h3>
+          <p class="hint">主持人开房后保持页面打开，在「成员」里分配棋子或批准旁观。</p>
+          <label for="netRoute">开房方式<span>仅影响新建房间</span></label>
+          <div class="row"><select id="netRoute" class="grow" aria-label="开房方式"><option value="direct">六位码直连 · WebRTC</option><option value="legacy">四位码兼容 · Supabase</option></select></div>
+          <div class="row"><button class="grow primary-action" id="btnNetCreate">我是主持人，开房间</button></div>
+        </section>
+        <section class="net-guest">
+          <h3>加入房间</h3>
+          <p id="joinRoute" aria-live="polite">输入房间码或粘贴邀请链接，自动识别联机方式。</p>
+          <div class="row"><input id="netCode" placeholder="房间码或链接" aria-label="房间码" autocomplete="off" autocapitalize="characters" maxlength="512" style="flex:1;min-width:0"><input id="netName" placeholder="你的名字" maxlength="24" aria-label="你的名字" style="flex:1;min-width:0"></div>
+          <div class="row"><select id="netJoinAs" class="grow" aria-label="加入身份"><option value="player">玩家（等待主持人绑定）</option><option value="audience">申请旁观（需主持人批准）</option></select></div>
+          <div class="row"><button class="grow" id="btnNetJoin">加入房间</button></div>
+        </section>
+      </div>
+      <div id="networkTest">
+        <button id="runNetTest" type="button">联机自检</button>
+        <span>只测本机网络，无需房间码。</span>
+        <div id="netReport" role="status" aria-live="polite" hidden></div>
+      </div>
+      <p class="net-note">六位码通过 PeerJS 和 Google STUN 尝试直连，对方可能看到你的网络地址。自检会联系同样的服务。四位码使用原 Supabase 服务。</p>
     </div>
     <div id="netLive" hidden>
       <div id="netInfo"></div><div class="room-buttons"><button id="copyRoom" class="mini">复制房间码</button><button id="copyInvite" class="mini">复制邀请链接</button><button id="retrySync" class="mini" hidden>重新同步</button></div>
@@ -1275,73 +1909,106 @@ body:not(.at-home) #toast{left:14px;transform:none;align-items:flex-start;max-wi
 
 <div id="setupOverlay" hidden><div class="setup-card"><b>主持人正在布场…</b><p>请稍候，布置完成后会自动恢复画面。</p></div></div>
 
-<div id="modal">
+<div id="modal" aria-labelledby="helpTitle">
   <div class="modal-card">
-    <h2>怎么用</h2>
-    <h4>开团大厅与战局</h4>
-    <ul><li>玩家在大厅填房间码和名字。主持人开一桌后点「联机」开房，用「成员」分配棋子或审批旁观。</li>
-      <li>每团独立保存。在「战局」里改团名、新建场景、恢复备份或另开一团。「图库」只换底图，切换场景或导入前请核对绑定。</li>
-      <li>「导出整团」保存全部场景的最新进度，不含房间绑定和历史备份。「导入存档」会将整团存档另建为副本，单场景文件则替换当前场景。</li>
-      <li>在「雾峡双渡」的「布景」里试用石桥分层。选中桥内角色后可在「战斗」设置站位。用「3D」里的「查看桥下」临时隐藏桥面。</li>
-      <li>侧栏「战斗」管理回合与角色，「战术」控制范围与迷雾，「布景」调整地图与墙。「全部」可展开完整侧栏。</li></ul>
-    <h4>基本流程</h4>
-    <ul>
-      <li>把地图图片拖进窗口，或点「导入底图」；会自动适配视野，并把网格从图片左上角起算、整格铺满图片（边缘落在格线上）。想改格距就手动调「每米像素」，或点「按图片对齐格子」重来</li>
-      <li>点工具栏「棋子」再点地图放置；双击空白处也能快速加</li>
-      <li>棋子列表里点一行选中，点 <b>◎</b> 把镜头移过去，双击行也一样；<b>×</b> 删除，选中后还能「复制」同款</li>
-      <li>选中棋子后可填 <b>HP 当前/上限</b> 和状态（正常/受伤/倒地/死亡/中毒）：棋子上会显示血条和状态角标；玩家改自己的 HP 会同步给主持人</li>
-      <li><b>Shift+点击</b>棋子可多选：整组一起拖动，<b>Delete</b> 删除整组；再 Shift 点一次取消某个</li>
-      <li>选中棋子在「小队」填同一个队名（或面板上方「小队」输入框 + 编组）：同队玩家<b>共享视野</b>；范围区「填充」滑杆调颜色浓度</li>
-      <li>顶部 <b>⚙</b> 打开设置：网格显示、自动适配、战争迷雾、先攻锁、默认加入身份（玩家/观众）、范围判定、范围填充、导入导出、清理离线资源</li>
-      <li>棋子、先攻<b>直接拖标题</b>就能拉成浮窗（也可以点 <b>⇱</b>）；浮窗可同时开多个，拖动标题移动，<b>拖回右侧面板会自动停靠</b>，点 × 也一样</li>
-      <li>联机时主持人点顶部「成员」打开玩家列表：看在线/离线、给玩家绑定棋子、移出房间；玩家加入时可申请旁观，获准后观众看全图、也能自己画出本机测量</li>
-      <li>先攻区会显示「当前行动」并给棋子套金色圈；点先攻行的 ▶ 可切换行动者，「结束回合」轮到下一位；锁定开启时玩家只能动自己的且轮到时才能改 HP</li>
-      <li>选择工具下直接拖动棋子；按住 <kbd>Alt</kbd> 拖动可临时不吸附网格</li>
-      <li>选中棋子后在右侧「上传头像」（或把图片拖到棋子上）；长方形立绘会自动弹出裁切窗口并默认对准上半部分，也可点「调位置」自由拖动缩放</li>
-      <li>棋子区下方「棋子存档」可把常用角色/怪物存下来，换新地图后点一下即可重新放上场，或点「↙」直接给当前棋子换图/套用属性；随素材包一起导出</li>
-      <li>对齐地图格子：把「格子像素」调成地图一格的像素（或用 −/＋ 微调、或「按图片对齐」），点「拖动网格对齐」在地图上拖，网格线跟着走；方向键微调 1px（Shift 10px），Shift+滚轮改格距</li>
-      <li>对齐后改「每格 × 米」只改比例，格子大小不变；测距、范围、棋子体型的米数都按新比例算</li>
-      <li>网格太抢眼就拉「浓淡」滑杆</li>
-      <li>选圆形 / 扇形工具后在地图上拖拽；直接单击则用面板里设定的半径；按下处吸附圆心、松手处吸附棋子，从甲拖到乙半径 / 射程就是两棋子间距</li>
-      <li>半径、张角都是自由输入，没有固定档位：半径 0.5–5000 米、张角 1–360°；拖拽时以松手距离/方向为准，面板数值用于单击放置</li>
-      <li>其它可自定义上限：视野 0.5–1000 米、揭雾笔刷 0.5–200 米、墙厚 0.05–20 米、棋子体型 0.1–100 格、移动步长 0.1–9999 米；超出会在失焦时自动收回到上限</li>
-      <li>选中棋子后可直接按方向键按「步长」移动；地图旋转后方向键仍按屏幕方向走（上就是屏幕上）；路上有墙会停住</li>
-      <li>选中棋子后点「以选中棋子为圆心画圆」＝ 20 米射击圈；再点圆形工具在圈内点一下就是 5 米范围</li>
-      <li>「测距」拖拽时起点、终点落在棋子上会自动对齐棋子圆心，量棋子到棋子的距离很方便</li>
-      <li>选中一个范围，面板会列出范围内的棋子（橙色虚线圈高亮；默认按棋子中心，可在范围区或设置里改「边缘接触也算」）；范围绑定了棋子时，不会把该棋子自己算进命中；刚画完也会提示命中了谁</li>
-      <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销 · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> 重做（增删棋子、移动、画范围、先攻调整都能回退）</li>
-      <li>选中棋子后可以直接改「坐标」两个数字，或用「步长」+ 九宫格方向键一格一格挪；拖动完坐标框也会同步。数值移动同样会被墙挡住</li>
-      <li>先攻：「＋ 加入」把选中棋子加进列表（没选中就加空白角色），改先攻值自动排序；「结束回合」高亮下一位，轮完自动进下一回合；点行选中棋子，双击连镜头一起过去</li>
-      <li>摆件（木桶/木箱/圆桌/椅子/火把/树/石像/地毯）纯装饰；墙用工具栏「墙 (W)」拖拽画，会挡住棋子移动和范围视线</li>
-      <li>右键/长按摆件或墙体可选中、复制、删除；选中后按住拖动可移动</li>
-      <li>「场景」里可以「导入物品图片」做自定义摆件：导入后自动放进场景并存进本机物品库，下次打开还在；点物品库缩略图可继续放置，选中自定义摆件点「存入物品库」也会保存</li>
-      <li>墙有厚度：面板「场景」里的「墙厚」可改；选中一面墙后，墙上会出现两个端点手柄，拖端点可改长度/角度，勾「这是门」就变成可通行、不挡视线的门。范围遇到墙会被切断，命中与视野都按墙的实际厚度算</li>
-      <li>迷雾：面板「迷雾」里启用；主持人自己不受迷雾影响（始终看全场），玩家可共享同队棋子的视野；默认每个棋子都提供视野（可在棋子编辑里取消，怪物就不会照亮四周），墙会挡住视野；「手动揭雾」拖动涂抹，揭开的区域随存档保存</li>
-      <li>面板上每块标题（地图 / 棋子 / 先攻 / 范围 / 场景 / 存档）都能点一下收起，收起状态会记住</li>
-      <li><b>右键单击</b>画布出菜单（手机上长按）：空白处可加棋子 / 导入底图 / 截图，棋子上可复制 / 加先攻 / 换头像 / 删除，范围上可删除</li>
-      <li>测距线选中后两端各有一个手柄，可以分别拖动；磁铁开启时两个端点各自吸附棋子或格心。</li>
-      <li>选中扇形后拖黄色圆点可旋转，面板「扇形朝向」也能直接输角度；「跟随棋子」绑定后，棋子移动范围自动跟着走，解绑即停。</li>
-      <li>选中范围后拖动内部即可整体移动。磁铁开启时，圆心、扇形顶点或按下处较近的线端会吸附到棋子或格心；半径、方向和线长不变。关闭磁铁或按住 Alt 可自由拖动。</li>
-      <li>棋子「体型」可以直接填 0.5–10 格，不再只有 1/1.5/2/3</li>
-      <li>顶部磁铁按钮＝捕捉开关：开启时棋子移动、测距/圆/扇形两端都会吸附格子中心（靠近棋子吸棋子），关闭则完全自由；旋转后九宫格方向仍按屏幕方向走</li>
-      <li>网格：先用「格子像素」对准地图一格，再点「拖动网格对齐」拖到位（偏移 X/Y 可微调）</li>
-      <li>地图区「存为预设」把当前底图 + 网格存成按钮，以后像图库中的底图那样一点就切；长按或右键自定义预设可删</li>
-      <li>存档区「截图复制」把当前画面复制到剪贴板；浏览器不允许时自动下载 PNG</li>
-      <li>「图库」中勾选「配套墙体」可一起铺上可编辑的墙。主持人点「3D」预览棋子和障碍，回到平面继续操作。点「教程」观看视频或阅读七步图文指南</li>
-      <li>主持人点「联机」开房，默认获得六位码。在「成员」中分配棋子或审批旁观。玩家可操作自己的棋子，获准的旁观者可看全图。勾选「对玩家隐藏」可将棋子从玩家同步列表中移除。</li>
-      <li>保持主持页面打开。刷新后会尝试重连，若存档与房间无法对应，会暂停自动开房。主持人切换场景时会进入布场模式，调整好后点「完成布场」再同步。</li>
-      <li>玩家侧：能用测距/圆/扇形量范围（只在本机显示，不会同步给别人）；能改自己的名字、上传头像（会同步给主持人）；移动可用拖动、坐标输入或九宫格。主持人可在先攻区开启「按先攻锁定玩家行动」。</li>
-      <li>范围区「判定」可切换「按棋子中心」和「边缘接触也命中」：后者适合大体型或贴边站位的棋子；命中名单与橙色圈会立即更新。</li>
-      <li>地图边界：主持人导入底图后会自动以图片为边界；可在「场景」区「设置地图边界」重新拖一个矩形，棋子不能走出边界（可关闭）。</li>
-    </ul>
-    <h4>键鼠</h4>
-    <ul>
-      <li>地图旋转：地图区「⟲ / ⟳」每次转 90°，或在角度框里输（正数顺时针）；旋转后自动适配视野，棋子、范围、网格一起转，文字保持水平</li>
-      <li><kbd>滚轮</kbd> 缩放 · <kbd>空格</kbd> / <kbd>中键</kbd> 拖地图；<kbd>右键</kbd>单击出菜单、按住右键拖动仍可平移</li>
-      <li>手机上：单指拖地图 / 拖棋子，<b>双指捏合</b>缩放；点右上「☰」开面板</li>
-      <li><kbd>V</kbd> 选择 · <kbd>T</kbd> 棋子 · <kbd>C</kbd> 圆 · <kbd>F</kbd> 扇形 · <kbd>M</kbd> 测距 · <kbd>G</kbd> 网格</li>
-      <li><kbd>Delete</kbd> 删除选中 · <kbd>Esc</kbd> 取消 / 回到选择</li>
-    </ul>
+    <div class="help-head">
+      <h2 id="helpTitle">跑团地图使用指南</h2>
+      <input type="search" id="helpSearch" aria-label="搜索帮助" placeholder="搜索帮助，如 连接超时、迷雾、存档" autocomplete="off" aria-controls="helpTopics">
+    </div>
+    <div id="helpTopics">
+      <details open>
+        <summary>从大厅开始一场游戏</summary>
+        <ul>
+          <li>打开或刷新页面都会先到大厅。点<b>最近战局</b>继续本机进度，或到「战局管理」搜索团名、场景和底图。</li>
+          <li>选中缩略图后，点「用这张图开局」直接铺图。要添加配套墙体或调整网格，先点「预览设置」。也可以新建空白战局、导入自己的底图或存档。</li>
+          <li>开局后可以独自准备。需要邀请同伴时再点<b>「联机」</b>开房。点「大厅」返回选团，联机时会先询问是否离开房间。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>加入房间、分配棋子和旁观</summary>
+        <ul>
+          <li>粘贴邀请链接或输入房间码，选择「玩家」或「申请旁观」，再点「加入房间」。打开邀请链接只会填好房间码。</li>
+          <li>六位码使用 WebRTC 直连。四位码兼容旧房间，仅支持玩家。加入方式由房间码决定，开房选项只影响主持人创建的新房间。</li>
+          <li>主持人在「成员」里把棋子分给玩家，或批准旁观者查看全图。请只把邀请码发给信任的人。直连时，对方可能看到你的网络地址。</li>
+          <li>主持人换场景后要重新分配棋子。布置好再点「完成布场」同步给玩家。房间开着时请保持主持页面打开。</li>
+        </ul>
+      </details>
+      <details data-keywords="vpn 代理 网络 连不上 进不去 掉线 卡住 断线 信令 peerjs stun">
+        <summary>连接超时、断线与回房</summary>
+        <ul>
+          <li>先确认主持页面还开着，核对房间码。打开<b>「联机」→「联机自检」</b>，检查浏览器能否连接联机服务并探测外网地址。自检不会进房。</li>
+          <li>六位码加入时，若联机服务没有响应，会在 20 秒内重试一次，可随时取消。如果服务正常但无法和主持人直连，可暂时关闭代理或 VPN，用同一码重试。仍然超时，再对比手机热点。</li>
+          <li>直连取决于双方网络。自检通过仍可能无法进房。看到「等待批准」表示已经连上，请让主持人在「成员」查看申请。</li>
+          <li>页面开着时断线会尝试重连。刷新后请在大厅主动点「恢复主持」「重新加入」或「重新旁观」。没有回房入口时，可联系主持人获取当前房间码。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>地图、网格与场景布置</summary>
+        <ul>
+          <li>「布景」里可导入底图，调整「格子像素」，再点「拖动网格对齐」。改变地图角度时，网格和棋子会一起旋转。</li>
+          <li>图库换的是当前底图。要保留一整套棋子、墙和摆件，请先在「战局」里新建或复制场景。自定义底图和网格也能存为预设。</li>
+          <li>用「设置地图边界」限制棋子活动区域。物品图片可导入为摆件，存入本机物品库后可反复使用。右键或长按摆件可以复制、删除。</li>
+        </ul>
+      </details>
+      <details data-keywords="hp 加血 扣血 血量 角色">
+        <summary>棋子、生命值和小队</summary>
+        <ul>
+          <li>双击空白处添加棋子，或点「棋子」再点地图。在「战斗」里修改名字、体型、生命值和头像。相同队名的棋子归入同一小队。</li>
+          <li>选中棋子可用地图下方的加减按钮调整生命值，点定位将镜头移到棋子身边。玩家只能控制分配给自己的棋子。</li>
+          <li>「复制」会在附近放一枚保留生命值、状态、外观、小队和隐藏设置的新棋子。副本没有玩家绑定，也不会自动列入先攻。</li>
+          <li>用「选择」拖动，或用方向键按步长移动。按住 <kbd>Alt</kbd> 临时关闭吸附。也可输入坐标或用九宫格移动，墙和边界仍然生效。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>先攻和回合顺序</summary>
+        <ul>
+          <li>在「战斗」中点「全员加入先攻」，或只加入选中的棋子。调整先攻值后列表会重新排序。</li>
+          <li>点「结束回合」切换行动角色。双击列表里的角色可定位。主持人可以开启「按先攻锁定玩家行动」。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>测距、法术范围与命中</summary>
+        <ul>
+          <li>选「测距」「圆」或「扇形」，从起点拖向目标。拖动端点可调整测距线，拖动黄色手柄可旋转扇形，拖动范围内部可整体移动。</li>
+          <li>在「战术」查看命中名单，按棋子中心或边缘接触判定。启用「跟随棋子」后，范围会跟着移动，绑定的棋子自身不计入命中。</li>
+          <li>玩家绘制的测距线和范围只在自己这边显示。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>墙体、迷雾和玩家视角</summary>
+        <ul>
+          <li>按 <kbd>W</kbd> 拖动画墙，选中墙后可拖动两端，调整厚度或改为门。墙会挡住移动和视线，门允许通过。</li>
+          <li>在「战术」启用战争迷雾。关闭怪物的「提供视野」，让玩家只看见己方探索的区域。手动揭开的区域会随场景保存。</li>
+          <li>主持人可以预览某名玩家的视角。按 <kbd>Esc</kbd> 返回主持画面。勾选「对玩家隐藏」可让棋子不出现在玩家端。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>3D 沙盘和桥上桥下</summary>
+        <ul>
+          <li>主持人点「3D」旋转查看沙盘，回到平面后继续编辑。</li>
+          <li>在「雾峡双渡」的「布景」里试用石桥分层。东西两端上桥，南北穿过桥下。选中桥内棋子可在「战斗」调整站位。</li>
+          <li>在地图底部筛选层级，或在沙盘里点「查看桥下」暂时隐藏桥面。</li>
+        </ul>
+      </details>
+      <details data-keywords="导入 导出 本地 还原">
+        <summary>多团、存档和备份</summary>
+        <ul>
+          <li>每团独立保存。用「另开一团」打开新标签页，选择不同战局、分别开房。不要同时编辑同一份战局。</li>
+          <li>进度保存在当前浏览器。更换设备、切换网址或清理浏览器数据前，先点「战局」→「导出整团」，到新设备的大厅点「导入存档」。</li>
+          <li>整团存档保留所有场景的最新进度，不含房间绑定和历史备份。导入整团会创建副本。在战局中导入单场会替换当前场景。</li>
+          <li>需要回退时，先试「撤销」或在战局管理中查看备份。截图仅记录画面，无法还原棋子和场景。</li>
+        </ul>
+      </details>
+      <details data-keywords="触屏 平移 恢复 键盘 快捷键">
+        <summary>手机手势和键盘快捷键</summary>
+        <ul>
+          <li>手机上单指拖动、双指缩放、长按打开菜单。点「面板」展开或收起工具，竖屏时拖动面板上沿可调高度。点「…」查看其余功能。</li>
+          <li>电脑用滚轮缩放、按住空格拖动地图，右键打开菜单。<kbd>V</kbd> 选择，<kbd>T</kbd> 棋子，<kbd>G</kbd> 网格，<kbd>W</kbd> 墙。</li>
+          <li><kbd>M</kbd> 测距，<kbd>C</kbd> 圆，<kbd>F</kbd> 扇形。<kbd>Esc</kbd> 取消，<kbd>Delete</kbd> 删除。<kbd>Ctrl + Z</kbd> 撤销，<kbd>Ctrl + Shift + Z</kbd> 重做。</li>
+        </ul>
+      </details>
+      <p id="helpEmpty" role="status" hidden>没有找到相关内容。试试「进房」「生命值」或「存档」。</p>
+    </div>
     <div class="modal-foot"><span class="credit">作者：<b>醉食</b> · QQ 2180586028 · <span id="verTag"></span></span><span style="flex:1"></span><button id="modalTour" class="ghost">图文教程</button><button id="modalClose">知道了</button></div>
   </div>
 </div>
@@ -1365,7 +2032,7 @@ body:not(.at-home) #toast{left:14px;transform:none;align-items:flex-start;max-wi
       <div class="row"><span class="lbl">范围判定</span><select id="setAoeMode" class="grow"><option value="center">按棋子中心</option><option value="edge">边缘接触也算</option></select></div>
       <div class="row"><span class="lbl">范围填充</span><input id="setFill" type="range" min="0" max="40" step="1" class="grow"><span class="lbl tag" id="setFillVal">11%</span></div>
     </div>
-    <div class="row" style="margin-top:14px"><button id="setExport" class="grow">导出存档</button><button id="setImport" class="grow">导入存档</button></div>
+    <div class="row" id="setFiles" style="margin-top:14px"><button id="setExport" class="grow">导出存档</button><button id="setImport" class="grow">导入存档</button></div>
     <div class="row" style="margin-top:8px"><button id="setClearCache" class="grow danger">清理离线资源</button></div>
     <div class="hint" style="margin-top:12px">快捷键：V 选择 · T 棋子 · C 圆 · F 扇形 · M 测距 · W 墙 · G 网格 · Delete 删除 · Ctrl+Z 撤销</div>
     <div class="modal-foot"><span class="credit">醉食版跑团战斗地图 · QQ 2180586028</span><button id="setClose">关闭</button></div>
@@ -1493,22 +2160,22 @@ const PALETTE = ['#5aa9ff', '#ff6b8a', '#ffd166', '#7ee787', '#b388ff', '#ff9f43
 const KEY = 'trpg-map.autosave.v1';
 const TOUR_KEY = 'trpg-map.tour.v2';
 const TOUR_STEPS = [
-  { t: '1 · 先把地图铺上',
-    b: '主持人点「浏览 10 张地图」，选一张预设，勾选需要的「配套墙体」，再点「铺到桌面」。电脑可拖入图片，手机在「布景」中导入底图。<br>玩家在大厅填写六位房间码和名字就能加入。旁观需要主持人同意。' },
-  { t: '2 · 摆棋子',
-    b: '<b>双击地图空白处</b>添加棋子，也可以按 <kbd>T</kbd> 再点地图。在「战斗」中改名字、生命值、颜色和体型。点「上传头像」或将图片拖到棋子上。<br>棋子列表里点 <b>◎</b> 可以把镜头移到角色身边。' },
+  { t: '1 · 从大厅选一桌',
+    b: '每次打开都先进大厅。点最近战局继续一团，或选好地图，点<b>「用这张图开局」</b>。需要配套墙体时先点「预览设置」。<br>来参加游戏的玩家，直接填房间码、选择身份，点「加入房间」。' },
+  { t: '2 · 摆棋子，调整生命值',
+    b: '<b>双击地图空白处</b>放置棋子，也可以点「棋子」再点地图。在「战斗」里改名字、生命值、头像和队名。<br>选中一枚棋子，地图下方就能加减生命值、定位和编辑。手机竖屏时，拖动面板上沿可调整高度。' },
   { t: '3 · 移动和行动顺序',
-    b: '按 <kbd>V</kbd> 拖动棋子，按住 <kbd>Alt</kbd> 临时关闭吸附。选中棋子后可用方向键按步长移动。<br>「战斗」里点「全员加入先攻」，调整先攻值。点击「结束回合」轮到下一位，行动卡显示生命值和接下来的角色。' },
+    b: '用「选择」拖动棋子，按住 <kbd>Alt</kbd> 临时关闭吸附。选中后可用方向键移动。<br>在「战斗」里点「全员加入先攻」，调整先攻值。点「结束回合」轮到下一位。' },
   { t: '4 · 测距、范围和视野',
-    b: '<kbd>M</kbd> 测距，<kbd>C</kbd> 画圆，<kbd>F</kbd> 画扇形。按下和松开时会吸附到棋子或格心。从施法者拖到目标，在「战术」中核对命中名单。<br>打开迷雾后可选一名角色预览玩家视角。按 <kbd>Esc</kbd> 返回主持画面。' },
+    b: '<kbd>M</kbd> 测距，<kbd>C</kbd> 画圆，<kbd>F</kbd> 画扇形。从施法者拖到目标，在「战术」里查看命中名单。<br>开启迷雾后，主持人可以选择一名角色预览玩家视角。按 <kbd>Esc</kbd> 返回。' },
   { t: '5 · 墙体和立体沙盘',
-    b: '按 <kbd>W</kbd> 画墙来阻挡移动和视线。点「3D」旋转沙盘，回到平面继续编辑。<br>在「雾峡双渡」的「布景」中可试用<b>石桥分层</b>。东西两端上桥，南北穿过桥下。地图底部可筛选层级，沙盘中可隐藏桥面。' },
-  { t: '6 · 联机开团',
-    b: '主持人点「联机」再点「开房间」，只把房间码或邀请链接发给同伴。「成员」中可分配棋子或批准全图旁观。<br>保持主持页面打开。换场景后重新分配棋子，点「完成布场」再同步。断线时会尝试重连，能否回房取决于网络和本机存档。' },
-  { t: '7 · 管理战局和备份',
-    b: '每团用独立战局。点「战局」给团命名，复制场景，或点「另开一团」在新标签页开房。<br>浏览器自动保存当前进度。换设备前点<b>「导出整团」</b>，在新设备上选「导入存档」。整团导入会新建战局，单场景导入会替换当前场景。' }
+    b: '按 <kbd>W</kbd> 画墙，阻挡移动和视线。点「3D」旋转查看沙盘，回到平面继续编辑。手机上先点「…」。<br>在「雾峡双渡」的「布景」里试用<b>石桥分层</b>。东西两端上桥，南北穿过桥下。' },
+  { t: '6 · 开房和邀请同伴',
+    b: '点「联机」开房，将六位码发给同伴。在「成员」里分配棋子或批准旁观。换场景后重新分配棋子，点「完成布场」再同步。<br>主持页面请保持打开。刷新后在大厅主动回房。连接超时可试「联机自检」。' },
+  { t: '7 · 管理和备份战局',
+    b: '点「战局」给团命名、复制场景，或点「另开一团」在新标签页开房。点「大厅」可回去选团。<br>进度保存在当前浏览器。换设备前先<b>「导出整团」</b>，在新设备上点「导入存档」。' }
 ];
-let tourIdx = 0;
+let tourIdx = 0, tourReturn = null;
 
 function renderTour() {
   const st = TOUR_STEPS[tourIdx];
@@ -1521,13 +2188,17 @@ function renderTour() {
 }
 
 function openTour() {
+  tourReturn=document.activeElement;
   tourIdx = 0;
   renderTour();
   $('#tour').classList.add('open');
+  $('#tourNext').focus({preventScroll:true});
 }
 
 function closeTour(markSeen) {
   $('#tour').classList.remove('open');
+  if(tourReturn?.isConnected && tourReturn.offsetWidth)tourReturn.focus({preventScroll:true});
+  tourReturn=null;
   if (markSeen !== false) {
     try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) {}
   }
@@ -1541,7 +2212,7 @@ let W = 1, H = 1, DPR = 1;
 const S = {
   previewId:"", levelFocus:"all",
   map: { img: null, src: '', name: '' },
-  view: { scale: 1, tx: 0, ty: 0, rot: 0 },
+  view: { scale: 1, tx: 0, ty: 0, rot: 0, auto:true },
   grid: { show: true, meters: 1.5, ppm: 50, cell: 75, snap: true, alpha: .45, ox: 0, oy: 0, color: '#96beff', width: 1 },
   tokens: [],
   areas: [],
@@ -1789,6 +2460,7 @@ function resize() {
   if (S._inited && S.view.auto) {
     if (S.map.img) fitView();
     else if (S.tokens.length || S.areas.length) fitContent();
+    else if (!S.walls.length && !S.props.length){S.view.tx=W/2; S.view.ty=H/2;}
   }
   render();
 }
@@ -2284,12 +2956,9 @@ function spawnFromTokenBook(id) {
   const t = addToken(w.x, w.y, {
     name: it.name, color: it.color, imgSrc: it.imgSrc, size: it.size,
     hp: it.hpMax || it.hp || 0, hpMax: it.hpMax || 0, team: it.team || '',
+    sight:it.sight, imgRaw:it.imgRaw, avaCrop:it.avaCrop,
   });
   if (t) {
-    t.sight = it.sight !== false;
-    if (it.imgRaw) t.imgRaw = it.imgRaw;
-    if (it.avaCrop) t.avaCrop = Object.assign({}, it.avaCrop);
-    renderPanel(); draw(); autosave(); pushHistory();
     toast('已从存档放置：' + t.name);
   }
 }
@@ -3141,15 +3810,7 @@ function updateHud() {
       pill.hidden = false;
     }
   }
-  const hints = { select: '', token: '点击地图放置棋子', grid: '拖动对齐网格 · 方向键微调 · Shift+滚轮改格距',
-    circle: '拖拽画圆 · 中心与边缘吸附格心/棋子（顶部磁铁开关）· 单击用设定半径',
-    cone: '从圆心拖出扇形 · 圆心与末端吸附格心/棋子（顶部磁铁开关）',
-    measure: '拖拽测距 · 起点/终点分别吸附格心或棋子（顶部磁铁开关）',
-    wall: '拖拽画墙 · 端点吸附格心（顶部磁铁开关）· 挡移动与视线',
-    prop: '点地图放置摆件（纯装饰）· Esc 退出', fog: '拖动涂抹揭雾 · 揭开的区域会保留' };
-  const h = hints[S.tool] || '';
-  $('#hint').textContent = h;
-  $('#hint').classList.toggle('show', !!h);
+  updateActionBar();
 }
 
 /* ---------------- 命中测试 ---------------- */
@@ -3274,11 +3935,28 @@ function centerOnToken(t) {
 function duplicateToken(t) {
   if (!t) return null;
   const base = ((t.name || '棋子').replace(/\s*\d+$/, '') || '棋子').trim();
-  const n = S.tokens.filter(o => ((o.name || '').replace(/\s*\d+$/, '') || '').trim() === base).length;
-  const cw = cellWorld();
-  return addToken(t.x + cw * 1.1, t.y + cw * .6, {
-    name: base + ' ' + (n + 1),
-    color: t.color, imgSrc: t.imgSrc, size: t.size, noSnap: false,
+  const names = new Set(S.tokens.map(o=>o.name));
+  let n=2;
+  while(names.has(base+' '+n))n++;
+  // Find a nearby free square, also when the source is against the map edge.
+  const cw=cellWorld(),radius=Math.max(3,(t.size||1)*cw*.46);
+  const stride=Math.max(1,Math.ceil(t.size||1))*cw;
+  let place=null;
+  for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+    const x=t.x+dx*stride,y=t.y+dy*stride;
+    const pos=S.grid.snap?snapPoint(x,y):{x,y};
+    const pt=clampToBounds(pos.x,pos.y,radius);
+    const under=bridgeActive() && onFootprint(pt.x,pt.y) && S.levelFocus==='ground';
+    if(wallAt(pt.x,pt.y,0,true,under))continue;
+    if(S.tokens.some(q=>Math.hypot(q.x-pt.x,q.y-pt.y)<radius+(q.size||1)*cw*.46))continue;
+    place=pt;break;
+  }
+  if(!place){toast('附近没有空位，请先腾出放置棋子的空间');return null;}
+  // Copy appearance and combat stats, never a player binding or turn order.
+  return addToken(place.x,place.y,{
+    name:base+' '+n,color:t.color,size:t.size,noSnap:true,
+    imgSrc:t.imgSrc,imgRaw:t.imgRaw,avaCrop:t.avaCrop,
+    hp:t.hp,hpMax:t.hpMax,status:t.status,team:t.team,sight:t.sight,hidden:t.hidden,
   });
 }
 
@@ -3300,6 +3978,11 @@ function addToken(wx, wy, opts) {
     team: opts.team || '',
   };
   if(under)t.under=true;
+  if(opts.sight===false)t.sight=false;
+  if(opts.hidden)t.hidden=true;
+  if(opts.imgRaw)t.imgRaw=opts.imgRaw;
+  if(opts.avaCrop)t.avaCrop={...opts.avaCrop};
+  S.group=[];
   S.tokens.push(t);
   S.selected = { type: 'token', id: t.id };
   showForObject('token');
@@ -3621,6 +4304,7 @@ function applyTeamQuick() {
   if (!ids.length) { toast('先选中棋子，或 Shift+点击多选'); return; }
   ids.forEach(id => { const t = getToken(id); if (t) t.team = name; });
   renderTokens(); draw(); autosave(); pushHistory(); netPublish(); renderTeamSummary();
+  if($('#tkTeam'))$('#tkTeam').value=name;
   toast('已编入小队「' + name + '」');
 }
 function renderTeamSummary() {
@@ -3630,7 +4314,7 @@ function renderTeamSummary() {
   const names = Object.keys(teams).sort();
   const dl = $('#teamQuickList');
   if (dl) dl.innerHTML = names.map(n => '<option value="' + esc(n) + '">').join('');
-  if (!names.length) { box.innerHTML = '<div class="hint-row">还没有小队。选中棋子后输入队名点「编组」，同队棋子会共享视野。</div>'; return; }
+  if (!names.length) { box.replaceChildren(); return; }
   box.innerHTML = names.map(n =>
     '<button class="team-chip" data-team="' + esc(n) + '" title="点击选中该队全部棋子">' +
     esc(n) + ' <em>' + teams[n].length + '</em><span>共享视野</span></button>').join('');
@@ -3659,8 +4343,10 @@ function renderTokens() {
     return '<div class="tk-row' + (isSel('token', t.id) ? ' sel' : '') + '" data-id="' + esc(t.id) + '" title="单击选中，双击把镜头移过去">' +
       '<div class="ava">' + inner + '</div>' +
       '<div class="nm">' + esc(t.name || '未命名') + '<i>'+(levelLabel(t)?levelLabel(t)+' · ':'') + (Number(t.size) || 1) + ' 格' + (t.team ? ' · ' + esc(t.team) : '') + '</i></div>' +
-      '<button class="ico" data-act="loc" title="定位到棋子">◎</button>' +
-      '<button class="x" data-act="del" title="删除">×</button>' +
+      (t.hidden?'<span class="piece-tag">隐藏</span>':'')+
+      (t.hpMax?'<span class="piece-hp">'+(Number(t.hp)||0)+' / '+(Number(t.hpMax)||0)+'</span>':'')+
+      '<button class="ico" data-act="loc" title="定位到棋子" aria-label="定位棋子"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></button>' +
+      '<button class="x" data-act="del" title="删除此棋子" aria-label="删除此棋子">×</button>' +
       '</div>';
   }).join('');
 }
@@ -3833,7 +4519,14 @@ function renderScene() {
 function renderSelection() {
   syncHeightTools();
   const key = S.selected ? S.selected.type + ':' + S.selected.id : '';
-  if (key !== S._editorKey) { S._editorKey = key; buildEditor(); }
+  if (key !== S._editorKey) {
+    S._editorKey = key; buildEditor();
+    const hp=$('#tkHp'),max=$('#tkHpMax');
+    if(hp && max){
+      hp.setAttribute('aria-label','当前生命');hp.title='当前生命';
+      max.setAttribute('aria-label','最大生命');max.title='最大生命';
+    }
+  }
   $$('.tk-row').forEach(el => el.classList.toggle('sel', isSel('token', el.dataset.id)));
   $$('.ar-row').forEach(el => el.classList.toggle('sel', isSel('area', el.dataset.id)));
 }
@@ -3968,7 +4661,7 @@ function statusLabel(v) {
 function bindVitals(t) {
   const hp = $('#tkHp'), hpm = $('#tkHpMax'), st = $('#tkStatus');
   if (!hp || !hpm || !st) return;
-  function apply() {
+  function apply(event) {
     if (S.net.role === 'player' && !canActWithToken(t)) {
       toast('还没轮到你行动');
       hp.value = t.hp || 0; hpm.value = t.hpMax || 0; st.value = t.status || 'ok';
@@ -3977,6 +4670,9 @@ function bindVitals(t) {
     const prevHp = Number(t.hp) || 0, prevMax = Number(t.hpMax) || 0, prevSt = t.status || 'ok';
     let m = Number(hpm.value), h = Number(hp.value);
     if (!isFinite(m)) m = 0; if (!isFinite(h)) h = 0;
+    // When the maximum was never set, initialise an HP pair from either field.
+    if(!prevMax && !prevHp && event?.target===hp && !m && h>0)m=h;
+    if(!prevMax && !prevHp && event?.target===hpm && !h && m>0)h=m;
     m = clamp(Math.round(m), 0, 9999); h = clamp(Math.round(h), 0, m);
     hp.value = h; hpm.value = m;
     t.hp = h; t.hpMax = m; t.status = st.value;
@@ -3992,6 +4688,7 @@ function bindVitals(t) {
     const d = parseInt(btn.dataset.dhp, 10) || 0;
     const m = Math.max(0, Number(hpm.value) || 0);
     const cur = Number(hp.value) || 0;
+    if(!m){hpm.focus();hpm.select();toast('请先填写最大生命值');return;}
     hp.value = String(m > 0 ? clamp(cur + d, 0, m) : Math.max(0, cur + d));
     apply();
   }));
@@ -4075,7 +4772,7 @@ function buildEditor() {
     buildPlayerEditor(box, t);
     if (!canActWithToken(t)) {
       box.insertAdjacentHTML('afterbegin','<div class="hint-row">'+(S.net.syncing||!S.net.connected?'正在同步，完成后可操作。':'还没轮到你行动，轮到你后自动解锁。')+'</div>');
-      box.querySelectorAll('#tkHp,#tkHpMax,#tkStatus,#tkX,#tkY,#tkStep,#tkStepReset,#tkPad button').forEach(el => el.disabled = true);
+      box.querySelectorAll('#tkHp,#tkHpMax,#tkStatus,#tkX,#tkY,#tkStep,#tkStepReset,#tkPad button,[data-dhp]').forEach(el => el.disabled = true);
     }
     return;
   }
@@ -4111,7 +4808,7 @@ function buildEditor() {
     const v = String(e.target.value || '').trim().slice(0, 20);
     const ids = (S.group || []).includes(t.id) && S.group.length > 1 ? S.group.slice() : [t.id];
     ids.forEach(id => { const q = getToken(id); if (q) q.team = v; });
-    renderTokens(); draw(); autosave(); pushHistory();
+    renderTokens(); renderTeamSummary(); draw(); autosave(); pushHistory();
     if (S.net.role === 'gm') netPublish();
     toast(v ? '已编入小队：' + v : '已移出小队');
   });
@@ -4207,6 +4904,7 @@ function updateEmpty() {
   $('#empty').classList.toggle('desk-hint',homeDismissed);
   document.body.classList.toggle('at-home',!has&&!homeDismissed);
   if(!has)renderHome();
+  syncPanelLayout();
 }
 
 /* ---------------- 视图 ---------------- */
@@ -4290,7 +4988,11 @@ function setTool(t) {
   if (S.net.role === 'player' && !['select','measure','circle','cone'].includes(t)) t = 'select';
   S.tool = t;
   S.draft = null;
-  $$('.tools button').forEach(b => b.classList.toggle('active', b.dataset.tool === t));
+  $$('.tools button').forEach(b=>{
+    const on=b.dataset.tool===t;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
   $$('#propKinds button').forEach(b => b.classList.toggle('on', t === 'prop' && b.dataset.prop === S.propKind));
   const fb = $('#btnFogBrush');
   if (fb) fb.classList.toggle('on', t === 'fog');
@@ -4456,7 +5158,6 @@ async function applyPreset(kind, withTerrain = false, showGrid = S.grid.show) {
     S.grid.show = showGrid;
     const cell = img.width / 24;
     Object.assign(S.grid, { cell, ppm: cell / S.grid.meters, ox: 0, oy: 0 });
-    if (matchMedia('(max-width: 900px)').matches) document.body.classList.add('panel-hidden');
     syncGridInputs(); renderPanel(); updateEmpty(); fitView();
     autosave(); saveMapAsset(); pushHistory();
     toast(entry.name + ' · 24 × 16 格' + (S.settings.setup ? ' · 确认后点「完成布场」' : ''));
@@ -4774,6 +5475,7 @@ async function importScene(file) {
   if (!await confirmReassignment('导入存档') || rev!==mapLoadRev || S.net.role==='player') return;
   if (!await backupBeforeReplacing() || rev!==mapLoadRev || S.net.role==='player') return;
   beginSetupAuto();
+  homeDismissed=true;
   replaceBoard(d,restored,false);
   syncGridInputs(); syncRotInput(); applyCollapsed(); renderPanel();
   showPanelMode(S.init.list.length||S.tokens.length?"tokens":"map");
@@ -5040,6 +5742,7 @@ function snapshotRecord() {
 }
 function autosave() {
   if (S.net.role==='player' || switchingTable || !S._assetsHydrated) return;
+  if (!homeDismissed && S.net.role==='solo' && !boardUsed(S) && !activeTable.meta.rev) return;
   reconcileBindings();
   activeTable.dirty=true;
   if (!activeTable.failed) setSaveState('保存中…');
@@ -5203,7 +5906,7 @@ function installRecord(table,decoded,keepOwners=false) {
   if (different) activeTable.unlock?.();
   activeTable=table;
   table.last=decoded?record:null;
-  setTablePointer();
+  if(decoded || homeDismissed)setTablePointer();
   replaceBoard({...structuredClone(record.scene),map:record.map},img,keepOwners);
   if(!keepOwners)S.settings.setup=S.net.role==='gm' && S.settings.setup;
   S.view.tx=W/2; S.view.ty=H/2; S.view.scale=1;
@@ -5235,64 +5938,54 @@ async function legacyRecord() {
   const img=map?.src?await loadImage(map.src):null;
   return {record:{scene,map:img?map:null},img};
 }
-async function loadAutosave() {
-  const books=hydrateBooks();
-  const session=new URLSearchParams(location.search).has('noresume')?null:netLoadSession();
-  let unlock;
+// The lobby is not an editing session. Recover interrupted writes and index
+// old files without attaching the last board, acquiring its lock, or joining a room.
+async function indexLegacyTable(db) {
+  if(await idbGet(MIGRATED_TABLE))return;
+  const release=await reserveTable('legacy');
+  if(!release)return;
   try {
-    await idbOpen();
+    if(await idbGet(MIGRATED_TABLE))return;
+    const data=await legacyRecord();
+    if(!data)return;
+    const {scene,map}=data.record;
+    for(const t of scene.tokens||[])delete t.owner;
+    if(scene.settings)scene.settings.setup=false;
+    const meta=freshCampaign('上次战局'),sheet=activeSheet(meta),at=Date.now();
+    Object.assign(sheet,{updated:at,mapName:map?.name||'',count:scene.tokens?.length||0,round:scene.init?.round||1});
+    const record={scene,host:null,at,id:meta.id,sid:sheet.id,hasMap:!!map};
+    const index={...meta,updated:at,rev:tableId()};
+    await tableTransaction(db,meta,(kv,key)=>{
+      kv.put(index,key);
+      kv.put(record,sheetKey(index.id,sheet.id));
+      if(map)kv.put(map,assetKey(index.id,sheet.id));
+      kv.put(index.id,MIGRATED_TABLE);
+    });
+    campaignChannel?.postMessage(index.id);
+    toast('已保留旧版原件，点「上次战局」即可继续。',4600);
+  } finally {release();}
+}
+async function loadLobby() {
+  const books=hydrateBooks();
+  try {
+    const db=await idbOpen();
     if ('BroadcastChannel' in window) {
       campaignChannel=new BroadcastChannel('trpg-map.campaign.v6');
       campaignChannel.onmessage=()=>refreshTables();
     }
-    const id=readTablePointer();
-    let meta=id?await idbGet(CAMPAIGN_PREFIX+id):null;
-    const job=id?interruptedWrite(id):null;
-    if (meta || job) {
-      unlock=await reserveTable(id);
-      if (!unlock) {
-        netClearSession();forgetInterruptedWrite();
-        toast('这个战局已在其他标签页打开。可以在这里另开一团。',5000);
-      } else {
-        meta=await finishInterruptedWrite(meta,job);
-        if(!meta)throw Error("未找到战局");
-        const data=await decodeRecord(id,meta.active);
-        const match=session?.role==='gm' && session.campaign===id && session.scene===meta.active &&
-          data.record.host?.pid===session.pid && data.record.host?.room===session.room;
-        installRecord(tableState(meta,unlock),data,match);
-        unlock=null;
-        activeTable.canResume=match;
-        if (!session) toast('已恢复「'+tableTitle(meta)+'」 · '+sheetTitle(activeSheet(meta)),2600);
-      }
-    } else if(!await idbGet(MIGRATED_TABLE)) {
-      const migrationLock=await reserveTable('legacy');
-      if (migrationLock) try {
-        if (!await idbGet(MIGRATED_TABLE)) {
-          const data=await legacyRecord();
-          if (data) {
-            const fresh=freshCampaign('上次战局');
-            installRecord(tableState(fresh,await reserveTable(fresh.id)),data);
-            if (await flushAutosave(true,false,true)) toast('已保留旧版原件，并复制到「上次战局」',4300);
-          }
-        }
-      } finally {migrationLock();}
+    const id=readTablePointer(),job=id?interruptedWrite(id):null;
+    if(job){
+      const release=await reserveTable(id);
+      if(release)try{await finishInterruptedWrite(await idbGet(CAMPAIGN_PREFIX+id),job);}
+      finally{release();}
     }
-    if (meta && activeTable.meta.id===meta.id)homeDismissed=true;
-    if (!activeTable.unlock) {
-      activeTable.unlock=await reserveTable(activeTable.meta.id);
-      setTablePointer();
-    }
-    if (session?.role==='gm' && !activeTable.canResume) {
-      netClearSession();
-      toast('未能核对原房间与存档，已暂停自动开房。请确认战局后再开房。',6200);
-    }
+    await indexLegacyTable(db);
+    activeTable.unlock=await reserveTable(activeTable.meta.id);
     await refreshTables();
   } catch (err) {
-    unlock?.();
-    if (session?.role==='gm') netClearSession();
     if (_idbBroken) setSaveState('浏览器未开放存储，请手动导出',true);
     else {
-      toast('自动恢复未完成，原档已保留。请从大厅选择战局或导入备份。',6500);
+      toast('部分存档未能读取，原档已保留。可从大厅选择战局或导入备份。',6500);
       await refreshTables();
     }
   } finally {
@@ -5317,7 +6010,7 @@ async function tableTask(run) {
     switchingTable=false;app.inert=false;renderHome();
   }
 }
-function openCampaign(id, name='') {
+function openCampaign(id, name='', host=null) {
   if(S.net.role!=='solo'){toast('请先离开当前房间，再切换战局。');return false;}
   if(id && id===activeTable.meta.id){dismissHome();return true;}
   return tableTask(async()=>{
@@ -5328,10 +6021,17 @@ function openCampaign(id, name='') {
       const meta=id?await idbGet(CAMPAIGN_PREFIX+id):{...freshCampaign(name),id:target};
       if(!meta)throw Error('该战局已在其他页面移除。');
       const data=id?await decodeRecord(id,meta.active):null;
-      installRecord(tableState(meta,unlock),data);
+      if(host && (host.campaign!==id || host.scene!==meta.active || host.role!=='gm' ||
+          data?.record.host?.pid!==host.pid || data.record.host.room!==host.room)){
+        netClearSession();
+        throw Error('此战局已变化。请从本机存档打开，确认后重新开房。');
+      }
+      installRecord(tableState(meta,unlock),data,!!host);
+      if(!host && id && netLoadSession()?.campaign===id)netClearSession();
     }catch(e){unlock();throw e;}
     if(!id)await flushAutosave(true);
     dismissHome();
+    if(id && !host)toast('已打开「'+tableTitle(activeTable.meta)+'」 · 本机战局',2400);
     return true;
   });
 }
@@ -5474,13 +6174,11 @@ async function removeInactiveSheet(id) {
 }
 
 /* 大厅、场景管理及战斗侧栏 */
-const classicBoard = new URLSearchParams(location.search).get('board')==='1';
-let homeDismissed=classicBoard, featured=ATLAS[0];
-let lastMode=classicBoard?'all':'map';
+let homeDismissed=false, featured=ATLAS[0];
+let lastMode='map';
 const smallScreen=()=>matchMedia('(max-width:900px)').matches;
 function showPanelMode(mode,manual=false) {
   const panel=$('#panel');
-  if(!manual && classicBoard && S.net.role!=='player')mode='all';
   if(!manual && lastMode==='all' && S.net.role!=='player')mode='all';
   if(manual)lastMode=mode;
   panel.dataset.mode=mode;
@@ -5508,7 +6206,7 @@ function renderTableTitle() {
   el.textContent=title===label?label:title+' / '+label;
   el.title=el.textContent+' · 管理战局与场景';
   const player=S.net.role==='player';
-  document.title=S.net.room?'房间 '+S.net.room+' · 跑团地图':document.body.classList.contains('at-home')?'跑团地图 · 开团大厅':label+' · 跑团地图';
+  document.title=S.net.room && S.net.connected?'房间 '+S.net.room+' · 跑团地图':document.body.classList.contains('at-home')?'跑团地图 · 开团大厅':label+' · 跑团地图';
   $('#saveState').hidden=player;
   $('#saveCurrent').hidden=player;
   $('#tableStrip').hidden=player;
@@ -5520,6 +6218,7 @@ function refreshTurnCard() {
   const action=list[idx],actor=action && getToken(action.tokenId);
   const following=list[(idx+1)%list.length];
   const player=S.net.role==='player';
+  $('#turnCard').classList.toggle('preparing',!action);
   const title=action?.name||actor?.name||(list.length?'准备先攻':'等待加入先攻');
   $('#battleRound').textContent='第 '+(S.init.round||1)+' 回合';
   $('#turnStatus').textContent=actor?statusLabel(actor.status):list.length+' 位角色';
@@ -5570,14 +6269,14 @@ function previewAs(id) {
   $('#previewBar').hidden=false;
   $('#previewBar b').textContent='玩家视角 · '+(t.name||'角色')+(S.fog.on?'':' · 迷雾未开启');
   document.body.classList.add('previewing');
-  for(const node of $$('#panel,header,#board,.float-panel,#btnSetupFinish'))node.inert=true;
+  for(const node of $$('#panel,header,#drawTools,#actionBar,#board,.float-panel,#btnSetupFinish'))node.inert=true;
   $('#quitPreview').focus();draw();
 }
 function stopPreview() {
   if(!document.body.classList.contains('previewing'))return;
   S.previewId='';$('#previewBar').hidden=true;
   document.body.classList.remove('previewing');syncHeightTools();
-  for(const node of $$('#panel,header,#board,.float-panel,#btnSetupFinish'))node.inert=false;
+  for(const node of $$('#panel,header,#drawTools,#actionBar,#board,.float-panel,#btnSetupFinish'))node.inert=false;
   draw();
 }
 function stampTime(time) {
@@ -5589,25 +6288,56 @@ function gameCard(meta) {
   const sheet=activeSheet(meta);
   const art=ATLAS.find(t=>sheet.mapName==='预设·'+t.name);
   const title=tableTitle(meta),scene=sheetTitle(sheet);
-  const details=(title===scene?'':scene+' · ')+'第 '+sheet.round+' 回合 · '+sheet.count+' 枚棋子';
+  const details=(meta.sheets.length>1?meta.sheets.length+' 场景 · ':(title===scene?'':scene+' · '))+'第 '+sheet.round+' 回合 · '+sheet.count+' 枚棋子';
   return '<button class="save-card" data-game="'+esc(meta.id)+'">'+
     (art?'<img loading="lazy" alt="" src="'+art.thumb+'">':'<span class="grid-mark">'+esc(title[0])+'</span>')+
     '<span class="save-lines"><small>'+stampTime(meta.updated)+'</small><strong>'+esc(title)+'</strong><span>'+esc(details)+'</span></span><span class="chev">›</span></button>';
 }
 function chooseFeature(m) {
+  if(!m || $('#featuredStart').disabled)return;
   featured=m;
-  $('#welcomeArt').style.backgroundImage='url("'+m.thumb+'")';
+  const art=$('#welcomeArt');
+  art.style.backgroundImage='url("'+m.thumb+'")';
+  const full=new Image();
+  full.onload=()=>{if(featured===m)art.style.backgroundImage='url("'+m.src+'")';};
+  full.src=m.src;
   $('#featuredName').textContent=m.name;
   $('#featuredDesc').textContent=m.note;
-  for(const b of $$('[data-pick]'))b.setAttribute('aria-pressed',m.id===b.dataset.pick);
+  $('#mapNumber').textContent=String(ATLAS.indexOf(m)+1).padStart(2,'0')+' / '+ATLAS.length;
+  $('#featureTag').textContent=[m.tag,m.kind,'24 × 16 格'].join('  ·  ');
+  const picks=$('#battlePicks');
+  const page=Math.floor(ATLAS.indexOf(m)/5);
+  if(picks.dataset.page!==String(page)){
+    picks.dataset.page=page;
+    picks.innerHTML=ATLAS.slice(page*5,page*5+5).map(t=>
+      '<button data-pick="'+t.id+'" title="'+esc(t.name)+'" aria-label="'+esc(t.name)+'"><img src="'+t.thumb+'" alt=""></button>').join('');
+  }
+  for(const btn of $$('[data-pick]'))btn.setAttribute('aria-pressed',m.id===btn.dataset.pick);
 }
 function renderHome() {
   const home=$('#empty');
   if(!home)return;
-  const recent=savedTables.slice(0,2);
+  const recent=savedTables.slice(0,3);
   $('#recentGames').innerHTML=recent.map(gameCard).join('');
-  $('#homeHostTitle').textContent=recent.length?'继续主持':'开始主持';
-  $('#feature').hidden=$('#battlePicks').hidden=!!recent.length;
+  $('#recentMore').hidden=savedTables.length<=3;
+  $('#recentSection').hidden=!recent.length;
+  $('#saveCount').textContent=savedTables.length;
+  $('#saveCount').hidden=!recent.length;
+  if(_idbBroken){
+    $('#storageNote').textContent='当前浏览器无法保存进度，请在离开前手动导出。';
+    $('#storageNote').classList.add('warn');
+  }
+  const d=lastRoom();
+  $('#roomReturn').hidden=!d;
+  if(d){
+    const host=d.role==='gm';
+    const table=host?savedTables.find(m=>m.id===d.campaign):null;
+    const title=document.createElement('span'),room=document.createElement('b');
+    title.textContent=table?tableTitle(table)+' ·':'上次房间';
+    room.textContent=d.room;$('#lastRoomLabel').replaceChildren(title,room);
+    $('#lastRoomLabel').title=$('#lastRoomLabel').textContent;
+    $('#resumeRoom').textContent=host?'恢复主持':d.audience?'重新旁观':'重新加入';
+  }
   if(!$('#manager').hidden)renderManager();
 }
 function dismissHome() {
@@ -5624,6 +6354,7 @@ let managerReturn=null;
 function showManager() {
   if(S.net.role==='player')return;
   managerReturn=document.activeElement;
+  $('#findGame').value='';
   $('#manager').hidden=false;renderManager();
   $('#closeManager').focus();refreshTables();
 }
@@ -5640,20 +6371,39 @@ function renderManager() {
     (live||sheet.id===s.id?'':'<button data-drop-sheet="'+esc(s.id)+'" title="删除场景" aria-label="删除场景 '+esc(sheetTitle(s))+'">×</button>')+'</div>').join('');
   $('#recoverScene').disabled=!sheet.backup;
   $('#sceneHint').textContent=sheet.backup?'备份时间 '+stampTime(sheet.backup)+'，恢复时会另存为新场景。':'切换场景会保存进度。换整份存档或清空前自动备份。';
-  const others=savedTables.filter(m=>m.id!==meta.id);
+  const q=$('#findGame').value.trim().toLocaleLowerCase();
+  const candidates=savedTables.filter(m=>m.id!==meta.id);
+  $('#saveSearch').hidden=candidates.length<2 && !q;
+  const others=q?candidates.filter(m=>[m.name,...m.sheets.flatMap(s=>[s.name,s.mapName])].join(' ').toLocaleLowerCase().includes(q)):candidates;
+  if($('#sortGames').value==='name')others.sort((a,b)=>tableTitle(a).localeCompare(tableTitle(b),'zh-CN'));
   $('#localGames').hidden=live;
   $('#goLobby').hidden=live || document.body.classList.contains('at-home');
   $('#savedGames').innerHTML=others.map(m=>'<div class="save-line">'+gameCard(m)+
     '<div><button data-export="'+m.id+'" title="导出该团当前场景">导出</button><button data-remove="'+m.id+'">删除</button></div></div>').join('')||
-    '<p>还没有其他战局。每个战局可独立保存多个场景。</p>';
+    (q?'<p>没找到匹配的战局，试试团名、场景名或底图名。</p>':'<p>这里会列出保存在此浏览器的战局。每个团可独立保存多个场景。</p>');
 }
 async function returnToLobby() {
-  if(S.net.role!=='solo')return;
+  if(switchingTable)return;
+  if(S.net.role!=='solo'){
+    const host=S.net.role==='gm';
+    const msg=host?'回到大厅会关闭房间，所有玩家都将断开。当前进度会保存在本机。':'回到大厅将退出房间。之后可以用房间码重新加入。';
+    if(!await uiConfirm(msg,host?'结束主持并回大厅':'退出房间并回大厅'))return;
+    if(host && !await flushAutosave()){toast('进度未能保存，请先导出存档。',4000);return;}
+    leaveNet(true);closeNet();
+  }
   await tableTask(async()=>{
+    for(const k of Object.keys(FLOATS))dockList(k);
+    closeCtx();
     const fresh=freshCampaign(),unlock=await reserveTable(fresh.id);
-    hideManager();homeDismissed=false;
+    hideManager();homeDismissed=false;lastMode='map';
+    document.body.classList.remove('folded');
+    $('#toolFold').setAttribute('aria-expanded','true');
+    $('#toolFold').setAttribute('aria-label','收起绘图工具');
+    document.body.classList.toggle('panel-hidden',smallScreen());
     installRecord(tableState(fresh,unlock),null);
-    refreshTables();
+    await refreshTables();
+    $('#empty').scrollTop=0;
+    requestAnimationFrame(()=>$('#lobbyTitle').focus({preventScroll:true}));
   });
 }
 async function createNamed(sheet=false) {
@@ -5672,7 +6422,7 @@ function trapDialogFocus(e) {
   if (!active) return;
   if(active.id==='manager' && e.key==='Escape') {e.preventDefault();e.stopPropagation();hideManager();return;}
   if(e.key!=='Tab')return;
-  const items=$$('button:not(:disabled),input:not(:disabled),select:not(:disabled),a[href]',active).filter(x=>x.getClientRects().length);
+  const items=$$('button:not(:disabled),input:not(:disabled),select:not(:disabled),a[href],summary,[tabindex="0"]',active).filter(x=>x.getClientRects().length && getComputedStyle(x).visibility!=='hidden');
   const idx=items.indexOf(document.activeElement);
   if(idx<0 || (e.shiftKey?idx===0:idx===items.length-1)){
     e.preventDefault();items[e.shiftKey?items.length-1:0]?.focus();
@@ -5680,29 +6430,48 @@ function trapDialogFocus(e) {
 }
 function setupQuickJoin() {
   const code=$('#quickCode'),name=$('#quickName'),error=$('#quickError');
-  const normalize=el=>{el.value=el.value.toUpperCase().replace(/[\s-]/g,'').slice(0,6);error.hidden=true;};
-  code.oninput=()=>normalize(code);
-  $('#netCode').oninput=e=>normalize(e.target);
-  $('#quickJoin').onchange=()=>{
+  function normalize(el){
+    const raw=el.value.trim().normalize('NFKC');
+    const invite=raw.match(/#join=([a-z0-9]{6}|[a-z0-9]{4})(?=$|[?#&\s。！,，])/i);
+    const value=(invite?invite[1]:raw).toUpperCase().replace(/[\s-]/g,'');
+    if(el.value!==value)el.value=value;
+    error.hidden=true;code.removeAttribute('aria-invalid');
+    if(el===code)updateJoinHint();else showJoinRoute();
+  }
+  for(const el of [code,$('#netCode')]){
+    el.oninput=e=>{if(!e.isComposing)normalize(el);};
+    el.oncompositionend=()=>normalize(el);
+    el.onpaste=e=>{
+      const value=e.clipboardData?.getData('text');
+      if(!value || !/#join=/i.test(value))return;
+      e.preventDefault();el.value=value;normalize(el);
+    };
+  }
+  function updateJoinHint(){
     const aud=$('#quickJoin input[type=radio]:checked').value==='audience';
-    $('#quickRoleHint').textContent=aud?'主持人批准后可查看全图，无法移动棋子。':'进入后，由主持人为你分配棋子。';
+    $('#quickRoleHint').textContent=aud?'主持人批准后可查看全图，无法移动棋子。':
+      code.value.length===4?'四位兼容码通过旧版服务加入。':'加入后，主持人会为你分配棋子。';
     $('#quickEnter').textContent=aud?'提交旁观申请':'加入房间';
   };
+  $('#quickJoin').onchange=updateJoinHint;
   $('#quickJoin').onsubmit=e=>{
     e.preventDefault();
     normalize(code);
-    if (!/^[A-Z0-9]{6}$/.test(code.value)){
-      error.hidden=false;error.textContent='请输入六位英文字母或数字。旧四位码请点「联机设置」。';
+    const aud=$('#quickJoin input[type=radio]:checked').value==='audience';
+    if (!/^(?:[A-Z0-9]{6}|[A-Z0-9]{4})$/.test(code.value) || (aud && code.value.length===4)){
+      error.hidden=false;code.setAttribute('aria-invalid','true');
+      error.textContent=aud && code.value.length===4?'申请旁观需要六位房间码。':'请输入六位房间码或粘贴邀请链接。';
       code.focus();return;
     }
     openNet();
     $('#netName').value=name.value.trim();
-    $('#netCode').value=code.value;
+    $('#netCode').value=code.value;showJoinRoute();
     $('#netJoinAs').value=$('#quickJoin input[type=radio]:checked').value;
     $('#btnNetJoin').click();
   };
   $('#quickAdvanced').onclick=()=>{
-    openNet();$('#netCode').value=code.value;$('#netName').value=name.value;
+    $('#netCode').value=code.value;$('#netName').value=name.value;
+    openNet();$('#netJoinAs').value=$('#quickJoin input[type=radio]:checked').value;showJoinRoute();
   };
   for(const el of [$('#netName'),$('#netCode')])el.onkeydown=e=>{
     if(e.key==='Enter' && !e.isComposing){e.preventDefault();$('#btnNetJoin').click();}
@@ -5717,20 +6486,30 @@ function setupQuickJoin() {
     try{await navigator.clipboard.writeText(link);$('#copyInvite').textContent='邀请链接已复制';}
     catch(_){await uiPrompt('复制以下链接发给同伴。他们可以确认身份后加入。',link,'房间邀请');}
   };
-  const invite=location.hash.match(/^#join=([A-Za-z0-9]{6}|[A-Za-z0-9]{4})$/i);
-  if(invite) {
-    code.value=invite[1].toUpperCase();$('#netCode').value=code.value;
-    if(!netLoadSession() && (readTablePointer() || invite[1].length===4))
-      window.addEventListener('load',()=>{ if(S.net.role==='solo')openNet(); },{once:true});
-  }
+  const prefill=()=>{
+    const invite=location.hash.match(/^#join=([A-Za-z0-9]{6}|[A-Za-z0-9]{4})$/i);
+    if(!invite || homeDismissed || S.net.role!=='solo')return;
+    code.value=location.hash;normalize(code);
+    $('#netCode').value=code.value;
+  };
+  window.addEventListener('hashchange',prefill);
+  prefill();
 }
 function bindCampaignUI() {
   showPanelMode(lastMode);bindHeights();
   setupQuickJoin();
+  $('#runNetTest').onclick=probeConnection;
   document.addEventListener('keydown',trapDialogFocus,true);
   for(const id of ['btnTables','allCampaigns','tableName','manageSave','quickScene'])$('#'+id).onclick=showManager;
   $('#closeManager').onclick=hideManager;
-  $('#goLobby').onclick=returnToLobby;
+  $('#goLobby').onclick=$('#backLobby').onclick=returnToLobby;
+  $('#recentMore').onclick=showManager;
+  $('#findGame').oninput=$('#sortGames').onchange=renderManager;
+  $('#resumeRoom').onclick=resumeRoom;
+  $('#forgetRoom').onclick=()=>{
+    netClearSession();renderHome();toast('已清除本页的房间记录，存档保留。');
+  };
+  bindWorkbench();
   $('#newTableTab').href=location.origin==='null'?location.href.split(/[?#]/)[0]:location.pathname;
   $('#saveState').onclick=$('#saveCurrent').onclick=()=>exportScene();
   $('#saveCampaign').onclick=exportCampaign;
@@ -5765,10 +6544,23 @@ function bindCampaignUI() {
       await removeCampaign(target.id);
     }
   });
-  $('#blankDesk').onclick=()=>{dismissHome();showPanelMode('map');};
+  $('#blankDesk').onclick=()=>{++mapLoadRev;dismissHome();showPanelMode('map');};
   $('#startImport').onclick=()=>$('#sceneFile').click();
-  $('#battlePicks').innerHTML=[0,1,4,7,9].map(i=>ATLAS[i]).map(m=>
-    '<button data-pick="'+m.id+'" title="'+m.name+'" aria-label="'+m.name+'"><img src="'+m.thumb+'" alt=""></button>').join('');
+  const cycle=step=>chooseFeature(ATLAS[(ATLAS.indexOf(featured)+step+ATLAS.length)%ATLAS.length]);
+  $('#prevArt').onclick=()=>cycle(-1);
+  $('#nextArt').onclick=()=>cycle(1);
+  $('#featuredStart').onclick=async()=>{
+    const btn=$('#featuredStart'),label=btn.innerHTML;
+    if(btn.disabled || !document.body.classList.contains('at-home'))return;
+    const nav=$$('#prevArt,#nextArt,#useFeatured,#battlePicks button');
+    nav.forEach(n=>n.disabled=true);
+    btn.disabled=true;btn.textContent='正在加载…';
+    try{if(await applyPreset(featured.id,false,true))showPanelMode('tokens',true);}
+    finally{
+      nav.forEach(n=>n.disabled=false);
+      btn.disabled=false;btn.innerHTML=label;
+    }
+  };
   $('#battlePicks').onclick=e=>{
     const id=e.target.closest('[data-pick]')?.dataset.pick;
     if(id)chooseFeature(ATLAS.find(m=>m.id===id));
@@ -5793,6 +6585,37 @@ function bindCampaignUI() {
     const el=$(sel);
     el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
   }
+}
+
+function closeHelp(){
+  $('#modal').classList.remove('open');
+  ($('#btnHelp').offsetWidth?$('#btnHelp'):$('#moreToggle')).focus({preventScroll:true});
+}
+function bindHelp(){
+  const modal=$('#modal'),input=$('#helpSearch'),list=$('#helpTopics');
+  const topics=$$('details',list).map(el=>({
+    el, text:(el.textContent+' '+(el.dataset.keywords||'')).toLowerCase()
+  }));
+  function filter(){
+    const words=input.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count=0;
+    topics.forEach(({el,text},i)=>{
+      el.hidden=!words.every(word=>text.includes(word));
+      el.open=words.length?!el.hidden:i===0;
+      if(!el.hidden) count++;
+    });
+    $('#helpEmpty').hidden=count>0;
+    list.scrollTop=0;
+  }
+  input.addEventListener('input',filter);
+  $('#btnHelp').onclick=()=>{
+    input.value='';filter();
+    modal.classList.add('open');
+    list.scrollTop=0;
+    (matchMedia('(pointer:coarse)').matches?$('summary',list):input).focus({preventScroll:true});
+  };
+  $('#modalClose').onclick=closeHelp;
+  modal.onclick=e=>{if(e.target===modal)closeHelp();};
 }
 
 /* ---------------- 交互 ---------------- */
@@ -6604,7 +7427,6 @@ function bindLibrary() {
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
     });
   }
-  $('#welcomeArt').style.backgroundImage = 'url("' + ATLAS[0].thumb + '")';
   $('#toolFold').onclick = () => {
     const folded = document.body.classList.toggle('folded');
     $('#toolFold').setAttribute('aria-expanded', String(!folded));
@@ -6655,6 +7477,7 @@ function bindLibrary() {
   $('#atlasTerrain').onchange = e => { $('#atlasWalls').toggleAttribute('hidden', !e.target.checked); };
   function showLibrary() {
     if (S.net.role === 'player') return;
+    if($('#featuredStart').disabled)++mapLoadRev;
     filter = '全部';
     $('#atlasTerrain').checked = S.walls.some(w => w.atlas);
     $('#atlasWalls').toggleAttribute('hidden', !$('#atlasTerrain').checked);
@@ -7185,6 +8008,268 @@ function bindDiorama() {
   scene.onpointerup=scene.onpointercancel=scene.onlostpointercapture=e=>pointers.delete(e.pointerId);
 }
 
+/* Responsive controls. The compact menu reuses the actual commands, so
+   shortcuts and disabled states stay identical at every screen size. */
+function bindWorkbench(){
+  const trigger=$('#moreToggle'),extras=$('#extras'),panel=$('#btnPanel');
+  function toggle(open){
+    trigger.setAttribute('aria-expanded',String(open));
+    extras.classList.toggle('expanded',open);
+    if(open)$$('button:not(:disabled)',extras).find(b=>b.offsetWidth)?.focus({preventScroll:true});
+  }
+  trigger.onclick=()=>toggle(!extras.classList.contains('expanded'));
+  document.addEventListener('pointerdown',e=>{
+    if(!trigger.contains(e.target) && !extras.contains(e.target))toggle(false);
+  },true);
+  document.addEventListener('focusin',e=>{
+    if(!trigger.contains(e.target) && !extras.contains(e.target))toggle(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && extras.classList.contains('expanded')){
+      e.preventDefault();e.stopPropagation();toggle(false);trigger.focus();
+    }
+  },true);
+  extras.addEventListener('click',e=>{
+    if(!e.target.closest('#zoomIn,#zoomOut') && e.target.closest('button'))toggle(false);
+  });
+  matchMedia('(max-width: 900px)').addEventListener('change',()=>toggle(false));
+  function panelState(){
+    const visible=!document.body.classList.contains('panel-hidden');
+    panel.setAttribute('aria-expanded',String(visible));
+    panel.setAttribute('aria-label',visible?'收起面板':'展开面板');
+    $('#btnSnap').setAttribute('aria-pressed',String(!!S.grid.snap));
+  }
+  const observer=new MutationObserver(panelState);
+  for(const node of [document.body,$('#btnSnap')])observer.observe(node,{attributes:true,attributeFilter:['class']});
+  panel.setAttribute('aria-controls','panel');
+  panelState();bindActionBar();bindPanelHeight();
+}
+
+const TOOL_ADVICE={
+  token:'在空白格点一下放置棋子',
+  grid:'拖动网格对齐底图，方向键可微调',
+  circle:'按住拖出圆形，点按使用预设半径',
+  cone:'从圆心向目标拖出扇形',
+  measure:'从起点拖向终点测量距离',
+  wall:'拖动画墙，阻挡移动与视线',
+  prop:'点按地图放置装饰物',
+  fog:'拖动笔刷揭开迷雾'
+};
+function currentPiece(){
+  if(S.previewId || S.selected?.type!=='token' || S.tool!=='select')return null;
+  const t=getToken(S.selected.id);
+  if(S.net.role==='player' && (S.net.audience || t?.id!==S.net.tokenId || S.setupWait || S.net.syncing))return null;
+  return t;
+}
+let barState='';
+function updateActionBar(){
+  const t=currentPiece(), player=S.net.role==='player';
+  const name=t && (t.name||'未命名'), hp=Number(t?.hp)||0, max=Number(t?.hpMax)||0;
+  const editing=canActWithToken(t),drawing=S.tool!=='select';
+  const mine=player && !S.net.audience && !S.setupWait && !S.net.syncing && !!getToken(S.net.tokenId);
+  const note=TOOL_ADVICE[S.tool] || (S.previewId?'正在预览玩家视野':
+    player?(S.net.audience?'旁观视角 · 仅查看':mine?'选中棋子后拖动即可移动':'等待同步棋子'):
+    S.selected?'选中地图对象，可在面板中修改':'拖动棋子移动，双击空白处添加棋子');
+  const key=[S.tool,t?.id,name,hp,max,editing,player,mine,note,S.group?.length||0].join('|');
+  if(barState===key)return;
+  barState=key;
+  $('#pieceActions').hidden=!t;
+  $('#toolAdvice').hidden=!!t;
+  $('#hint').textContent=note;
+  $('#stopTool').hidden=!drawing;
+  $('#findMine').hidden=!mine || !!t || drawing;
+  if(!t)return;
+  $('#activePiece').textContent=(S.group?.length>1?'已选 '+S.group.length+' 枚 · ':'')+name;
+  $('#pieceCopy').hidden=player;
+  $('#lifeValue').textContent=max?hp+' / '+max:editing?'设置生命':'未设生命';
+  $('#lifeValue').disabled=!editing;
+  $('#lifeMinus').hidden=$('#lifePlus').hidden=!max;
+  $('#lifeMinus').disabled=!editing || hp<=0;
+  $('#lifePlus').disabled=!editing || hp>=max;
+}
+function bindActionBar(){
+  $('#stopTool').onclick=()=>setTool('select');
+  $('#fitQuick').onclick=()=>$('#btnFit').click();
+  $('#locatePiece').onclick=()=>centerOnToken(currentPiece());
+  $('#findMine').onclick=()=>{
+    const t=getToken(S.net.tokenId);
+    if(!t || S.net.role!=='player' || S.net.audience || S.setupWait || S.net.syncing)return;
+    setTool('select');select({type:'token',id:t.id});centerOnToken(t);
+  };
+  $('#pieceUnselect').onclick=()=>select(null);
+  $('#pieceCopy').onclick=()=>{
+    if(S.net.role!=='player' && !S.previewId)duplicateToken(currentPiece());
+  };
+  function inspect(hp){
+    const t=currentPiece();
+    if(!t)return;
+    if(document.body.classList.contains('panel-hidden'))$('#btnPanel').click();
+    showPanelMode('tokens',true);
+    const target=hp?$(t.hpMax?'#tkHp':'#tkHpMax'):$('#tkName');
+    requestAnimationFrame(()=>{
+      if(!target?.isConnected)return;
+      target.scrollIntoView({block:'center',inline:'nearest'});
+      if(hp && !target.disabled){target.focus({preventScroll:true});target.select();}
+    });
+  }
+  $('#pieceEdit').onclick=()=>inspect(false);
+  $('#lifeValue').onclick=()=>inspect(true);
+  for(const [button,delta] of [['#lifeMinus',-1],['#lifePlus',1]]){
+    $(button).onclick=()=>{
+      const t=currentPiece();
+      if(!canActWithToken(t) || S._editorKey!=='token:'+t.id || !t.hpMax)return;
+      $('#editor [data-dhp="'+delta+'"]')?.click();
+    };
+  }
+}
+
+/* In portrait keep a complete map above the editor. Follow a user-adjusted
+   size until they return to the lobby or intentionally reset the divider. */
+const portraitPanel=matchMedia('(max-width:900px) and (orientation:portrait)');
+let panelChoice=null,panelSize=0,panelKey='';
+function syncPanelLayout(force=false){
+  const app=document.body;
+  if(app.classList.contains('at-home')){
+    panelChoice=null;panelSize=0;panelKey='';
+    return;
+  }
+  const img=S.map.img;
+  const key=[innerWidth,innerHeight,img?.width,img?.height,S.view.rot,app.classList.contains('folded')].join('/');
+  if(!force && key===panelKey)return;
+  panelKey=key;
+  const handle=$('#panelHandle'),root=$('#main');
+  if(!portraitPanel.matches){
+    app.classList.toggle('panel-hidden',panelChoice===null?smallScreen():!panelChoice);
+    return;
+  }
+  const available=root.clientHeight-$('#actionBar').offsetHeight-16;
+  const w=img?.width||3,h=img?.height||2;
+  const a=Math.abs(Math.cos(S.view.rot||0)),b=Math.abs(Math.sin(S.view.rot||0));
+  const ratio=(w*a+h*b)/Math.max(1,w*b+h*a);
+  const space=available-root.clientWidth/ratio-6;
+  const min=148,max=Math.max(min,Math.floor(available*.7));
+  const show=panelChoice===null?!!img && space>=194:panelChoice;
+  const px=clamp(Math.floor(panelSize || (space>=194?space:available*.48)),min,max);
+  root.style.setProperty('--drawer',px+'px');
+  app.classList.toggle('panel-hidden',!show);
+  handle.setAttribute('aria-valuemin',min);
+  handle.setAttribute('aria-valuemax',max);
+  handle.setAttribute('aria-valuenow',px);
+  handle.setAttribute('aria-valuetext','面板高度 '+px+' 像素');
+}
+function toggleSidePanel(){
+  panelChoice=document.body.classList.contains('panel-hidden');
+  syncPanelLayout(true);
+  requestAnimationFrame(resize);
+}
+function bindPanelHeight(){
+  const handle=$('#panelHandle');
+  let drag=null;
+  function change(px){
+    panelChoice=true;
+    panelSize=clamp(px,Number(handle.getAttribute('aria-valuemin')),Number(handle.getAttribute('aria-valuemax')));
+    syncPanelLayout(true);
+  }
+  handle.onpointerdown=e=>{
+    if(drag || e.button!==0)return;
+    e.preventDefault();
+    drag={id:e.pointerId,y:e.clientY,h:$('#panel').getBoundingClientRect().height};
+    handle.setPointerCapture(e.pointerId);
+  };
+  handle.onpointermove=e=>{
+    if(drag?.id===e.pointerId)change(drag.h+drag.y-e.clientY);
+  };
+  handle.onlostpointercapture=()=>{drag=null;};
+  handle.ondblclick=()=>{panelSize=0;panelChoice=null;syncPanelLayout(true);};
+  handle.onkeydown=e=>{
+    if(e.key==='ArrowUp' || e.key==='ArrowDown'){
+      e.preventDefault();e.stopPropagation();
+      change($('#panel').offsetHeight+(e.key==='ArrowUp'?24:-24));
+    }
+  };
+  window.addEventListener('resize',()=>syncPanelLayout());
+  $('#toolFold').addEventListener('click',()=>requestAnimationFrame(()=>syncPanelLayout(true)));
+}
+
+/* Test the two services used by direct rooms. Run only on a button click.
+   Use an isolated ID, do not join a room, and do not retain candidate addresses. */
+const directIceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+let runningProbe=null;
+function showJoinRoute(){
+  const code=$('#netCode').value;
+  const route=$('#joinRoute');
+  route.textContent=/^[A-Z0-9]{6}$/.test(code)?'六位码直连 · 不受开房方式影响。':
+    /^[A-Z0-9]{4}$/.test(code)?'四位码兼容 · 仅支持玩家加入。':
+    '输入房间码或粘贴邀请链接，自动识别联机方式。';
+}
+function clearProbe(){
+  runningProbe?.abort();
+  runningProbe=null;
+  $('#runNetTest').textContent='联机自检';
+  $('#netReport').hidden=true;
+}
+async function probeConnection(){
+  if(runningProbe){clearProbe();return;}
+  if(S.net.role!=='solo')return;
+  const control=runningProbe=new AbortController(), signal=control.signal;
+  const report=$('#netReport'),btn=$('#runNetTest');
+  report.hidden=false;
+  btn.textContent='停止自检';
+  report.textContent='正在检查联机服务和直连条件，最长约 12 秒…';
+  const test=(setup)=>new Promise(resolve=>{
+    let done=false,close;
+    const finish=result=>{
+      if(done)return;
+      done=true;
+      clearTimeout(timer);
+      signal.removeEventListener('abort',cancel);
+      try{close?.();}catch(_){}
+      resolve(result);
+    };
+    const cancel=()=>finish(false);
+    const timer=setTimeout(cancel,12000);
+    signal.addEventListener('abort',cancel,{once:true});
+    try{setup(finish,fn=>{close=fn;});}catch(_){finish(false);}
+  });
+  const online=navigator.onLine!==false;
+  const supported=!!(window.RTCPeerConnection && typeof Peer==='function');
+  let summary='';
+  if(!online)summary='浏览器处于离线状态。请先连接网络。';
+  else if(!supported)summary='当前浏览器无法使用 WebRTC。请尝试 Edge 或 Chrome。';
+  else {
+    const [signalOK,stunOK]=await Promise.all([
+      test((finish,dispose)=>{
+        const peer=new Peer('zsmap-check-'+netPid(),{config:directIceConfig(),debug:0,secure:true});
+        dispose(()=>peer.destroy());
+        peer.on('connection',c=>c.close());
+        peer.on('open',()=>finish(true));
+        peer.on('error',()=>finish(false));
+      }),
+      test(async(finish,dispose)=>{
+        try {
+          const pc=new RTCPeerConnection(directIceConfig());
+          dispose(()=>pc.close());
+          pc.onicecandidate=e=>{
+            if(e.candidate?.type==='srflx')finish(true);
+            else if(!e.candidate)finish(false);
+          };
+          pc.createDataChannel('check');
+          await pc.setLocalDescription(await pc.createOffer());
+        }catch(_){finish(false);}
+      })
+    ]);
+    if(signal.aborted)return;
+    summary=(signalOK?'联机服务正常':'联机服务未连上')+' · '+(stunOK?'外网地址探测成功':'未探测到外网地址')+'。';
+    summary+=signalOK && stunOK?' 仍需与主持人实际连接。若超时，可暂时关闭代理或 VPN，再用同一房间码重试。':
+      ' 换用手机热点或暂时关闭代理、VPN 后再测一次。';
+  }
+  if(signal.aborted)return;
+  report.textContent=summary;
+  runningProbe=null;
+  btn.textContent='重新自检';
+}
+window.addEventListener('pagehide',clearProbe);
+
 /* Direct rooms: PeerJS brokers the initial offer; application state is sent
  * through data channels. Only the host accepts incoming connections. */
 function netStatus(text, warning = false) {
@@ -7196,18 +8281,31 @@ function netStatus(text, warning = false) {
   el.classList.toggle('warn', warning);
 }
 
-function directConnect(room, ready) {
+function directConnect(room, ready, deadline = 0) {
   const hosting = S.net.role === 'gm';
+  // Only an explicit new guest join may retry the initial broker connection.
+  // The second attempt shares the original time budget and never repeats an offer.
+  const retryable = !deadline && !hosting && !NET.resuming;
+  const expires = deadline || performance.now() + 20000;
   const hostId = 'zsmap-v5-host-' + room;
   const prefix = 'zsmap-v5-player-';
   const links = new Map();
   const state = NET.direct = { links, peer:null, closed:false, timer:0, retry:0, receipts:false, nextMove:0, pendingMove:null };
   const active = () => NET.direct === state && !state.closed;
-  let started = false;
+  let started = false, signalled = false;
+  const directHint=()=>signalled?'已连上联机服务，但没能与主持人直连。可暂停代理或 VPN 重试，或切换手机热点。':'联机服务连接超时。请先自检网络，或换网络后重试。';
+  function retryBroker() {
+    if (!retryable || !active() || started || signalled || NET.manualClose ||
+        navigator.onLine === false || expires - performance.now() < 1500) return false;
+    directClose();
+    netStatus('联机服务暂时没有响应，正在重试一次…');
+    directConnect(room, ready, expires);
+    return true;
+  }
   function lost(reason) {
     if (!active()) return;
     state.closed = true;
-    clearTimeout(state.timer); clearTimeout(state.retry);
+    clearTimeout(state.timer); clearTimeout(state.retry); clearTimeout(state.brokerCheck);
     if (state.peer && !state.peer.destroyed) state.peer.destroy();
     NET.direct=null; NET.ready=false; S.net.connected=false;
     if(!hosting)S.net.syncing=true;
@@ -7284,7 +8382,7 @@ function directConnect(room, ready) {
       if(hosting) {
         const player=NET.players.get(pid);
         if(player) {player.online=false;player.lastSeen=0;renderPlayersPanel();renderNetPlayers();}
-      } else lost('未能连接主持人，请确认房间码和网络');
+      } else lost(started?'与主持人的连接已断开，请重试。':directHint());
     };
     link.on('close',gone);
     link.on('error',gone);
@@ -7298,19 +8396,23 @@ function directConnect(room, ready) {
       try {link.send(raw);} catch(_){ toast('数据发送失败，请检查房间连接'); }
     }
   };
-  state.timer = setTimeout(()=>lost('连接超时，请检查网络或更换网络后重试'),20000);
+  state.timer = setTimeout(()=>lost(directHint()),deadline ? Math.max(0,expires-performance.now()) : 20000);
+  if(retryable)state.brokerCheck=setTimeout(retryBroker,9000);
   try {
     const peer=state.peer=new Peer(hosting?hostId:prefix+S.net.pid,{
-      config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]},
+      config:directIceConfig(),
       debug:0, secure:true
     });
     peer.on('connection',c=>hosting?attach(c):c.close());
     peer.on('open',()=>{
       if(!active())return;
       if(started){netStatus('');return;}
+      if(signalled)return;
+      clearTimeout(state.brokerCheck);
+      signalled=true;
       if(hosting) up();
       else {
-        netStatus('已连接联机服务，正在联系主持人…');
+        netStatus('联机服务已连接，正在与主持人建立直连…');
         attach(peer.connect(hostId,{reliable:true,serialization:'binary'}));
       }
     });
@@ -7320,9 +8422,10 @@ function directConnect(room, ready) {
         if(peer.disconnected)retrySignal();
         return;
       }
+      if(['network','socket-closed','socket-error','server-error'].includes(err.type) && retryBroker())return;
       lost(err.type==='peer-unavailable' ? '找不到主持人，请核对六位房间码。' :
         err.type==='unavailable-id' ? '房间标识正在使用，请稍后再试。' :
-        '直连未建立，请检查网络后重试。');
+        signalled?directHint():'联机服务没有连上，请检查网络或运行联机自检。');
     });
     const retrySignal = () => {
       if(!active() || state.retry)return;
@@ -7334,7 +8437,7 @@ function directConnect(room, ready) {
       },3500);
     };
     peer.on('disconnected',()=>{if(started)retrySignal();});
-    peer.on('close',()=>lost('连接已关闭，请重新入房。'));
+    peer.on('close',()=>{if(!retryBroker())lost(signalled?'连接已关闭，请重新入房。':'联机服务没有连上，请检查网络或运行联机自检。');});
   }catch(_){lost('当前设备无法使用 WebRTC，请更换浏览器。');}
 }
 
@@ -7342,7 +8445,7 @@ function directClose() {
   const s=NET.direct;
   if(!s)return;
   s.closed=true;NET.direct=null;
-  clearTimeout(s.timer);clearTimeout(s.retry);
+  clearTimeout(s.timer);clearTimeout(s.retry);clearTimeout(s.brokerCheck);
   if(s.peer && !s.peer.destroyed)s.peer.destroy();
 }
 
@@ -8216,7 +9319,9 @@ function netApplyRole() {
   const btn = $('#btnNet');
   if (btn) {
     btn.classList.toggle('on', S.net.connected);
-    btn.textContent = S.net.role === 'gm' ? '联机·主持' : (player ? (S.net.audience ? '联机·观众' : '联机·玩家') : '联机');
+    const role=S.net.role==='gm'?'主持':player?(S.net.audience?'观众':'玩家'):'';
+    $('span',btn).textContent=role?'联机 · '+role:'联机';
+    btn.title=role?role+' · '+(S.net.connected?S.net.room:'正在连接')+' · 打开联机面板':'联机跑团';
   const tq = $('#teamQuickRow'); if (tq) tq.hidden = (S.net.role === 'player' || S.net.role === 'audience');
   }
   if (player) {
@@ -8316,14 +9421,17 @@ function bindSettings() {
   };
 }
 function openNet() {
+  if($('#featuredStart').disabled)++mapLoadRev;
   hideManager();
   renderNetUI();
-  const ja=$('#netJoinAs');if(ja)ja.value=S.settings.joinAs||'player';
+  const ja=$('#netJoinAs');if(ja && !$('#netCode').value)ja.value=S.settings.joinAs||'player';
   $('#netModal').classList.add('open');
+  showJoinRoute();
   const focus=S.net.role==='solo'?$('#netCode'):S.net.connected?$('#copyRoom'):$('#netCancel');
   focus?.focus({preventScroll:true});
 }
 function closeNet() {
+  clearProbe();
   $('#netModal').classList.remove('open');
   $('#btnNet').focus({preventScroll:true});
 }
@@ -8358,10 +9466,11 @@ function restoreLocalScene() {
 function startNet(role, audience) {
   if (S.net.role !== 'solo' || switchingTable || !S._assetsHydrated) return;
   if (autosave.t) flushAutosave();
-  stopPreview();hideManager();
+  stopPreview();hideManager();clearProbe();
   NET.resuming=false;
   netStatus('');
   if (role === 'gm') {
+    ++mapLoadRev;
     homeDismissed=true;
     S.net = { role: 'gm', room: netRoomCode($('#netRoute').value==='legacy'?4:6), pid: netPid(), tokenId: '', name: ($('#netName').value || '主持人'), connected: false };
     for(const t of S.tokens)delete t.owner;
@@ -8407,26 +9516,33 @@ function leaveNet(silent) {
   if (!silent) toast('已离开房间');
 }
 
-function netAutoResume() {
-  if (new URLSearchParams(location.search).has('noresume')) return;
-  const d = netLoadSession();
-  if (S.net.role!=='solo') return;
-  if (!d) { S.settings.setup=false; return; }
-  if (d.role==='gm' && (!activeTable.canResume || d.campaign!==activeTable.meta.id || d.scene!==activeTable.meta.active)){
-    netClearSession();return;
-  }
-  if (d.role === 'player') parkLocalScene();
+// Only a deliberate click in the lobby can reuse credentials from this tab.
+// Reconnection while playing is handled separately by netScheduleReconnect.
+async function resumeRoom() {
+  const d=lastRoom();
+  if (!d || S.net.role!=='solo' || switchingTable || !S._assetsHydrated || homeDismissed) return;
+  if(d.role==='gm'){
+    if(!await openCampaign(d.campaign,'',d))return;
+  }else parkLocalScene();
   S.net = {
-    role: d.role, room: d.room, pid: d.pid, tokenId: d.tokenId || '',
-    name: d.name || (d.role === 'gm' ? '主持人' : '玩家'), connected: false,
-    audience: !!d.audience,
+    role:d.role, room:d.room, pid:d.pid, tokenId:d.tokenId || '',
+    name:d.name || (d.role==='gm'?'主持人':'玩家'), connected:false,
+    audience:!!d.audience,
   };
   NET.resuming=true;
-  if(d.role==='gm')homeDismissed=true;
-  if (d.role==='gm' && S.settings.setup) $('#btnSetupFinish').hidden=false;
-  netApplyRole();
-  toast(d.role === 'gm' ? '正在恢复房间 ' + d.room + '…' : '正在回到房间 ' + d.room + '…');
-  netConnect(d.room, netReconnectReady);
+  if(d.role==='player'){
+    $('#netCode').value=d.room;$('#netName').value=d.name||'';
+    $('#netJoinAs').value=d.audience?'audience':'player';
+  }
+  if(d.role==='gm' && S.settings.setup)$('#btnSetupFinish').hidden=false;
+  netApplyRole();openNet();
+  netConnect(d.room,()=>{netReconnectReady();closeNet();});
+}
+function lastRoom() {
+  if(new URLSearchParams(location.search).has('noresume'))return null;
+  const d=netLoadSession();
+  if(d?.role==='gm' && (!/^[a-f0-9]{20}$/.test(d.campaign) || !savedTables.some(m=>m.id===d.campaign && m.active===d.scene)))return null;
+  return d;
 }
 
 function bindUI() {
@@ -8659,18 +9775,16 @@ function bindUI() {
   $('#btnNetLeave').addEventListener('click', () => leaveNet(false));
   $('#setupMode').addEventListener('change', e => setSetup(e.target.checked));
   $('#btnSetupFinish').addEventListener('click', () => setSetup(false));
-  $('#btnPanel').addEventListener('click', () => { document.body.classList.toggle('panel-hidden'); setTimeout(resize, 30); });
+  $('#btnPanel').addEventListener('click', toggleSidePanel);
   $('#btnTour').addEventListener('click', openTour);
-  $('#modalTour').addEventListener('click', () => { $('#modal').classList.remove('open'); openTour(); });
+  $('#modalTour').addEventListener('click', () => { closeHelp(); openTour(); });
   $('#tourSkip').addEventListener('click', () => closeTour(true));
   $('#tourPrev').addEventListener('click', () => { if (tourIdx > 0) { tourIdx--; renderTour(); } });
   $('#tourNext').addEventListener('click', () => {
     if (tourIdx < TOUR_STEPS.length - 1) { tourIdx++; renderTour(); }
     else closeTour(true);
   });
-  $('#btnHelp').addEventListener('click', () => $('#modal').classList.add('open'));
-  $('#modalClose').addEventListener('click', () => $('#modal').classList.remove('open'));
-  $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) $('#modal').classList.remove('open'); });
+  bindHelp();
 
   $('#gridShow').addEventListener('change', e => { S.grid.show = e.target.checked; draw(); autosave(); });
   $('#gridAlpha').addEventListener('input', e => {
@@ -8889,7 +10003,7 @@ function bindUI() {
     const row = e.target.closest('.tk-row');
     if (!row) return;
     const t = getToken(row.dataset.id);
-    if (e.target.closest('.x')) { S.selected = { type: 'token', id: row.dataset.id }; deleteSelected(); return; }
+    if (e.target.closest('.x')) { S.group=[]; S.selected = { type: 'token', id: row.dataset.id }; deleteSelected(); return; }
     select({ type: 'token', id: row.dataset.id });
     if (e.target.closest('[data-act="loc"]')) centerOnToken(t);
   });
@@ -8989,7 +10103,7 @@ function bindKeys() {
     if ($('dialog[open]') || !S._assetsHydrated || switchingTable || (!$('#manager').hidden && $('#dlgModal').hidden)) return;
     if (S.previewId) { if(e.key==='Escape')stopPreview(); return; }
     const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'button' && (e.code === 'Space' || e.key === 'Enter')) return;
+    if ((tag === 'button' || tag === 'summary') && (e.code === 'Space' || e.key === 'Enter')) return;
     if ($('#tour').classList.contains('open') && !['ArrowRight','ArrowLeft','Escape'].includes(e.key)) return;
     if ($('#modal').classList.contains('open') || $('#netModal').classList.contains('open') ||
         !$('#setModal').hidden || !$('#avaModal').hidden || !$('#dlgModal').hidden) {
@@ -8998,7 +10112,7 @@ function bindKeys() {
         else if (!$('#avaModal').hidden) $('#avaCancel').click();
         else if (!$('#setModal').hidden) $('#setClose').click();
         else if ($('#netModal').classList.contains('open')) closeNet();
-        else $('#modal').classList.remove('open');
+        else closeHelp();
       }
       return;
     }
@@ -9061,7 +10175,7 @@ function bindKeys() {
       const dm = $('#dlgModal'); if (dm && !dm.hidden) { $('#dlgCancel')?.click(); return; }
       const am = $('#avaModal'); if (am && !am.hidden) { $('#avaCancel')?.click(); return; }
       if ($('#tour').classList.contains('open')) { closeTour(true); return; }
-      if ($('#modal').classList.contains('open')) { $('#modal').classList.remove('open'); return; }
+      if ($('#modal').classList.contains('open')) { closeHelp(); return; }
       if (S.draft) { S.draft = null; draw(); return; }
       if (S.selected) { select(null); return; }
       if (S.tool !== 'select') setTool('select');
@@ -9098,9 +10212,8 @@ function init() {
   bindDiorama();
   bindCanvas();
   bindKeys();
-  const assetsReady = loadAutosave();
+  loadLobby();
   applyCollapsed();
-  assetsReady.then(netAutoResume);
   syncGridInputs();
   syncRadiusUI();
   renderPresetButtons();
