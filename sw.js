@@ -25,7 +25,11 @@ self.addEventListener('fetch', event => {
   if (r.method !== 'GET' || r.headers.has('Range')) return;
   const url = new URL(r.url);
   if (url.origin !== location.origin) return;
+  // Bookmarks and room invitations share the same HTML. Some browsers
+  // include the fragment on navigation requests. Ignore it for the cache
+  // key only, leaving location.hash available to the lobby.
   url.search = '';
+  url.hash = '';
   if (!shellUrls.has(url.href) && !mapUrls.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
