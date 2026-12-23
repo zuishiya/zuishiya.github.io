@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="author" content="醉食 QQ 2180586028" />
-<meta name="version" content="0.7.1" />
+<meta name="version" content="0.7.2" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23102523%22/%3E%3Cg%20transform%3D%22translate%285%205%29%20scale%28.84375%29%22%3E%3Cg%20stroke%3D%22%23d8b775%22%20stroke-width%3D%222.4%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2224%22/%3E%3Cpath%20d%3D%22M14%2014l36%2036M14%2050l36-36%22%20opacity%3D%22.62%22%20stroke-width%3D%221.8%22/%3E%3C/g%3E%3Cpath%20fill%3D%22%23f3d693%22%20d%3D%22M32%200%2039%2025%2064%2032%2039%2039%2032%2064%2025%2039%200%2032%2025%2025Z%22/%3E%3Cpath%20fill%3D%22%23af874b%22%20d%3D%22m32%200%207%2025-7%207zm32%2032-25%207-7-7zM32%2064l-7-25%207-7zm-32-32%2025-7%207%207z%22/%3E%3Cpath%20fill%3D%22%23112422%22%20d%3D%22m32%2022%2010%2010-10%2010-10-10z%22/%3E%3Cpath%20fill%3D%22%23f7e5bb%22%20d%3D%22m32%2027%205%205-5%205-5-5z%22/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="manifest" href="./manifest.json">
 <title>跑团战术地图</title>
@@ -519,6 +519,11 @@ button.primary-action:hover{background:#317bf0}
 .table-controls button{min-width:36px;padding:6px 10px}
 .table-controls input[type=range]{width:110px;accent-color:#70b6ff}
 .table-controls .table-names{margin:0 6px}
+#tableZBar{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;background:#12252b;border:1px solid #355a66;font-size:12px;color:#cde4ec}
+#tableZBar[hidden]{display:none!important}
+#tableZBar span{max-width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#8ad4ff;font-weight:600}
+#tableZBar input{width:58px;padding:3px 5px;font-size:12px}
+#tableZBar button{min-width:0;padding:3px 7px;font-size:12px}
 .table-tip{text-align:center;margin:9px var(--pad) 14px}
 @media (max-width:1190px){
   header{gap:5px;padding-inline:8px}
@@ -1159,6 +1164,30 @@ body.at-home #app header #btnNet{order:2;background:transparent;color:#c2d2d0;bo
 body.at-home #app header #btnNet:hover{background:var(--ink-hover)}
 body.at-home #app header .hdr-group #btnSettings{border-left:1px solid var(--rule);margin-left:0;padding-left:20px;border-radius:0}
 body.at-home #app header .hdr-group svg{width:19px;height:19px}
+body.at-home #app header .hdr-group #btnAudio{display:none}
+#app header .hdr-group #btnAudio.on{background:#214a42;color:#b7f3df;border-color:#386b60}
+#app header .hdr-group #btnAudio.alert{background:#473216;color:#ffd896;border-color:#825f2d}
+#audioUnlockPill{
+  position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:25;
+  padding:7px 14px;border-radius:999px;border:1px solid #825f2d;background:#342611f2;color:#ffe2a8;
+  font-size:12.5px;font-weight:600;box-shadow:0 8px 24px #0008;cursor:pointer
+}
+#audioUnlockPill[hidden]{display:none!important}
+#audioPanel{width:min(330px,calc(100vw - 16px))}
+#audioPanel .audio-block{display:flex;flex-direction:column;gap:7px;padding:8px 0;border-bottom:1px solid #ffffff12}
+#audioPanel .audio-block:last-child{border-bottom:0;padding-bottom:2px}
+#audioPanel .audio-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+#audioPanel .audio-head strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6eefc}
+#audioPanel .audio-head span{font-size:11px;color:#8ea6a6;font-variant-numeric:tabular-nums}
+#audioPanel .audio-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#audioPanel .primary-mini{background:#22463f;border-color:#487f6f;color:#c2f1e1}
+#audioPanel .bgm-list{display:flex;flex-direction:column;gap:4px;max-height:130px;overflow-y:auto}
+#audioPanel .bgm-row{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:7px;background:#0e171b;padding:2px 4px}
+#audioPanel .bgm-row.active{border-color:#487f6f;background:#193530}
+#audioPanel .bgm-pick{flex:1;min-width:0;border:0;background:transparent;color:#d6e4e2;text-align:left;font-size:12px;padding:4px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#audioPanel .bgm-row.active .bgm-pick{color:#b7f3df;font-weight:600}
+#audioPanel #btnShareAudio.on{background:#473216;border-color:#8f6830;color:#ffe2ad}
+#audioPanel input[type=range]{accent-color:var(--jade)}
 #app header .hdr-group #btnVideo svg{width:15px;height:15px}
 body:not(.at-home) #app{display:grid;grid-template-areas:"head head" "tools desk";grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 #app header{grid-area:head}
@@ -1724,7 +1753,7 @@ body.previewing #previewBar{
 <body>
 <div id="app">
   <header>
-    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#d8b775" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M14 14l36 36M14 50l36-36" opacity=".62" stroke-width="1.8"/></g><path fill="#f3d693" d="M32 0 39 25 64 32 39 39 32 64 25 39 0 32 25 25Z"/><path fill="#af874b" d="m32 0 7 25-7 7zm32 32-25 7-7-7zM32 64l-7-25 7-7zm-32-32 25-7 7 7z"/><path fill="#112422" d="m32 22 10 10-10 10-10-10z"/><path fill="#f7e5bb" d="m32 27 5 5-5 5-5-5z"/></svg></div><span>跑团地图</span><small id="lobbyVersion">v0.7.1</small></div>
+    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#d8b775" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M14 14l36 36M14 50l36-36" opacity=".62" stroke-width="1.8"/></g><path fill="#f3d693" d="M32 0 39 25 64 32 39 39 32 64 25 39 0 32 25 25Z"/><path fill="#af874b" d="m32 0 7 25-7 7zm32 32-25 7-7-7zM32 64l-7-25 7-7zm-32-32 25-7 7 7z"/><path fill="#112422" d="m32 22 10 10-10 10-10-10z"/><path fill="#f7e5bb" d="m32 27 5 5-5 5-5-5z"/></svg></div><span>跑团地图</span><small id="lobbyVersion">v0.7.2</small></div>
     <button id="backLobby" title="保存进度并回到大厅" aria-label="回到大厅"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-2v11h5v-6h4v6h5V9"/></svg><span>大厅</span></button>
     <button id="toolFold" class="icon-btn" aria-label="收起绘图工具" aria-expanded="true" aria-controls="drawTools"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
     <div class="spacer"></div>
@@ -1739,6 +1768,7 @@ body.previewing #previewBar{
         <button aria-label="网格吸附" id="btnSnap" class="on" title="捕捉：格子中心 / 棋子（关闭后自由放置）"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.2 3h3.6v8.6a2.2 2.2 0 0 0 4.4 0V3h3.6v8.6a5.8 5.8 0 0 1-11.6 0Z" fill="currentColor"/><path d="M6.2 3h3.6v3.2H6.2zM14.2 3h3.6v3.2h-3.6z" fill="rgba(10,18,30,.55)"/></svg><span class="small-name">网格吸附</span></button>
         <button id="btnAtlas" title="浏览原创地图"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg>图库</button>
         <button id="btnDiorama" title="查看 3D 沙盘，回到平面后编辑" aria-label="3D 沙盘预览"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10"/></svg>3D</button>
+        <button id="btnAudio" title="BGM 音乐与共享电脑音频" aria-label="音频控制"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>音频</button>
         <button id="btnVideo" title="观看开团教学视频"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>教程</button>
         <button aria-label="缩小" id="zoomOut" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span class="small-name">缩小</span></button>
         <span id="zoomLabel">100%</span>
@@ -1857,6 +1887,7 @@ body.previewing #previewBar{
         </div>
       </div>
       <div id="roomProgress" role="status" hidden></div>
+      <button id="audioUnlockPill" type="button" hidden>🔊 点击收听主持人音频</button>
       <div id="layerBar" hidden aria-label="石桥显示层"><button data-layer="all">全部</button><button data-layer="deck">桥上</button><button data-layer="ground">地面与桥下</button></div>
       <div id="bindOverlay" hidden><div><h3>等待主持人绑定棋子…</h3><p>主持人把你分配到棋子后，画面会自动出现。</p></div></div>
       <button id="btnSetupFinish" hidden>布场中 · 完成布场</button>
@@ -2005,6 +2036,7 @@ body.previewing #previewBar{
         <div class="list" id="areaList"></div>
         <div class="hint-row" id="areaHits"></div>
         <div class="row" id="areaRotRow" hidden><span class="lbl">扇形朝向</span><input id="areaRot" type="number" min="-180" max="180" step="5" class="grow"><span>°</span></div>
+        <div class="row" id="areaZRow" hidden><span class="lbl">高度 Z</span><input id="areaZ" type="number" min="-30" max="100" step="0.5" class="grow"><span>米</span></div>
         <div class="row" id="areaFollowRow" hidden><span class="lbl">跟随棋子</span><select id="areaFollow" class="grow"><option value="">不跟随</option></select></div>
       </section>
 
@@ -2025,7 +2057,7 @@ body.previewing #previewBar{
         <div class="row"><label class="check"><input type="checkbox" id="boundsOn" checked> 限制棋子在地图边界内</label></div>
         <div class="row"><button id="btnBounds" class="grow">设置地图边界</button><button id="btnBoundsClear" class="mini">重置</button></div>
         <div class="hint-row" id="boundsInfo"></div>
-        <div class="row" id="propEditRow" hidden><span class="lbl">大小</span><input id="propSize" type="number" min="0.2" max="20" step="0.1" style="width:62px"><span>格</span><span class="lbl">旋转</span><input id="propRot" type="number" min="-180" max="180" step="15" style="width:62px"><span>°</span></div>
+        <div class="row" id="propEditRow" hidden><span class="lbl">大小</span><input id="propSize" type="number" min="0.2" max="20" step="0.1" style="width:54px"><span>格</span><span class="lbl">旋转</span><input id="propRot" type="number" min="-180" max="180" step="15" style="width:54px"><span>°</span><span class="lbl">Z</span><input id="propZ" type="number" min="-30" max="100" step="0.5" style="width:54px"><span>米</span></div>
         <div class="hint-row" id="sceneSel"></div>
       </section>
 
@@ -2271,7 +2303,47 @@ body.previewing #previewBar{
 <div class="float-panel" id="playersPanel" hidden>
   <div class="fp-head" id="playersPanelHead"><b>玩家列表</b><button id="playersClose" title="关闭">×</button></div>
   <div class="fp-body" id="playersList"></div>
-  <div class="fp-foot"><span id="playersHint">在线状态每 20 秒刷新</span><button id="btnPlayersWho" class="mini">刷新</button></div>
+  <div class="fp-foot"><span id="playersHint">在线状态每 20 秒刷新</span><button id="btnPlayersClean" class="mini" title="移除离线成员并释放其棋子">清理离线</button><button id="btnPlayersWho" class="mini">刷新</button></div>
+</div>
+
+<div class="float-panel" id="audioPanel" hidden>
+  <div class="fp-head" id="audioPanelHead"><b>BGM 与音频共享</b><button id="audioClose" title="关闭">×</button></div>
+  <div class="fp-body">
+    <div id="audioHostBox">
+      <div class="audio-block">
+        <div class="audio-head"><strong id="bgmNow">未选择 BGM</strong><span id="bgmTime">0:00 / 0:00</span></div>
+        <input id="bgmSeek" type="range" min="0" max="100" value="0" disabled aria-label="BGM 进度">
+        <div class="audio-controls">
+          <button id="bgmPrev" class="mini" title="上一首">⏮</button>
+          <button id="bgmPlay" class="mini primary-mini" title="播放 / 暂停">▶</button>
+          <button id="bgmNext" class="mini" title="下一首">⏭</button>
+          <button id="bgmLoop" class="mini" title="切换循环模式">循环</button>
+          <button id="btnBgmAdd" class="mini">＋ 导入音频</button>
+          <input id="bgmFile" type="file" accept="audio/*" multiple hidden>
+        </div>
+        <div class="row"><span class="lbl">BGM 音量</span><input id="bgmVol" type="range" min="0" max="100" value="65" class="grow"><span class="lbl tag" id="bgmVolVal">65%</span></div>
+        <label class="check"><input type="checkbox" id="bgmMuteLocal"> 仅推流给玩家（本机静音）</label>
+        <div class="bgm-list" id="bgmList"></div>
+      </div>
+      <div class="audio-block">
+        <div class="row"><button id="btnShareAudio" class="grow">共享电脑音频</button></div>
+        <div class="hint-row" id="sysAudioState">可捕获网易云、B站或系统任意声音推流给玩家</div>
+        <div class="row"><span class="lbl">共享音量</span><input id="sysVol" type="range" min="0" max="100" value="85" class="grow"><span class="lbl tag" id="sysVolVal">85%</span></div>
+      </div>
+      <div class="audio-block">
+        <label class="check"><input type="checkbox" id="audioBroadcast" checked> 同步推流给房间玩家（六位码）</label>
+        <div class="hint-row" id="audioNetHint"></div>
+      </div>
+    </div>
+    <div id="audioGuestBox" hidden>
+      <div class="hint-row" id="audioGuestStatus">主持人当前未推送音频</div>
+      <button id="audioGuestUnlock" class="primary-action" style="width:100%;margin-bottom:8px" hidden>点击开启房间音频</button>
+      <div class="row"><span class="lbl">接收音量</span><input id="rxVol" type="range" min="0" max="100" value="85" class="grow"><span class="lbl tag" id="rxVolVal">85%</span></div>
+      <div class="row"><button id="rxMute" class="grow" aria-pressed="false">静音</button></div>
+    </div>
+  </div>
+  <audio id="bgmPlayer" preload="auto"></audio>
+  <audio id="remoteAudio" autoplay playsinline></audio>
 </div>
 
 <div class="modal" id="avaModal" hidden>
@@ -2337,9 +2409,11 @@ body.previewing #previewBar{
     <button id="tableReset">复位</button>
     <button id="cutDeck" hidden aria-pressed="false">查看桥下</button>
     <label class="table-names"><input id="tableNames" type="checkbox" checked> 名牌</label>
+    <label class="table-names"><input id="tableAxes" type="checkbox" checked> XYZ 轴</label>
+    <div id="tableZBar" hidden><span id="tableZName"></span><label>Z <input id="tableZInput" type="number" min="-30" max="100" step="0.5"> 米</label><button type="button" data-z3="-1.5">−1.5</button><button type="button" data-z3="0">0</button><button type="button" data-z3="1.5">+1.5</button></div>
     <button class="primary-action" data-close>返回平面</button>
   </div>
-  <div class="table-tip">拖动旋转 · 滚轮或双指缩放 · 右键拖动平移 · 画中建筑保持平面，棋子、墙和摆件按场景生成。</div>
+  <div class="table-tip">拖动旋转 · 滚轮或双指缩放 · 右键拖动平移 · 点击棋子/摆件可拖蓝色 Z 轴手柄调高（Alt 自由微调）</div>
 </dialog>
 <script>
 /* PeerJS 1.5.5
@@ -2699,12 +2773,18 @@ function resize() {
  * The GM opts in per scene. Only an explicit underpass flag is stored;
  * elevation and deck crossings are derived identically on the two peers. */
 const BRIDGE = Object.freeze({left:111*1536/360,right:267*1536/360,top:73*1024/240,bottom:100*1024/240,height:3});
+const DEFAULT_WALL_HEIGHT = 2.5;
 const isBridgeMap = () => S.map.name==='预设·雾峡双渡' && S.map.img?.width===1536 && S.map.img?.height===1024;
 const bridgeActive = () => !!S.settings.bridge && isBridgeMap();
 const onFootprint = (x,y) => x>=BRIDGE.left && x<=BRIDGE.right && y>=BRIDGE.top && y<=BRIDGE.bottom;
 const raised = t => !!t && bridgeActive() && onFootprint(t.x,t.y) && !t.under;
 const bridgeRail = w => w.atlas==='bridge' && w.y1<480 && w.y2<480;
+const objZ = o => { const v = Number(o?.z); return Number.isFinite(v) ? clamp(Math.round(v * 100) / 100, -30, 100) : 0; };
+const effectiveZ = o => (raised(o) ? BRIDGE.height : 0) + objZ(o);
+const fmtZ = v => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
+const zLabel = o => { const z = objZ(o); return !z ? '' : (z > 0 ? '↑' + fmtZ(z) + 'm' : '↓' + fmtZ(-z) + 'm'); };
 const levelLabel = t => !bridgeActive()||!onFootprint(t.x,t.y)?'':t.under?'桥下':'桥上';
+const heightLabel = t => [levelLabel(t), zLabel(t)].filter(Boolean).join(' · ');
 function floorCrosses(from,x,y) {
   if(!bridgeActive())return {under:false,blocked:false,ground:false};
   const was=onFootprint(from.x,from.y), inside=onFootprint(x,y);
@@ -2738,7 +2818,7 @@ function heightBlocked(a,b) {
 }
 function areaOrigin(a) {
   const source=getToken(a.follow||a.casterId);
-  return {x:a.type==='line'?a.x1:a.x,y:a.type==='line'?a.y1:a.y,under:source?!!source.under:!!a.under};
+  return {x:a.type==='line'?a.x1:a.x,y:a.type==='line'?a.y1:a.y,under:source?!!source.under:!!a.under,z:source?objZ(source):objZ(a)};
 }
 function levelVisible(t,viewerId) {
   if(!bridgeActive())return true;
@@ -2837,15 +2917,23 @@ function makeSight(me) {
     if(!S.walls.length)return false;
     const dx=target.x-source.x,dy=target.y-source.y,d=Math.hypot(dx,dy);
     if(d<.001)return false;
+    const zs=effectiveZ(source),zt=effectiveZ(target);
     const under=levels && !raised(source);
     if(!lines.has(under)) {
       const segments=[];
-      for(const w of S.walls)if(!w.door && !(under && bridgeRail(w)))segments.push(...wallSegs(w));
+      for(const w of S.walls)if(!w.door && !(under && bridgeRail(w))){
+        const wallTop=(levels && bridgeRail(w)?BRIDGE.height:0)+(Number(w.h)||DEFAULT_WALL_HEIGHT);
+        for(const s of wallSegs(w))segments.push([s[0],s[1],s[2],s[3],wallTop]);
+      }
       lines.set(under,segments);
     }
     const ux=dx/d,uy=dy/d;
     for(const seg of lines.get(under)){
-      if(raySegT(source.x,source.y,ux,uy,...seg)<d-1e-6)return true;
+      const ht=raySegT(source.x,source.y,ux,uy,seg[0],seg[1],seg[2],seg[3]);
+      if(ht<d-1e-6){
+        const zAt=zs+(zt-zs)*(ht/d);
+        if(zAt<=seg[4]+1e-6)return true;
+      }
     }
     return false;
   }
@@ -2856,7 +2944,8 @@ function makeSight(me) {
     if(!S.fog.on)return {visible:true,reason:'迷雾未开启'};
     let sameLevel=false,wall=false,deck=false;
     for(const source of sources){
-      const inRange=Math.hypot(t.x-source.x,t.y-source.y)<=radius+1e-6;
+      const dz=(effectiveZ(t)-effectiveZ(source))*S.grid.ppm;
+      const inRange=Math.hypot(t.x-source.x,t.y-source.y,dz)<=radius+1e-6;
       if(levels && heightBlocked(source,t)){if(inRange)deck=true;continue;}
       sameLevel=true;
       if(S.fog.auto===false || !inRange)continue;
@@ -3110,7 +3199,8 @@ function drawArea(a, opt) {
   if (sel) { ctx.shadowColor = hexA(col, .8); ctx.shadowBlur = 14; }
   let clipped = false;
   if (a.type === 'circle' || a.type === 'cone') {
-    const clipPts = visionPolygon(a.x,a.y,a.r*ppm*1.2,false,bridgeActive()&&!raised(areaOrigin(a)));
+    const origin=areaOrigin(a);
+    const clipPts = objZ(origin)>DEFAULT_WALL_HEIGHT ? null : visionPolygon(a.x,a.y,a.r*ppm*1.2,false,bridgeActive()&&!raised(origin));
     if (clipPts) {
       ctx.beginPath();
       clipPts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
@@ -3658,19 +3748,28 @@ function pointSegDist(px, py, x1, y1, x2, y2) {
   return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
 }
 
-function segsCross(x1, y1, x2, y2, x3, y3, x4, y4) {
+function segsCrossT(x1, y1, x2, y2, x3, y3, x4, y4) {
   const d = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3);
-  if (Math.abs(d) < 1e-9) return false;
+  if (Math.abs(d) < 1e-9) return -1;
   const t = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / d;
   const u = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / d;
-  return t > 1e-6 && t < 1 - 1e-6 && u > 1e-6 && u < 1 - 1e-6;
+  return (t > 1e-6 && t < 1 - 1e-6 && u > 1e-6 && u < 1 - 1e-6) ? t : -1;
 }
-/* 视线是否被墙挡住（墙按中心线判定） */
-function losBlocked(x1, y1, x2, y2, ground=false) {
+function segsCross(x1, y1, x2, y2, x3, y3, x4, y4) {
+  return segsCrossT(x1, y1, x2, y2, x3, y3, x4, y4) >= 0;
+}
+/* 视线是否被墙挡住（墙按中心线判定，支持 Z 轴越墙） */
+function losBlocked(x1, y1, x2, y2, ground=false, z1=0, z2=0) {
+  const levels = bridgeActive();
   for (const w of S.walls) {
     if (w.door || (ground && bridgeRail(w))) continue;
+    const wallTop = (levels && bridgeRail(w) ? BRIDGE.height : 0) + (Number(w.h) || DEFAULT_WALL_HEIGHT);
     for (const s of wallSegs(w)) {
-      if (segsCross(x1, y1, x2, y2, s[0], s[1], s[2], s[3])) return true;
+      const ht = segsCrossT(x1, y1, x2, y2, s[0], s[1], s[2], s[3]);
+      if (ht >= 0) {
+        const zAt = z1 + (z2 - z1) * ht;
+        if (zAt <= wallTop + 1e-6) return true;
+      }
     }
   }
   return false;
@@ -3683,10 +3782,12 @@ function tokensInArea(a) {
   const ay = (a.type === 'line') ? a.y1 : a.y;
   const edge = S.settings.aoeMode === 'edge';
   const source=areaOrigin(a),deck=raised(source),levels=bridgeActive();
+  const az=effectiveZ(source);
   return S.tokens.filter(t => {
     if (a.casterId && t.id === a.casterId) return false;
     if (levels && heightBlocked(source,t))return false;
-    const dz=levels && deck!==raised(t)?BRIDGE.height*ppm:0;
+    const tz=effectiveZ(t);
+    const dz=(tz-az)*ppm;
     let inside = false;
     if (a.type === 'circle') {
       const rad = edge ? tokenWorldR(t) : 0;
@@ -3705,10 +3806,10 @@ function tokensInArea(a) {
         }
       }
     } else {
-      inside = !dz && pointSegDist(t.x, t.y, a.x1, a.y1, a.x2, a.y2) <= tokenWorldR(t);
+      inside = Math.hypot(pointSegDist(t.x, t.y, a.x1, a.y1, a.x2, a.y2), dz) <= tokenWorldR(t);
     }
     if (!inside) return false;
-    if (S.walls.length && losBlocked(ax,ay,t.x,t.y,levels&&!deck&&!raised(t))) return false;
+    if (S.walls.length && losBlocked(ax,ay,t.x,t.y,levels&&!deck&&!raised(t),az,tz)) return false;
     return true;
   });
 }
@@ -3809,8 +3910,9 @@ function drawToken(t, selected) {
     ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1; ctx.stroke();
     tagY = by2 + bh + 13;
   }
+  const hl = heightLabel(t);
   if (r >= 5 && p.x+r>=0 && p.x-r<=W && p.y+r>=0 && p.y-r<=H) LABELS.push({ x: p.x, y: tagY, anchor: p.y + r + 3,
-    text: (levelLabel(t)?levelLabel(t)+' · ':'')+(t.name || '未命名'), priority: selected ? 3 : 1, id: t.id });
+    text: (hl?hl+' · ':'')+(t.name || '未命名'), priority: selected ? 3 : 1, id: t.id });
   ctx.restore();
 }
 let LABELS = [];
@@ -4268,7 +4370,7 @@ function duplicateToken(t) {
   return addToken(place.x,place.y,{
     name:base+' '+n,color:t.color,size:t.size,noSnap:true,
     imgSrc:t.imgSrc,imgRaw:t.imgRaw,avaCrop:t.avaCrop,
-    hp:t.hp,hpMax:t.hpMax,status:t.status,team:t.team,sight:t.sight,hidden:t.hidden,gmRole:t.gmRole,
+    hp:t.hp,hpMax:t.hpMax,status:t.status,team:t.team,sight:t.sight,hidden:t.hidden,gmRole:t.gmRole,z:t.z,
   });
 }
 
@@ -4290,6 +4392,7 @@ function addToken(wx, wy, opts) {
     team: opts.team || '',
   };
   if(under)t.under=true;
+  if(opts.z)t.z=objZ(opts);
   if(opts.sight===false)t.sight=false;
   if(opts.hidden)t.hidden=true;
   if(opts.gmRole==='pc' || opts.gmRole==='monster')t.gmRole=opts.gmRole;
@@ -4656,7 +4759,7 @@ function renderTokens() {
       : '<span style="background:' + esc(t.color) + '">' + esc((t.name || '?').trim().charAt(0) || '?') + '</span>';
     return '<div class="tk-row' + (isSel('token', t.id) ? ' sel' : '') + '" data-id="' + esc(t.id) + '" title="单击选中，双击把镜头移过去">' +
       '<div class="ava">' + inner + '</div>' +
-      '<div class="nm">' + esc(t.name || '未命名') + '<i>'+(levelLabel(t)?levelLabel(t)+' · ':'') + (Number(t.size) || 1) + ' 格' + (t.team ? ' · ' + esc(t.team) : '') + '</i></div>' +
+      '<div class="nm">' + esc(t.name || '未命名') + '<i>'+(heightLabel(t)?heightLabel(t)+' · ':'') + (Number(t.size) || 1) + ' 格' + (t.team ? ' · ' + esc(t.team) : '') + '</i></div>' +
       (t.hidden?'<span class="piece-tag">隐藏</span>':'')+
       (t.hpMax?'<span class="piece-hp">'+(Number(t.hp)||0)+' / '+(Number(t.hpMax)||0)+'</span>':'')+
       '<button class="ico" data-act="loc" title="定位到棋子" aria-label="定位棋子"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></button>' +
@@ -4698,6 +4801,14 @@ function renderAreas() {
       fs.innerHTML = '<option value="">不跟随</option>' + S.tokens.map(t =>
         '<option value="' + esc(t.id) + '">' + esc(t.name || '棋子') + '</option>').join('');
       fs.value = selA ? (selA.follow || '') : '';
+    }
+  }
+  const azRow = $('#areaZRow'), az = $('#areaZ');
+  if (azRow) {
+    azRow.hidden = !selA;
+    if (az && selA) {
+      az.disabled = !!selA.follow;
+      if (document.activeElement !== az) az.value = String(objZ(areaOrigin(selA)));
     }
   }
   if (hn) {
@@ -4815,11 +4926,12 @@ function renderScene() {
   }
   const bo = $('#boundsOn'); if (bo) bo.checked = !!S.settings.boundsOn;
   const il = $('#initLock'); if (il) il.checked = !!S.settings.initLock;
-  const prRow = $('#propEditRow'), prSz = $('#propSize'), prRt = $('#propRot');
+  const prRow = $('#propEditRow'), prSz = $('#propSize'), prRt = $('#propRot'), prZ = $('#propZ');
   const selP = (S.selected && S.selected.type === 'prop') ? getProp(S.selected.id) : null;
   if (prRow) prRow.hidden = !selP;
   if (selP && prSz && document.activeElement !== prSz) prSz.value = String(Math.round((Number(selP.size) || PROP_SIZES[selP.kind] || 1) * 100) / 100);
   if (selP && prRt && document.activeElement !== prRt) prRt.value = String(Math.round((((selP.rot || 0) * 180 / Math.PI) % 360) * 10) / 10);
+  if (selP && prZ && document.activeElement !== prZ) prZ.value = String(objZ(selP));
   const row = $('#sceneSel');
   if (!row) return;
   if (selP) {
@@ -5027,6 +5139,7 @@ function buildPlayerEditor(box, t) {
     '<div class="hp-quick"><button type="button" class="dmg" data-dhp="-5">-5</button><button type="button" class="dmg" data-dhp="-1">-1</button><button type="button" class="heal" data-dhp="1">+1</button><button type="button" class="heal" data-dhp="5">+5</button></div>' +
     '<div class="row"><span class="lbl">状态</span><select id="tkStatus" class="grow">' + statusOptions(t.status) + '</select></div>' +
     '<div class="row"><span class="lbl">坐标</span><input id="tkX" type="number" step="0.5" class="grow" value="' + (t.x / S.grid.ppm).toFixed(1) + '"><span class="lbl">/</span><input id="tkY" type="number" step="0.5" class="grow" value="' + (t.y / S.grid.ppm).toFixed(1) + '"><span class="lbl">米</span></div>' +
+    (objZ(t) ? '<div class="hint-row">当前高度 Z：' + objZ(t) + ' 米（由主持人调整）</div>' : '') +
     '<div class="row"><span class="lbl">步长</span><input id="tkStep" type="number" step="0.5" min="0.1" max="9999" style="width:64px" value="' + esc(S.grid.meters) + '"><span>米</span><button id="tkStepReset" class="mini">1 格</button></div>' +
     '<div class="dpad" id="tkPad">' +
     '<button data-dx="-1" data-dy="-1" title="左上">↖</button><button data-dx="0" data-dy="-1" title="上">↑</button><button data-dx="1" data-dy="-1" title="右上">↗</button>' +
@@ -5119,6 +5232,7 @@ function buildEditor() {
     '<div class="hp-quick"><button type="button" class="dmg" data-dhp="-5">-5</button><button type="button" class="dmg" data-dhp="-1">-1</button><button type="button" class="heal" data-dhp="1">+1</button><button type="button" class="heal" data-dhp="5">+5</button></div>' +
     '<div class="row"><span class="lbl">状态</span><select id="tkStatus" class="grow">' + statusOptions(t.status) + '</select></div>' +
     '<div class="row"><span class="lbl">坐标</span><input id="tkX" type="number" step="0.5" class="grow" value="' + (t.x / S.grid.ppm).toFixed(1) + '"><span class="lbl">/</span><input id="tkY" type="number" step="0.5" class="grow" value="' + (t.y / S.grid.ppm).toFixed(1) + '"><span class="lbl">米</span></div>' +
+    '<div class="row"><span class="lbl">高度 Z</span><input id="tkZ" type="number" step="0.5" min="-30" max="100" class="grow" value="' + objZ(t) + '"><span class="lbl">米</span><button type="button" class="mini" data-dz="-1.5">-1.5</button><button type="button" class="mini" data-dz="0">0</button><button type="button" class="mini" data-dz="1.5">+1.5</button></div>' +
     '<div class="row"><span class="lbl">步长</span><input id="tkStep" type="number" step="0.5" min="0.1" max="9999" style="width:64px" value="' + esc(S.grid.meters) + '"><span>米</span><button id="tkStepReset" class="mini" title="步长 = 当前一格">1 格</button></div>' +
     '<div class="dpad" id="tkPad">' +
     '<button data-dx="-1" data-dy="-1" title="左上">↖</button><button data-dx="0" data-dy="-1" title="上">↑</button><button data-dx="1" data-dy="-1" title="右上">↗</button>' +
@@ -5172,6 +5286,18 @@ function buildEditor() {
   }
   $('#tkX').addEventListener('change', applyTkCoords);
   $('#tkY').addEventListener('change', applyTkCoords);
+  const tkZ = $('#tkZ');
+  function setTokenZ(val) {
+    const v = clamp(Math.round((parseFloat(val) || 0) * 100) / 100, -30, 100);
+    if (v) t.z = v; else delete t.z;
+    if (tkZ) tkZ.value = String(v);
+    renderTokens(); renderAreas(); draw(); autosave(); pushHistory();
+  }
+  if (tkZ) tkZ.addEventListener('change', e => setTokenZ(e.target.value));
+  $$('#editor [data-dz]').forEach(b => b.addEventListener('click', () => {
+    const d = parseFloat(b.dataset.dz);
+    setTokenZ(d === 0 ? 0 : objZ(t) + d);
+  }));
   $('#tkStepReset').addEventListener('click', () => { $('#tkStep').value = S.grid.meters; });
   $$('#tkPad button').forEach(b => b.addEventListener('click', () => {
     const dx = parseInt(b.dataset.dx, 10), dy = parseInt(b.dataset.dy, 10);
@@ -6812,7 +6938,8 @@ function bindCampaignUI() {
   $('#findGame').oninput=$('#sortGames').onchange=renderManager;
   $('#resumeRoom').onclick=resumeRoom;
   $('#forgetRoom').onclick=()=>{
-    netClearSession();renderHome();toast('已清除本页的房间记录，存档保留。');
+    const r=lastRoom()?.room;
+    netClearSession();if(r)netClearRoomIdentity(r);renderHome();toast('已清除本页的房间记录，存档保留。');
   };
   bindWorkbench();
   $('#newTableTab').href=location.origin==='null'?location.href.split(/[?#]/)[0]:location.pathname;
@@ -7898,12 +8025,8 @@ function bindLibrary() {
   };
 }
 
-/* Read-only orthographic 3D tabletop. The renderer owns its camera, texture,
- * and mesh. No projection or 3D gesture ever writes to the live battle scene.
- * Axes are the same as the document: +x right, +y down, +z above the paper. */
-// The two surfaces share the document's coordinates. Re-use the river
-// directly south of the bridge for the lower surface, keeping the painted
-// paving and grid on the upper one. No change to the user's source image.
+/* Orthographic 3D tabletop with XYZ axes & interactive Z-axis elevation.
+ * Planar X/Y edits remain on the 2D board; Z elevation can be adjusted in 3D. */
 function stoneBridge(box,quad,vertex,w,h,z,cut) {
   const {left:l,right:r,top:n,bottom:s}=BRIDGE;
   const cx=(l+r)/2,cy=(n+s)/2,depth=s-n,half=(r-l)/2;
@@ -7916,7 +8039,6 @@ function stoneBridge(box,quad,vertex,w,h,z,cut) {
   }
   if(cut)return;
   patch(l,r,n,s,z,h+n);
-  // Alternating stone voussoirs, a continuous inner vault and a cornice.
   const stone=['#ad9b83','#bfae99','#a99885','#bba68c'];
   const spring=x=>z*(.76-.69*((x-cx)/half)**4);
   const count=27;
@@ -7947,8 +8069,6 @@ function stoneBridge(box,quad,vertex,w,h,z,cut) {
   for(const y of [n,s])box(cx,y,z-10,r-l,11,11,'#d4bda1');
 }
 function renderGorge(g,im,cut) {
-  // Continue the banks between the abutments with existing patches of
-  // water and rock from this map, so the painted arch is not shown twice.
   g.save();
   g.scale(1536/360,1024/240);
   g.beginPath();
@@ -7969,11 +8089,11 @@ function renderGorge(g,im,cut) {
   g.fillStyle=water;g.fillRect(111,63,158,73);
   g.restore();
 }
-function tableGeometry(cut=false) {
-  const cell = cellWorld(), im = S.map.img;
-  const levels=bridgeActive(),deckZ=levels?clamp(BRIDGE.height*S.grid.ppm,36,220):0;
+function tableGeometry(cut=false, axesOn=true, selected3D=null) {
+  const cell = cellWorld(), im = S.map.img, ppm = S.grid.ppm;
+  const levels=bridgeActive(),deckZ=levels?clamp(BRIDGE.height*ppm,36,220):0;
   const w = im.width, h = im.height, midX = w/2, midY = h/2;
-  const size = Math.max(w,h), vertices = [], names = [];
+  const size = Math.max(w,h), vertices = [], names = [], items = [];
   const pixels = document.createElement('canvas');
   const f = Math.min(1, 2304/size);
   pixels.width = Math.max(1, Math.round(w*f));
@@ -8000,12 +8120,18 @@ function tableGeometry(cut=false) {
     for(let y=(S.grid.oy||0)%cell;y<h;y+=cell){g.moveTo(0,y);g.lineTo(w,y);}
     g.stroke();g.restore();
   }
+  const groundAreas=[], airAreas=[];
   for(const a of S.areas) {
-    const deck=raised(areaOrigin(a));
+    const origin=areaOrigin(a);
+    const deck=raised(origin);
     if(cut && deck)continue;
+    if(Math.abs(objZ(origin))>=0.05)airAreas.push({a,origin,deck});
+    else groundAreas.push({a,origin,deck});
+  }
+  for(const {a,origin,deck} of groundAreas) {
     surface(deck);
     if (a.type !== 'line') {
-      const points=visionPolygon(a.x,a.y,a.r*S.grid.ppm*1.2,true,levels&&!raised(areaOrigin(a)));
+      const points=visionPolygon(a.x,a.y,a.r*ppm*1.2,true,levels&&!raised(origin));
       if(points?.length){
         g.beginPath();
         points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
@@ -8019,7 +8145,7 @@ function tableGeometry(cut=false) {
       const start = a.type === 'cone' ? a.angle-a.spread/2 : 0;
       const end = a.type === 'cone' ? a.angle+a.spread/2 : TAU;
       if (a.type === 'cone') g.moveTo(a.x,a.y);
-      g.arc(a.x,a.y,Math.max(0,a.r*S.grid.ppm),start,end);
+      g.arc(a.x,a.y,Math.max(0,a.r*ppm),start,end);
       g.closePath();g.fillStyle=hexA(a.color,.24);g.fill();
     }
     g.stroke(); g.restore();
@@ -8065,6 +8191,25 @@ function tableGeometry(cut=false) {
       }
     }
   }
+  function ring3D(x,y,z,r,thick,col,seg=28) {
+    for(let i=0;i<seg;i++){
+      const a0=i*TAU/seg,a1=(i+1)*TAU/seg;
+      const r0=Math.max(1,r-thick),r1=r;
+      const p=(rr,aa)=>[x+rr*Math.cos(aa),y+rr*Math.sin(aa),z];
+      quad(p(r0,a0),p(r1,a0),p(r1,a1),p(r0,a1),[0,0,1],col);
+    }
+  }
+  function pillar(x,y,z0,z1,r,col,deck) {
+    const lo=Math.min(z0,z1),hi=Math.max(z0,z1);
+    if(hi-lo<1)return;
+    const thick=Math.max(2.2,cell*.055);
+    box(x,y,lo,thick,thick,hi-lo,col);
+    ring3D(x,y,z0+.5,r*.88,Math.max(2,cell*.06),col,22);
+    surface(deck);
+    g.strokeStyle=hexA(col,.75);g.lineWidth=Math.max(1.5/f,cell*.04);
+    g.beginPath();g.arc(x,y,r*.88,0,TAU);g.stroke();
+    g.restore();
+  }
   const brass='#e8b676',oak='#965637',walnut='#513129',slate='#46556a',ivory='#deceb3';
   const lip=Math.min(cell*.14,size*.012),thickness=Math.min(cell*.52,size*.026);
   box(midX,midY,-thickness,w+lip*3,h+lip*3,thickness-.5,'#45302a');
@@ -8074,12 +8219,51 @@ function tableGeometry(cut=false) {
   for(const x of [-lip*.65,w+lip*.65])box(x,midY,0,lip*.42,h+lip,lip*.12,brass);
   for(const y of [-lip*.65,h+lip*.65])box(midX,y,0,w+lip,lip*.42,lip*.12,brass);
   if(levels)stoneBridge(box,quad,vertex,w,h,deckZ,cut);
+  let axisTopZ=Math.max(cell*3.2,6*ppm);
+  for(const t of S.tokens)axisTopZ=Math.max(axisTopZ,(raised(t)?deckZ:0)+objZ(t)*ppm+cell*1.5);
+  if(axesOn){
+    const rod=Math.max(3,cell*.06), axLen=cell*3;
+    const ox=-lip*.65, oy=-lip*.65;
+    box(ox+axLen/2,oy,1,axLen,rod,rod,'#e95d62');
+    box(ox,oy+axLen/2,1,rod,axLen,rod,'#4fd18b');
+    box(ox,oy,0,rod,rod,axisTopZ,'#5bb5ff');
+    for(let m=1;m*ppm<=axisTopZ;m++){
+      const zTick=m*ppm;
+      box(ox,oy,zTick,rod*2.3,rod*2.3,Math.max(1.8,rod*.45),m%3===0?'#ffd166':'#a6d8ff');
+    }
+  }
+  for(const {a,origin,deck} of airAreas) {
+    const az=(deck?deckZ:0)+objZ(origin)*ppm;
+    const col=a.color||'#4da3ff';
+    if(a.type==='line'){
+      const L=Math.hypot(a.x2-a.x1,a.y2-a.y1),ang=Math.atan2(a.y2-a.y1,a.x2-a.x1);
+      box((a.x1+a.x2)/2,(a.y1+a.y2)/2,az,L,Math.max(3,cell*.07),Math.max(3,cell*.07),col,ang);
+      pillar(a.x1,a.y1,deck?deckZ:0,az,cell*.35,col,deck);
+    }else{
+      const r=Math.max(6,a.r*ppm);
+      const start=a.type==='cone'?a.angle-a.spread/2:0;
+      const span=a.type==='cone'?a.spread:TAU;
+      const seg=a.type==='cone'?18:32;
+      const thick=Math.max(3,cell*.08);
+      for(let i=0;i<seg;i++){
+        const a0=start+span*i/seg,a1=start+span*(i+1)/seg;
+        const p=(rr,aa)=>[a.x+rr*Math.cos(aa),a.y+rr*Math.sin(aa),az];
+        quad(p(Math.max(1,r-thick),a0),p(r,a0),p(r,a1),p(Math.max(1,r-thick),a1),[0,0,1],col);
+      }
+      if(a.type==='cone'){
+        const p1=[a.x,a.y,az],p2=[a.x+r*Math.cos(start),a.y+r*Math.sin(start),az],p3=[a.x+r*Math.cos(start+span),a.y+r*Math.sin(start+span),az];
+        box((p1[0]+p2[0])/2,(p1[1]+p2[1])/2,az,r,thick,2,col,start);
+        box((p1[0]+p3[0])/2,(p1[1]+p3[1])/2,az,r,thick,2,col,start+span);
+      }
+      pillar(a.x,a.y,deck?deckZ:0,az,cell*.35,col,deck);
+    }
+  }
   for(const wall of S.walls){
     const base=levels&&bridgeRail(wall)?deckZ:0;
     if(cut && base)continue;
     const x=(wall.x1+wall.x2)/2,y=(wall.y1+wall.y2)/2;
     const L=Math.hypot(wall.x2-wall.x1,wall.y2-wall.y1), a=Math.atan2(wall.y2-wall.y1,wall.x2-wall.x1);
-    const depth=Math.max(cell*.08,(wall.t||.3)*S.grid.ppm);
+    const depth=Math.max(cell*.08,(wall.t||.3)*ppm);
     if(wall.door) {
       for(const [xx,yy] of [[wall.x1,wall.y1],[wall.x2,wall.y2]]){
         box(xx,yy,base,depth,depth,cell*.9,oak,a);
@@ -8090,7 +8274,6 @@ function tableGeometry(cut=false) {
       surface(base);g.translate(x+cell*.22,y+cell*.2);g.rotate(a);g.fillStyle='#0a112756';
       g.fillRect(-L/2,-depth,L,depth*2);g.restore();
       if(wall.atlas==='bridge' && isBridgeMap() && !bridgeRail(wall)) {
-        // The footbridge has wooden balusters rather than a continuous stone wall.
         const postCount=Math.max(2,Math.round(L/52));
         for(let i=0;i<=postCount;i++) {
           const dx=(wall.x2-wall.x1)*i/postCount,dy=(wall.y2-wall.y1)*i/postCount;
@@ -8107,15 +8290,23 @@ function tableGeometry(cut=false) {
     }
   }
   for(const p of S.props){
-    const base=raised(p)?deckZ:0;
-    if(cut && base)continue;
+    const deck=raised(p);
+    const groundBase=deck?deckZ:0;
+    const zVal=objZ(p);
+    const base=groundBase+zVal*ppm;
+    if(cut && deck)continue;
     const x=p.x,y=p.y,d=propWorldSize(p),rot=p.rot||0;
+    const isSel3D=selected3D?.type==='prop' && selected3D.id===p.id;
     const block=(u,v,z,dx,dy,dz,col)=>box(x+d*(Math.cos(rot)*u-Math.sin(rot)*v),y+d*(Math.sin(rot)*u+Math.cos(rot)*v),base+z*d,dx*d,dy*d,dz*d,col,rot);
     const spin=(line,col,n=14)=>turned(x,y,d,base,line,col,n);
+    if(Math.abs(zVal)>=0.05 || isSel3D)pillar(x,y,groundBase,base,d*.5,isSel3D?'#5bb5ff':'#63c7e8',deck);
+    items.push({type:'prop',id:p.id,name:propLabel(p),wx:x-midX,wy:y-midY,wz:base,groundZ:groundBase,r:d*.55,topZ:base+d,obj:p});
     if(p.kind==='rug'||p.kind==='custom'){
-      surface(base);g.translate(x,y);g.rotate(rot);drawPropShape(g,p);g.restore();continue;
+      if(Math.abs(zVal)<0.05){surface(deck);g.translate(x,y);g.rotate(rot);drawPropShape(g,p);g.restore();}
+      else box(x,y,base,d,d*(p.kind==='rug'?.62:1),Math.max(3,d*.08),p.kind==='rug'?'#6f2a33':'#5b7f9a',rot);
+      continue;
     }
-    shadow(x,y,d*.55,d*.55,base);
+    shadow(x,y,d*.55,d*.55,deck);
     if (p.kind==='tree'){
       spin([[.1,0],[.1,.8],[0,.8]],walnut,9);
       for(let j=0;j<3;j++)spin([[.52-j*.09,.35+j*.29],[.015,1+j*.29],[0,1+j*.29]],['#275d4a','#368567','#559c71'][j],9);
@@ -8141,19 +8332,26 @@ function tableGeometry(cut=false) {
     }
   }
   for(const t of S.tokens){
-    const base=raised(t)?deckZ:0;
-    if(cut && base)continue;
+    const deck=raised(t);
+    const groundBase=deck?deckZ:0;
+    const zVal=objZ(t);
+    const base=groundBase+zVal*ppm;
+    if(cut && deck)continue;
     const x=t.x,y=t.y,r=tokenWorldR(t), col=t.color||'#599aff';
     const active=S.init.activeId && initEntryForToken(t.id)?.id===S.init.activeId;
-    shadow(x,y,r,r*2.1,base);
-    turned(x,y,r,base,[[1,0],[1,.15],[.91,.25],[0,.25]],active?'#ffd14a':'#263142');
+    const isSel3D=selected3D?.type==='token' && selected3D.id===t.id;
+    if(Math.abs(zVal)>=0.05 || isSel3D)pillar(x,y,groundBase,base,r,isSel3D?'#5bb5ff':col,deck);
+    shadow(x,y,r,r*2.1,deck);
+    turned(x,y,r,base,[[1,0],[1,.15],[.91,.25],[0,.25]],active?'#ffd14a':isSel3D?'#5bb5ff':'#263142');
     turned(x,y,r,base,[[.98,.16],[.98,.22],[.89,.29],[0,.29]],brass);
     turned(x,y,r,base,[[.83,.29],[.84,.4],[.64,.56],[.47,.63],[.32,1.13],[.47,1.28],[.46,1.38],[0,1.38]],col);
     turned(x,y,r,base,[[.47,1.26],[.5,1.31],[.48,1.38],[0,1.38]],ivory);
     turned(x,y,r,base,[[.29,1.36],[.48,1.51],[.55,1.76],[.49,2.01],[.34,2.19],[.18,2.26],[0,2.29]],col);
-    names.push({x:x-midX,y:y-midY,z:base+r*2.32,name:(levelLabel(t)?levelLabel(t)+' · ':'')+(t.name||'棋子'),color:col,hidden:t.hidden,active,hp:t.hp,max:t.hpMax});
+    const hl=heightLabel(t);
+    items.push({type:'token',id:t.id,name:t.name||'棋子',wx:x-midX,wy:y-midY,wz:base,groundZ:groundBase,r,topZ:base+r*2.32,obj:t});
+    names.push({x:x-midX,y:y-midY,z:base+r*2.32,groundZ:groundBase,zVal,name:(hl?hl+' · ':'')+(t.name||'棋子'),color:col,hidden:t.hidden,active,hp:t.hp,max:t.hpMax});
   }
-  return {pixels,mesh:new Float32Array(vertices),names,w,h,size,cell};
+  return {pixels,mesh:new Float32Array(vertices),names,items,w,h,size,cell,ppm,axisTopZ};
 }
 
 function makeTableRenderer(canvas3D, geometry) {
@@ -8222,10 +8420,79 @@ function makeTableRenderer(canvas3D, geometry) {
 
 function bindDiorama() {
   const d=$('#tableDialog'), host=$('#tableView'), scene=$('#tableScene'), layer=$('#tableLabels');
-  const pitch=$('#tablePitch'), error=$('#tableError'), labelToggle=$('#tableNames');
+  const pitch=$('#tablePitch'), error=$('#tableError'), labelToggle=$('#tableNames'), axesToggle=$('#tableAxes');
+  const zBar=$('#tableZBar'), zName=$('#tableZName'), zInput=$('#tableZInput');
   const g=layer.getContext('2d');
   let model=null,renderer=null, frame=0, yaw=0, scale=1, tx=0, ty=0;
+  let selected3D=null, dragZ=null, handleScreen=null, downPos=null, pointerMoved=false;
   const pointers=new Map();
+
+  function findItem(sel) {
+    if(!sel || !model?.items)return null;
+    return model.items.find(it=>it.type===sel.type && it.id===sel.id) || null;
+  }
+  function syncZBar() {
+    if(!zBar)return;
+    const item=findItem(selected3D);
+    if(!item){zBar.hidden=true;return;}
+    zBar.hidden=false;
+    zName.textContent=item.name;
+    const val=dragZ?.id===item.id?dragZ.liveZ:objZ(item.obj);
+    if(document.activeElement!==zInput)zInput.value=String(val);
+  }
+  function apply3DZ(type, id, nextZ) {
+    const obj=type==='token'?getToken(id):getProp(id);
+    if(!obj)return;
+    const v=clamp(Math.round((Number(nextZ)||0)*100)/100,-30,100);
+    if(v)obj.z=v;else delete obj.z;
+    const cut=$('#cutDeck').getAttribute('aria-pressed')==='true';
+    rebuildTable(cut);
+    renderPanel();draw();autosave();pushHistory();netPublish();
+  }
+  function viewParams(w,h) {
+    const a=pitch.value*Math.PI/180, c=Math.cos(yaw),s=Math.sin(yaw),sp=Math.sin(a),cp=Math.cos(a);
+    const bw=model.w*Math.abs(c)+model.h*Math.abs(s);
+    const bh=(model.h*Math.abs(c)+model.w*Math.abs(s))*sp + model.cell*1.35*cp;
+    const k=Math.min(w/bw,h/bh)*.91*scale;
+    const offset=ty+Math.min(h*.045,model.cell*cp*k*.32);
+    return {c,s,sp,cp,k,offset};
+  }
+  function drawAxesHUD(c,s,sp,cp,k,w,h,ppm,selItem) {
+    const ox=52, oy=h-52, len=28;
+    const vec=(vx,vy,vz)=>({x:ox+(vx*c-vy*s)*len, y:oy+((vx*s+vy*c)*sp-vz*cp)*len});
+    const dirs=[
+      {pt:vec(1,0,0),col:'#ff6b6b',lbl:'X'},
+      {pt:vec(0,1,0),col:'#5ee09b',lbl:'Y'},
+      {pt:vec(0,0,1),col:'#5bb5ff',lbl:'Z'},
+    ];
+    g.save();
+    g.fillStyle='rgba(9,15,24,.78)';g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1;
+    g.beginPath();g.arc(ox,oy,36,0,TAU);g.fill();g.stroke();
+    g.font='700 11px '+FONT;g.textAlign='center';g.textBaseline='middle';
+    for(const axis of dirs) {
+      g.strokeStyle=axis.col;g.lineWidth=2.2;
+      g.beginPath();g.moveTo(ox,oy);g.lineTo(axis.pt.x,axis.pt.y);g.stroke();
+      g.fillStyle=axis.col;g.fillText(axis.lbl,ox+(axis.pt.x-ox)*1.28,oy+(axis.pt.y-oy)*1.28);
+    }
+    const rx=16, rBot=h-104, rTop=Math.max(48,h-260);
+    const maxM=Math.max(6,Math.ceil(Math.max(6,selItem?Math.abs(objZ(selItem.obj))+3:0)/3)*3);
+    g.strokeStyle='rgba(91,181,255,.55)';g.lineWidth=1.5;
+    g.beginPath();g.moveTo(rx,rBot);g.lineTo(rx,rTop);g.stroke();
+    g.font='600 10px '+FONT;g.textAlign='left';g.fillStyle='#9fcfff';
+    for(let m=0;m<=maxM;m+=3) {
+      const yy=rBot-(m/maxM)*(rBot-rTop);
+      g.beginPath();g.moveTo(rx-4,yy);g.lineTo(rx+4,yy);g.stroke();
+      g.fillText(m+'m',rx+7,yy);
+    }
+    if(selItem) {
+      const zv=dragZ?.id===selItem.id?dragZ.liveZ:objZ(selItem.obj);
+      const yy=clamp(rBot-(Math.max(0,zv)/maxM)*(rBot-rTop),rTop-8,rBot+14);
+      g.fillStyle='#ffd166';
+      g.beginPath();g.arc(rx,yy,4,0,TAU);g.fill();
+      g.fillText('Z '+fmtZ(zv)+'m',rx+8,yy-10);
+    }
+    g.restore();
+  }
   function renderTable(){
     frame=0;
     if (!d.open || !renderer || !model) return;
@@ -8236,21 +8503,54 @@ function bindDiorama() {
       const px=Math.round(w*dpr),py=Math.round(h*dpr);
       if(el.width!==px||el.height!==py){el.width=px;el.height=py;}
     }
-    const a=pitch.value*Math.PI/180, c=Math.cos(yaw),s=Math.sin(yaw),sp=Math.sin(a),cp=Math.cos(a);
-    const bw=model.w*Math.abs(c)+model.h*Math.abs(s);
-    const bh=(model.h*Math.abs(c)+model.w*Math.abs(s))*sp + model.cell*1.35*cp;
-    const k=Math.min(w/bw,h/bh)*.91*scale;
-    const offset=ty+Math.min(h*.045,model.cell*cp*k*.32);
+    const {c,s,sp,cp,k,offset}=viewParams(w,h);
+    const proj=(wx,wy,wz)=>({x:w/2+tx+(wx*c-wy*s)*k,y:h/2+offset+((wx*s+wy*c)*sp-wz*cp)*k});
     renderer.paint(c,s,sp,cp,k,tx,offset,w,h);
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const selItem=findItem(selected3D);
+    if(axesToggle?.checked){
+      drawAxesHUD(c,s,sp,cp,k,w,h,model.ppm,selItem);
+      const ox=-model.w/2-Math.min(model.cell*.14,model.size*.012)*.65;
+      const oy=-model.h/2-Math.min(model.cell*.14,model.size*.012)*.65;
+      const zTip=proj(ox,oy,model.axisTopZ);
+      if(zTip.x>0&&zTip.y>0&&zTip.x<w&&zTip.y<h){
+        g.save();g.font='700 11px '+FONT;g.fillStyle='#8fd0ff';g.textAlign='center';
+        g.fillText('Z ('+fmtZ(model.axisTopZ/model.ppm)+'m)',zTip.x,Math.max(14,zTip.y-10));
+        g.restore();
+      }
+    }
+    handleScreen=null;
+    if(selItem){
+      const liveZ=dragZ?.id===selItem.id?dragZ.liveZ:objZ(selItem.obj);
+      const liveBase=selItem.groundZ+liveZ*model.ppm;
+      const liveTop=liveBase+(selItem.topZ-selItem.wz);
+      const pGround=proj(selItem.wx,selItem.wy,selItem.groundZ);
+      const pBase=proj(selItem.wx,selItem.wy,liveBase);
+      const pTop=proj(selItem.wx,selItem.wy,liveTop);
+      handleScreen={x:pTop.x,y:pTop.y-26};
+      g.save();
+      g.strokeStyle='#5bb5ff';g.lineWidth=2;g.setLineDash([4,3]);
+      g.beginPath();g.moveTo(pGround.x,pGround.y);g.lineTo(pBase.x,pBase.y);g.stroke();
+      g.setLineDash([]);
+      g.beginPath();g.moveTo(pBase.x,pBase.y);g.lineTo(handleScreen.x,handleScreen.y);g.stroke();
+      const rad=Math.max(8,selItem.r*k);
+      g.strokeStyle='rgba(91,181,255,.85)';g.lineWidth=1.8;
+      g.beginPath();g.ellipse(pBase.x,pBase.y,rad,rad*Math.max(.28,sp),0,0,TAU);g.stroke();
+      g.fillStyle=dragZ?'#ffd166':'#2d74c4';g.strokeStyle='#bfe4ff';g.lineWidth=1.6;
+      g.beginPath();g.roundRect(handleScreen.x-26,handleScreen.y-11,52,22,11);g.fill();g.stroke();
+      g.fillStyle=dragZ?'#1a1406':'#fff';g.font='700 11px '+FONT;g.textAlign='center';g.textBaseline='middle';
+      g.fillText('▲ Z '+fmtZ(liveZ)+'m',handleScreen.x,handleScreen.y+.5);
+      g.restore();
+    }
+    syncZBar();
     if(!labelToggle.checked)return;
     const labels=[];
     g.font='600 '+(w<600?11:13)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';
     for(const t of model.names) {
-      const x=w/2+tx+(t.x*c-t.y*s)*k;
-      const y=h/2+offset+((t.x*s+t.y*c)*sp-t.z*cp)*k;
+      const p=proj(t.x,t.y,t.z);
+      const x=p.x,y=p.y;
       if(x<0||y<0||x>w||y>h)continue;
-      const name=(t.hidden?'隐 · ':'')+String(t.name).slice(0,15)+(t.max>0?'  '+t.hp+'/'+t.max:'');
+      const name=(t.hidden?'隐 · ':'')+String(t.name).slice(0,18)+(t.max>0?'  '+t.hp+'/'+t.max:'');
       const len=Math.ceil(g.measureText(name).width)+18;
       const left=clamp(x-len/2,3,w-len-3);
       let top=y-28,steps=0;
@@ -8278,11 +8578,10 @@ function bindDiorama() {
     cutBtn.hidden=!bridgeActive();
     cutBtn.textContent=cut?'显示桥面':'查看桥下';
     cutBtn.setAttribute('aria-pressed',String(cut));
-    $('#tableBadge').textContent=bridgeActive()?(cut?'桥下剖视 · 只读':'石桥高 3 米 · 只读'):'只读预览';
+    $('#tableBadge').textContent=bridgeActive()?(cut?'桥下剖视 · 拖 Z 轴调高':'石桥高 3 米 · 拖 Z 轴调高'):'3D 沙盘 · 点击棋子调 Z 轴';
     try {
-      model=tableGeometry(cut);
+      model=tableGeometry(cut, !!axesToggle?.checked, selected3D);
       renderer=makeTableRenderer(scene,model);
-      // Geometry and pixels now live on the GPU. Keep only the labels and dimensions.
       model.mesh=null;model.pixels=null;
       schedule();
     } catch(e) {
@@ -8293,9 +8592,23 @@ function bindDiorama() {
   cutBtn.onclick=()=>{
     if(d.open && bridgeActive() && renderer)rebuildTable(cutBtn.getAttribute('aria-pressed')!=='true');
   };
+  if(axesToggle)axesToggle.onchange=()=>{
+    if(d.open && renderer)rebuildTable(cutBtn.getAttribute('aria-pressed')==='true');
+  };
+  if(zInput)zInput.onchange=()=>{
+    if(selected3D)apply3DZ(selected3D.type,selected3D.id,zInput.value);
+  };
+  for(const btn of $$('[data-z3]'))btn.onclick=()=>{
+    const item=findItem(selected3D);
+    if(!item)return;
+    const delta=parseFloat(btn.dataset.z3);
+    apply3DZ(item.type,item.id,delta===0?0:objZ(item.obj)+delta);
+  };
   $('#btnDiorama').onclick=()=>{
     if(S.net.role==='player')return;
     if(!S.map.img){toast('先从图库选择一张地图，或导入底图');return;}
+    selected3D=S.selected?.type==='token'||S.selected?.type==='prop'?{type:S.selected.type,id:S.selected.id}:null;
+    dragZ=null;
     cutBtn.hidden=!bridgeActive();d.showModal();error.hidden=true;scene.hidden=layer.hidden=false;
     $('#tableMap').textContent=S.map.name;
     $$('.table-controls input,.table-controls button').forEach(b=>b.disabled=false);
@@ -8305,9 +8618,19 @@ function bindDiorama() {
     rebuildTable(false);reset();
   };
   d.addEventListener('close',()=>{
-    cancelAnimationFrame(frame);frame=0;pointers.clear();
+    cancelAnimationFrame(frame);frame=0;pointers.clear();dragZ=null;handleScreen=null;
     if(renderer)renderer.dispose();
     renderer=null;model=null;scene.width=layer.width=1;scene.height=layer.height=1;
+  });
+  d.addEventListener('keydown',e=>{
+    if(!d.open || !selected3D || document.activeElement===zInput)return;
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+      e.preventDefault();
+      const item=findItem(selected3D);
+      if(!item)return;
+      const step=(e.shiftKey?1.5:0.5)*(e.key==='ArrowUp'?1:-1);
+      apply3DZ(item.type,item.id,objZ(item.obj)+step);
+    }
   });
   scene.addEventListener('webglcontextlost',e=>{
     e.preventDefault();
@@ -8322,8 +8645,32 @@ function bindDiorama() {
   $('#tablePlus').onclick=()=>zoom(1.22);$('#tableMinus').onclick=()=>zoom(1/1.22);
   scene.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001));},{passive:false});
   scene.oncontextmenu=e=>e.preventDefault();
-  scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);};
+  scene.onpointerdown=e=>{
+    scene.setPointerCapture(e.pointerId);
+    const rect=scene.getBoundingClientRect();
+    const lx=e.clientX-rect.left, ly=e.clientY-rect.top;
+    downPos={x:e.clientX,y:e.clientY};pointerMoved=false;
+    if(e.button===0 && !e.shiftKey && handleScreen && model && Math.abs(lx-handleScreen.x)<=30 && Math.abs(ly-handleScreen.y)<=18){
+      const item=findItem(selected3D);
+      if(item){
+        dragZ={id:item.id,type:item.type,startY:e.clientY,z0:objZ(item.obj),liveZ:objZ(item.obj)};
+        scene.style.cursor='ns-resize';
+        schedule();
+        return;
+      }
+    }
+    pointers.set(e.pointerId,e);
+  };
   scene.onpointermove=e=>{
+    if(downPos && Math.hypot(e.clientX-downPos.x,e.clientY-downPos.y)>4)pointerMoved=true;
+    if(dragZ && model){
+      const w=host.clientWidth,h=host.clientHeight;
+      const {cp,k}=viewParams(w,h);
+      const raw=dragZ.z0-(e.clientY-dragZ.startY)/(Math.max(.15,cp*k)*model.ppm);
+      dragZ.liveZ=clamp(e.altKey?Math.round(raw*10)/10:Math.round(raw*2)/2,-30,100);
+      schedule();
+      return;
+    }
     const old=pointers.get(e.pointerId);
     if(!old)return;
     const other=Array.from(pointers.values()).find(p=>p.pointerId!==e.pointerId);
@@ -8339,7 +8686,34 @@ function bindDiorama() {
     }
     pointers.set(e.pointerId,e);schedule();
   };
-  scene.onpointerup=scene.onpointercancel=scene.onlostpointercapture=e=>pointers.delete(e.pointerId);
+  const endPointer=e=>{
+    if(dragZ){
+      const finished=dragZ;dragZ=null;scene.style.cursor='';
+      apply3DZ(finished.type,finished.id,finished.liveZ);
+      pointers.delete(e.pointerId);downPos=null;return;
+    }
+    const wasTap=!pointerMoved && downPos && e.type==='pointerup' && e.button===0 && model;
+    pointers.delete(e.pointerId);downPos=null;
+    if(wasTap){
+      const rect=scene.getBoundingClientRect(),lx=e.clientX-rect.left,ly=e.clientY-rect.top;
+      const {c,s,sp,cp,k,offset}=viewParams(host.clientWidth,host.clientHeight);
+      const proj=(wx,wy,wz)=>({x:host.clientWidth/2+tx+(wx*c-wy*s)*k,y:host.clientHeight/2+offset+((wx*s+wy*c)*sp-wz*cp)*k});
+      let best=null,bd=Infinity;
+      for(const it of model.items||[]){
+        const mid=(it.wz+it.topZ)/2;
+        const p=proj(it.wx,it.wy,mid);
+        const dist=Math.hypot(lx-p.x,ly-p.y);
+        const hitR=Math.max(20,it.r*k*1.25);
+        if(dist<=hitR && dist<bd){bd=dist;best=it;}
+      }
+      const nextSel=best?{type:best.type,id:best.id}:null;
+      const changed=(nextSel?.id!==selected3D?.id)||(nextSel?.type!==selected3D?.type);
+      selected3D=nextSel;
+      if(changed)rebuildTable(cutBtn.getAttribute('aria-pressed')==='true');
+      else schedule();
+    }
+  };
+  scene.onpointerup=scene.onpointercancel=scene.onlostpointercapture=endPointer;
 }
 
 /* PC 视角只改变本机镜头。清单和“谁能看见”都以当前场景为准。 */
@@ -8533,14 +8907,15 @@ function renderPreview(sight) {
   $('#visionMonsterFilter').hidden=!tagged;
   const only=tagged && $('#onlyMonsters').checked;
   const rows=items.filter(t=>!only || pieceRole(t)==='monster').map(t=>{
-    const d=Math.hypot(t.x-me.x,t.y-me.y)/S.grid.ppm;
+    const dz=(effectiveZ(t)-effectiveZ(me))*S.grid.ppm;
+    const d=Math.hypot(t.x-me.x,t.y-me.y,dz)/S.grid.ppm;
     const p=w2s(t.x,t.y),outside=sight.sees(t) && (p.x<0 || p.x>W || p.y<0 || p.y>H);
-    return {t,...sight.info(t),distance:Math.round(d*10)/10,outside};
+    return {t,...sight.info(t),distance:Math.round(d*10)/10,outside,z:effectiveZ(t)};
   });
   const focus=getToken(inspection.targetId);
   const pinned=focus && focus!==me?visionName(focus)+' · '+sight.info(focus).reason:'';
-  const key=JSON.stringify([me.id,mode,S.settings.setup,S.fog.memory,only,tagged,pinned,inspection.filter,rows.map(r=>
-    [r.t.id,r.t.name,r.t.color,pieceRole(r.t),r.distance,r.reason,r.via?.name,r.outside])]);
+  const key=JSON.stringify([me.id,effectiveZ(me),mode,S.settings.setup,S.fog.memory,only,tagged,pinned,inspection.filter,rows.map(r=>
+    [r.t.id,r.t.name,r.t.color,pieceRole(r.t),r.distance,r.z,r.reason,r.via?.name,r.outside])]);
   if(inspection.report===key)return;
   inspection.report=key;
   $('#visionMode').textContent=(S.settings.setup?'布场预演':'只读预览')+' · 方向键切换角色';
@@ -8807,6 +9182,519 @@ function bindPanelHeight(){
   $('#toolFold').addEventListener('click',()=>requestAnimationFrame(()=>syncPanelLayout(true)));
 }
 
+/* BGM player & shared computer audio over WebRTC (6-char direct rooms).
+ * System audio goes only to remote peers (never local speakers) to avoid echo. */
+const AUDIO = {
+  ctx: null,
+  bgmEl: null,
+  bgmSrc: null,
+  bgmLocalGain: null,
+  bgmNetGain: null,
+  sysStream: null,
+  sysSrc: null,
+  sysGain: null,
+  dest: null,
+  keepNode: null,
+  tracks: [],
+  idx: -1,
+  loop: 'all', // 'all' | 'one' | 'off'
+  bgmVol: 0.65,
+  sysVol: 0.85,
+  bgmMuteLocal: false,
+  broadcast: true,
+  calls: new Map(), // pid -> MediaConnection
+  rxCall: null,
+  rxStream: null,
+  rxVol: 0.85,
+  rxMuted: false,
+  rxMeta: { active: false, track: '', sharing: false },
+  rxBlocked: false,
+};
+
+function fmtAudioTime(sec) {
+  if (!isFinite(sec) || sec < 0) return '0:00';
+  const s = Math.floor(sec);
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+function ensureAudioGraph() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!AUDIO.ctx) {
+    const ctx = AUDIO.ctx = new AC();
+    const dest = AUDIO.dest = ctx.createMediaStreamDestination();
+    const bgmLocal = AUDIO.bgmLocalGain = ctx.createGain();
+    const bgmNet = AUDIO.bgmNetGain = ctx.createGain();
+    const sysGain = AUDIO.sysGain = ctx.createGain();
+    bgmLocal.gain.value = AUDIO.bgmMuteLocal ? 0 : AUDIO.bgmVol;
+    bgmNet.gain.value = AUDIO.bgmVol;
+    sysGain.gain.value = AUDIO.sysVol;
+    bgmLocal.connect(ctx.destination);
+    bgmNet.connect(dest);
+    sysGain.connect(dest);
+    // Keep a zero-amplitude constant source attached so the outgoing MediaStream
+    // stays alive between track changes or pauses.
+    try {
+      const keep = AUDIO.keepNode = ctx.createConstantSource();
+      const zero = ctx.createGain();
+      zero.gain.value = 0;
+      keep.connect(zero);
+      zero.connect(dest);
+      keep.start();
+    } catch (_) {}
+  }
+  if (AUDIO.ctx.state === 'suspended') {
+    AUDIO.ctx.resume().catch(() => {});
+  }
+  if (!AUDIO.bgmEl) {
+    AUDIO.bgmEl = $('#bgmPlayer');
+  }
+  if (AUDIO.bgmEl && !AUDIO.bgmSrc && AUDIO.ctx) {
+    try {
+      const src = AUDIO.bgmSrc = AUDIO.ctx.createMediaElementSource(AUDIO.bgmEl);
+      src.connect(AUDIO.bgmLocalGain);
+      src.connect(AUDIO.bgmNetGain);
+    } catch (_) {}
+  }
+  return AUDIO.ctx;
+}
+
+function audioStreamingWanted() {
+  if (S.net.role !== 'gm' || !S.net.connected || !AUDIO.broadcast) return false;
+  const bgmActive = !!(AUDIO.bgmEl && !AUDIO.bgmEl.paused && AUDIO.idx >= 0);
+  return bgmActive || !!AUDIO.sysStream;
+}
+
+function audioMetaPayload() {
+  const tr = AUDIO.tracks[AUDIO.idx];
+  const bgmPlaying = !!(AUDIO.bgmEl && !AUDIO.bgmEl.paused && tr);
+  return {
+    t: 'audioMeta',
+    active: audioStreamingWanted(),
+    track: bgmPlaying ? tr.name : '',
+    sharing: !!AUDIO.sysStream,
+  };
+}
+
+function broadcastAudioMeta(toPid = '') {
+  if (S.net.role !== 'gm' || !NET.ready || !NET.direct) return;
+  const payload = audioMetaPayload();
+  if (toPid) payload.to = toPid;
+  netSend('audioMeta', payload);
+}
+
+function syncAudioToPeer(pid) {
+  if (S.net.role !== 'gm' || !NET.direct?.peer || NET.direct.closed) return;
+  const link = NET.direct.links.get(pid);
+  const info = NET.players.get(pid);
+  if (!link?.open || !link.admitted || info?.pending) return;
+  if (!audioStreamingWanted()) {
+    const old = AUDIO.calls.get(pid);
+    if (old) { try { old.close(); } catch (_) {} AUDIO.calls.delete(pid); }
+    broadcastAudioMeta(pid);
+    return;
+  }
+  ensureAudioGraph();
+  if (!AUDIO.dest?.stream) return;
+  if (!AUDIO.calls.has(pid)) {
+    try {
+      const call = NET.direct.peer.call('zsmap-v5-player-' + pid, AUDIO.dest.stream, { metadata: { type: 'audio' } });
+      if (call) {
+        AUDIO.calls.set(pid, call);
+        const drop = () => { if (AUDIO.calls.get(pid) === call) AUDIO.calls.delete(pid); };
+        call.on('close', drop);
+        call.on('error', drop);
+      }
+    } catch (_) {}
+  }
+  broadcastAudioMeta(pid);
+}
+
+function syncAllAudioPeers() {
+  if (S.net.role !== 'gm' || !NET.direct) {
+    closeAllAudioCalls(false);
+    renderAudioPanel();
+    return;
+  }
+  if (!audioStreamingWanted()) {
+    closeAllAudioCalls(false);
+    broadcastAudioMeta();
+    renderAudioPanel();
+    return;
+  }
+  for (const pid of NET.direct.links.keys()) syncAudioToPeer(pid);
+  renderAudioPanel();
+}
+
+function closeAllAudioCalls(stopLocalSources = true) {
+  for (const call of AUDIO.calls.values()) {
+    try { call.close(); } catch (_) {}
+  }
+  AUDIO.calls.clear();
+  if (AUDIO.rxCall) {
+    try { AUDIO.rxCall.close(); } catch (_) {}
+    AUDIO.rxCall = null;
+  }
+  AUDIO.rxStream = null;
+  AUDIO.rxBlocked = false;
+  AUDIO.rxMeta = { active: false, track: '', sharing: false };
+  const rx = $('#remoteAudio');
+  if (rx) { rx.pause(); rx.srcObject = null; }
+  if (stopLocalSources) stopSystemAudio(true);
+  renderAudioPanel();
+}
+
+function handleIncomingAudioCall(call) {
+  if (S.net.role !== 'player' || call.peer !== 'zsmap-v5-host-' + S.net.room) {
+    try { call.close(); } catch (_) {}
+    return;
+  }
+  if (AUDIO.rxCall && AUDIO.rxCall !== call) {
+    try { AUDIO.rxCall.close(); } catch (_) {}
+  }
+  AUDIO.rxCall = call;
+  try { call.answer(); } catch (_) { return; }
+  call.on('stream', stream => {
+    if (AUDIO.rxCall !== call) return;
+    AUDIO.rxStream = stream;
+    const el = $('#remoteAudio');
+    if (el) {
+      el.srcObject = stream;
+      el.volume = AUDIO.rxMuted ? 0 : AUDIO.rxVol;
+      el.play().then(() => {
+        AUDIO.rxBlocked = false;
+        renderAudioPanel();
+      }).catch(() => {
+        AUDIO.rxBlocked = true;
+        renderAudioPanel();
+      });
+    }
+    renderAudioPanel();
+  });
+  const end = () => {
+    if (AUDIO.rxCall !== call) return;
+    AUDIO.rxCall = null;
+    AUDIO.rxStream = null;
+    AUDIO.rxBlocked = false;
+    const el = $('#remoteAudio');
+    if (el) { el.pause(); el.srcObject = null; }
+    renderAudioPanel();
+  };
+  call.on('close', end);
+  call.on('error', end);
+}
+
+function unlockRemoteAudio() {
+  const el = $('#remoteAudio');
+  if (!el || !AUDIO.rxStream) return;
+  el.srcObject = AUDIO.rxStream;
+  el.volume = AUDIO.rxMuted ? 0 : AUDIO.rxVol;
+  el.play().then(() => {
+    AUDIO.rxBlocked = false;
+    renderAudioPanel();
+    toast('已开启房间音频播放');
+  }).catch(() => {
+    toast('浏览器阻止了播放，请再试一次');
+  });
+}
+
+async function startSystemAudio() {
+  if (S.net.role === 'player') return;
+  if (!navigator.mediaDevices?.getDisplayMedia) {
+    toast('当前浏览器或离线方式不支持共享电脑音频（请用 https 网页版的 Edge/Chrome）', 4500);
+    return;
+  }
+  ensureAudioGraph();
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video: true,
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+    });
+  } catch (err) {
+    if (err?.name !== 'AbortError' && err?.name !== 'NotAllowedError') {
+      toast('未能获取电脑音频');
+    }
+    return;
+  }
+  for (const vt of stream.getVideoTracks()) {
+    try { vt.stop(); stream.removeTrack(vt); } catch (_) {}
+  }
+  const audioTracks = stream.getAudioTracks();
+  if (!audioTracks.length) {
+    for (const tr of stream.getTracks()) tr.stop();
+    toast('未检测到音频轨：请在浏览器分享弹窗里勾选「共享音频」', 4500);
+    return;
+  }
+  stopSystemAudio(true);
+  AUDIO.sysStream = stream;
+  AUDIO.sysSrc = AUDIO.ctx.createMediaStreamSource(stream);
+  AUDIO.sysSrc.connect(AUDIO.sysGain);
+  audioTracks[0].addEventListener('ended', () => {
+    if (AUDIO.sysStream === stream) {
+      stopSystemAudio(false);
+      toast('已停止共享电脑音频');
+    }
+  });
+  syncAllAudioPeers();
+  toast(S.net.role === 'gm' && NET.direct ? '已开始共享电脑音频给房间玩家' : '已捕获电脑音频（开六位码房间后推流）');
+}
+
+function stopSystemAudio(quiet = false) {
+  if (AUDIO.sysSrc) {
+    try { AUDIO.sysSrc.disconnect(); } catch (_) {}
+    AUDIO.sysSrc = null;
+  }
+  if (AUDIO.sysStream) {
+    for (const tr of AUDIO.sysStream.getTracks()) {
+      try { tr.stop(); } catch (_) {}
+    }
+    AUDIO.sysStream = null;
+  }
+  if (!quiet) syncAllAudioPeers();
+  else renderAudioPanel();
+}
+
+function addBgmFiles(fileList) {
+  const files = Array.from(fileList || []).filter(f => f && (f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac|aac|webm|opus)$/i.test(f.name)));
+  if (!files.length) { toast('请选择音频文件（MP3 / WAV / OGG / M4A 等）'); return; }
+  const firstAdded = AUDIO.tracks.length;
+  for (const f of files) {
+    AUDIO.tracks.push({
+      id: uid(),
+      name: (f.name || '音频').replace(/\.[^.]+$/, ''),
+      url: URL.createObjectURL(f),
+      duration: 0,
+    });
+  }
+  if (AUDIO.idx < 0) playBgmIndex(firstAdded);
+  else renderAudioPanel();
+  toast('已添加 ' + files.length + ' 首 BGM');
+}
+
+function removeBgmTrack(id) {
+  const i = AUDIO.tracks.findIndex(t => t.id === id);
+  if (i < 0) return;
+  const [removed] = AUDIO.tracks.splice(i, 1);
+  if (removed?.url) URL.revokeObjectURL(removed.url);
+  if (i === AUDIO.idx) {
+    if (AUDIO.bgmEl) { AUDIO.bgmEl.pause(); AUDIO.bgmEl.removeAttribute('src'); AUDIO.bgmEl.load(); }
+    if (!AUDIO.tracks.length) { AUDIO.idx = -1; syncAllAudioPeers(); }
+    else playBgmIndex(Math.min(i, AUDIO.tracks.length - 1));
+  } else {
+    if (i < AUDIO.idx) AUDIO.idx--;
+    renderAudioPanel();
+  }
+}
+
+function playBgmIndex(i) {
+  if (!AUDIO.tracks.length) { AUDIO.idx = -1; renderAudioPanel(); return; }
+  const idx = ((i % AUDIO.tracks.length) + AUDIO.tracks.length) % AUDIO.tracks.length;
+  AUDIO.idx = idx;
+  ensureAudioGraph();
+  const el = AUDIO.bgmEl;
+  if (!el) return;
+  el.src = AUDIO.tracks[idx].url;
+  el.play().then(() => {
+    syncAllAudioPeers();
+  }).catch(() => {
+    renderAudioPanel();
+  });
+}
+
+function toggleBgmPlay() {
+  if (!AUDIO.tracks.length) { $('#bgmFile')?.click(); return; }
+  ensureAudioGraph();
+  const el = AUDIO.bgmEl;
+  if (!el) return;
+  if (AUDIO.idx < 0) { playBgmIndex(0); return; }
+  if (el.paused) el.play().then(() => syncAllAudioPeers()).catch(() => {});
+  else { el.pause(); syncAllAudioPeers(); }
+}
+
+function renderAudioPanel() {
+  const panel = $('#audioPanel');
+  if (!panel) return;
+  const player = S.net.role === 'player';
+  const hostLive = !player && (!!(AUDIO.bgmEl && !AUDIO.bgmEl.paused && AUDIO.idx >= 0) || !!AUDIO.sysStream);
+  const rxLive = player && (!!AUDIO.rxStream || AUDIO.rxMeta.active);
+  const btn = $('#btnAudio');
+  if (btn) {
+    btn.classList.toggle('on', hostLive || rxLive);
+    btn.classList.toggle('alert', player && AUDIO.rxBlocked);
+  }
+  const pill = $('#audioUnlockPill');
+  if (pill) pill.hidden = !(player && AUDIO.rxBlocked && AUDIO.rxStream);
+
+  $('#audioHostBox').hidden = player;
+  $('#audioGuestBox').hidden = !player;
+
+  if (player) {
+    const status = $('#audioGuestStatus');
+    const parts = [];
+    if (AUDIO.rxMeta.track) parts.push('正在播放：' + AUDIO.rxMeta.track);
+    if (AUDIO.rxMeta.sharing) parts.push('主持人正在共享电脑音频');
+    if (AUDIO.rxStream && !parts.length) parts.push('已连接主持人音频流');
+    if (!AUDIO.rxStream && !AUDIO.rxMeta.active) parts.push('主持人当前未推送音频');
+    status.textContent = parts.join(' · ');
+    $('#audioGuestUnlock').hidden = !AUDIO.rxBlocked || !AUDIO.rxStream;
+    $('#rxVol').value = String(Math.round(AUDIO.rxVol * 100));
+    $('#rxVolVal').textContent = Math.round(AUDIO.rxVol * 100) + '%';
+    $('#rxMute').textContent = AUDIO.rxMuted ? '取消静音' : '静音';
+    $('#rxMute').setAttribute('aria-pressed', String(AUDIO.rxMuted));
+    return;
+  }
+
+  const el = AUDIO.bgmEl;
+  const cur = AUDIO.tracks[AUDIO.idx];
+  const playing = !!(el && !el.paused && cur);
+  $('#bgmNow').textContent = cur ? cur.name : '未选择 BGM';
+  $('#bgmPlay').textContent = playing ? '⏸' : '▶';
+  $('#bgmPlay').title = playing ? '暂停' : '播放';
+  $('#bgmPrev').disabled = $('#bgmNext').disabled = AUDIO.tracks.length < 2;
+  $('#bgmLoop').textContent = AUDIO.loop === 'one' ? '单曲' : AUDIO.loop === 'all' ? '循环' : '顺序';
+  $('#bgmVol').value = String(Math.round(AUDIO.bgmVol * 100));
+  $('#bgmVolVal').textContent = Math.round(AUDIO.bgmVol * 100) + '%';
+  $('#bgmMuteLocal').checked = AUDIO.bgmMuteLocal;
+  const seek = $('#bgmSeek');
+  if (el && isFinite(el.duration) && el.duration > 0) {
+    seek.disabled = false;
+    seek.max = String(Math.floor(el.duration));
+    if (!seek._dragging) seek.value = String(Math.floor(el.currentTime || 0));
+    $('#bgmTime').textContent = fmtAudioTime(el.currentTime) + ' / ' + fmtAudioTime(el.duration);
+  } else {
+    seek.disabled = true;
+    seek.value = '0';
+    $('#bgmTime').textContent = '0:00 / 0:00';
+  }
+  const list = $('#bgmList');
+  if (!AUDIO.tracks.length) {
+    list.innerHTML = '<div class="empty-row">导入本地 MP3 / WAV / OGG 作为战局背景音乐</div>';
+  } else {
+    list.innerHTML = AUDIO.tracks.map((tr, i) =>
+      '<div class="bgm-row' + (i === AUDIO.idx ? ' active' : '') + '" data-idx="' + i + '">' +
+      '<button class="bgm-pick" title="点击播放">' + esc(tr.name) + '</button>' +
+      '<button class="x" data-del="' + esc(tr.id) + '" title="移除">×</button></div>'
+    ).join('');
+  }
+  const shareBtn = $('#btnShareAudio');
+  shareBtn.textContent = AUDIO.sysStream ? '停止共享电脑音频' : '共享电脑音频';
+  shareBtn.classList.toggle('on', !!AUDIO.sysStream);
+  $('#sysAudioState').textContent = AUDIO.sysStream ? '正在捕获电脑/标签页音频（仅玩家可听，防本机回声）' : '可捕获网易云、B站或系统任意声音推流给玩家';
+  $('#sysVol').value = String(Math.round(AUDIO.sysVol * 100));
+  $('#sysVolVal').textContent = Math.round(AUDIO.sysVol * 100) + '%';
+  $('#audioBroadcast').checked = AUDIO.broadcast;
+  const netHint = $('#audioNetHint');
+  if (S.net.role !== 'gm') netHint.textContent = '当前为单机播放；开六位码房间后可同步推流给玩家';
+  else if (!NET.direct) netHint.textContent = '当前为四位码兼容房，仅六位码直连支持实时音频推流';
+  else netHint.textContent = '六位码实时推流 · 接收中 ' + AUDIO.calls.size + ' 人';
+}
+
+function toggleAudioPanel() {
+  const panel = $('#audioPanel');
+  if (!panel) return;
+  if (panel.hidden) {
+    panel.hidden = false;
+    panel.style.right = '18px';
+    panel.style.left = 'auto';
+    panel.style.top = '74px';
+    panel.style.zIndex = String(++FLOAT_Z);
+    renderAudioPanel();
+  } else {
+    panel.hidden = true;
+  }
+}
+
+function bindAudio() {
+  const el = AUDIO.bgmEl = $('#bgmPlayer');
+  if (!el) return;
+  makePanelDraggable($('#audioPanel'), $('#audioPanelHead'));
+  $('#btnAudio')?.addEventListener('click', toggleAudioPanel);
+  $('#audioClose')?.addEventListener('click', () => { $('#audioPanel').hidden = true; });
+  $('#audioUnlockPill')?.addEventListener('click', unlockRemoteAudio);
+  $('#audioGuestUnlock')?.addEventListener('click', unlockRemoteAudio);
+
+  $('#btnBgmAdd')?.addEventListener('click', () => $('#bgmFile')?.click());
+  $('#bgmFile')?.addEventListener('change', e => {
+    addBgmFiles(e.target.files);
+    e.target.value = '';
+  });
+  $('#bgmPlay')?.addEventListener('click', toggleBgmPlay);
+  $('#bgmPrev')?.addEventListener('click', () => playBgmIndex(AUDIO.idx - 1));
+  $('#bgmNext')?.addEventListener('click', () => playBgmIndex(AUDIO.idx + 1));
+  $('#bgmLoop')?.addEventListener('click', () => {
+    AUDIO.loop = AUDIO.loop === 'all' ? 'one' : AUDIO.loop === 'one' ? 'off' : 'all';
+    renderAudioPanel();
+  });
+  $('#bgmList')?.addEventListener('click', e => {
+    const del = e.target.closest('[data-del]');
+    if (del) { removeBgmTrack(del.dataset.del); return; }
+    const row = e.target.closest('.bgm-row');
+    if (row) playBgmIndex(Number(row.dataset.idx));
+  });
+  $('#bgmVol')?.addEventListener('input', e => {
+    AUDIO.bgmVol = clamp((parseFloat(e.target.value) || 0) / 100, 0, 1);
+    if (AUDIO.bgmLocalGain) AUDIO.bgmLocalGain.gain.value = AUDIO.bgmMuteLocal ? 0 : AUDIO.bgmVol;
+    if (AUDIO.bgmNetGain) AUDIO.bgmNetGain.gain.value = AUDIO.bgmVol;
+    renderAudioPanel();
+  });
+  $('#bgmMuteLocal')?.addEventListener('change', e => {
+    AUDIO.bgmMuteLocal = e.target.checked;
+    if (AUDIO.bgmLocalGain) AUDIO.bgmLocalGain.gain.value = AUDIO.bgmMuteLocal ? 0 : AUDIO.bgmVol;
+  });
+
+  const seek = $('#bgmSeek');
+  if (seek) {
+    seek.addEventListener('pointerdown', () => { seek._dragging = true; });
+    seek.addEventListener('pointerup', () => { seek._dragging = false; });
+    seek.addEventListener('change', e => {
+      seek._dragging = false;
+      if (isFinite(el.duration) && el.duration > 0) el.currentTime = clamp(parseFloat(e.target.value) || 0, 0, el.duration);
+      renderAudioPanel();
+    });
+  }
+  el.addEventListener('timeupdate', () => {
+    if (!$('#audioPanel').hidden) renderAudioPanel();
+  });
+  el.addEventListener('loadedmetadata', () => {
+    if (AUDIO.tracks[AUDIO.idx]) AUDIO.tracks[AUDIO.idx].duration = el.duration || 0;
+    renderAudioPanel();
+  });
+  el.addEventListener('ended', () => {
+    if (AUDIO.loop === 'one') { el.currentTime = 0; el.play().catch(() => {}); }
+    else if (AUDIO.loop === 'all' && AUDIO.tracks.length) playBgmIndex(AUDIO.idx + 1);
+    else if (AUDIO.idx + 1 < AUDIO.tracks.length) playBgmIndex(AUDIO.idx + 1);
+    else syncAllAudioPeers();
+  });
+
+  $('#btnShareAudio')?.addEventListener('click', () => {
+    if (AUDIO.sysStream) { stopSystemAudio(false); toast('已停止共享电脑音频'); }
+    else startSystemAudio();
+  });
+  $('#sysVol')?.addEventListener('input', e => {
+    AUDIO.sysVol = clamp((parseFloat(e.target.value) || 0) / 100, 0, 1);
+    if (AUDIO.sysGain) AUDIO.sysGain.gain.value = AUDIO.sysVol;
+    renderAudioPanel();
+  });
+  $('#audioBroadcast')?.addEventListener('change', e => {
+    AUDIO.broadcast = e.target.checked;
+    syncAllAudioPeers();
+  });
+
+  $('#rxVol')?.addEventListener('input', e => {
+    AUDIO.rxVol = clamp((parseFloat(e.target.value) || 0) / 100, 0, 1);
+    const rx = $('#remoteAudio');
+    if (rx) rx.volume = AUDIO.rxMuted ? 0 : AUDIO.rxVol;
+    renderAudioPanel();
+  });
+  $('#rxMute')?.addEventListener('click', () => {
+    AUDIO.rxMuted = !AUDIO.rxMuted;
+    const rx = $('#remoteAudio');
+    if (rx) rx.volume = AUDIO.rxMuted ? 0 : AUDIO.rxVol;
+    renderAudioPanel();
+  });
+}
+
 /* Test the two services used by direct rooms. Run only on a button click.
    Use an isolated ID, do not join a room, and do not retain candidate addresses. */
 const directIceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
@@ -8928,8 +9816,9 @@ function directConnect(room, ready, deadline = 0) {
     if (NET.manualClose || S.net.role === 'solo') return;
     const retry = started || NET.resuming;
     netApplyRole();
-    if (!retry || (NET.attempt||0) >= 5) {
-      leaveNet(true);
+    if (!retry || (NET.attempt||0) >= 12) {
+      const keepSeat = started || NET.resuming;
+      leaveNet(true, keepSeat);
       netStatus(reason, true); toast(reason);
     } else {
       NET.resuming=true;
@@ -8945,7 +9834,9 @@ function directConnect(room, ready, deadline = 0) {
     clearTimeout(state.timer);
     NET.ready=true; S.net.connected=true;
     netStatus('');
-    netSaveSession(); netApplyRole();
+    netSaveSession();
+    if (!hosting) netSaveRoomIdentity();
+    netApplyRole();
     if(ready)ready();
     draw();
   };
@@ -9002,6 +9893,17 @@ function directConnect(room, ready, deadline = 0) {
     };
     link.on('close',gone);
     link.on('error',gone);
+    const pc=link.peerConnection;
+    if(pc && pc.addEventListener) {
+      pc.addEventListener('iceconnectionstatechange',()=>{
+        if(!active() || links.get(pid)!==link)return;
+        if(pc.iceConnectionState==='failed'||pc.iceConnectionState==='closed')gone();
+        else if(hosting && pc.iceConnectionState==='disconnected') {
+          const player=NET.players.get(pid);
+          if(player){player.online=false;renderPlayersPanel();renderNetPlayers();}
+        }
+      });
+    }
   }
   state.send = payload => {
     if(!active())return;
@@ -9020,6 +9922,11 @@ function directConnect(room, ready, deadline = 0) {
       debug:0, secure:true
     });
     peer.on('connection',c=>hosting?attach(c):c.close());
+    peer.on('call',call=>{
+      if(!active() || hosting) { try{call.close();}catch(_){} return; }
+      if(typeof handleIncomingAudioCall==='function') handleIncomingAudioCall(call);
+      else try{call.close();}catch(_){}
+    });
     peer.on('open',()=>{
       if(!active())return;
       if(started){netStatus('');return;}
@@ -9117,23 +10024,71 @@ function spectatorDecision(pid,yes) {
   else netFullFor(pid,'');
   renderPlayersPanel(); renderNetPlayers();toast('已同意「'+info.name+'」旁观');
 }
+function linkAlive(pid,info) {
+  if(!NET.direct)return info.online && Date.now()-(info.lastSeen||0)<45000;
+  const link=NET.direct.links.get(pid);
+  if(!link?.open)return false;
+  const ice=link.peerConnection?.iceConnectionState;
+  if(ice==='disconnected'||ice==='failed'||ice==='closed')return false;
+  return !!info.online;
+}
+function migrateSeat(oldPid,newPid) {
+  const oldInfo=NET.players.get(oldPid), curInfo=NET.players.get(newPid);
+  if(!oldInfo || !curInfo || oldPid===newPid)return false;
+  for(const t of S.tokens)if(t.owner===oldPid)t.owner=newPid;
+  NET.players.delete(oldPid);
+  const oldLink=NET.direct?.links.get(oldPid);
+  if(oldLink){NET.direct.links.delete(oldPid);try{oldLink.close();}catch(_){}}
+  const token=S.tokens.find(t=>t.owner===newPid && !t.hidden);
+  curInfo.tokenId=curInfo.audience?'':token?.id||'';
+  if(oldInfo.audience && oldInfo.pending===false && curInfo.audience)curInfo.pending=false;
+  autosave();
+  renderNetPlayers();renderPlayersPanel();
+  if(!curInfo.pending){
+    if(S.settings.setup)netSend('setup',{to:newPid,on:true});
+    else netFullFor(newPid,curInfo.tokenId);
+    if(typeof syncAudioToPeer==='function')syncAudioToPeer(newPid);
+  }
+  toast((curInfo.audience?'观众':'玩家')+'「'+curInfo.name+'」已重连并恢复原位');
+  return true;
+}
 function hostHello(msg) {
-  const pid=msg.from,prev=NET.players.get(pid);
+  const pid=msg.from;
+  let prev=NET.players.get(pid);
   const link=NET.direct?.links.get(pid);
   const audience=!!msg.audience && !!link;
+  const name=String(msg.name || (audience?'观众':'玩家')).slice(0,24);
   if(prev?.online && prev.audience===audience && (msg.heartbeat || prev.pending)) {
     prev.lastSeen=Date.now();
     if(prev.pending) netSend('pending',{to:pid});
     return;
   }
-  const pending=audience && !(prev?.audience && link.admitted);
+  let reclaimed='';
+  let probePid='';
+  if(!prev && name!=='玩家' && name!=='观众') {
+    const sameName=[...NET.players.entries()].filter(([op,info])=>op!==pid && info.audience===audience && !info.pending && info.name===name);
+    const offline=sameName.filter(([op,info])=>!linkAlive(op,info));
+    if(offline.length===1) {
+      const [oldPid, oldInfo]=offline[0];
+      for(const t of S.tokens)if(t.owner===oldPid)t.owner=pid;
+      NET.players.delete(oldPid);
+      const oldLink=NET.direct?.links.get(oldPid);
+      if(oldLink && oldLink!==link){NET.direct.links.delete(oldPid);try{oldLink.close();}catch(_){}}
+      prev=oldInfo;
+      reclaimed=oldPid;
+    } else if(!offline.length && sameName.length===1 && NET.direct) {
+      probePid=sameName[0][0];
+    }
+  }
+  const pending=audience && !(prev?.audience && prev.pending===false);
   if(link)link.admitted=!pending;
   const token=S.tokens.find(t=>t.owner===pid && !t.hidden);
   if(audience && token)delete token.owner;
-  const name=String(msg.name || (audience?'观众':'玩家')).slice(0,24);
   const tokenId=audience?'':token?.id||'';
+  const wasOnline=!!prev?.online;
   NET.players.set(pid,{name,tokenId,audience,pending,online:true,lastSeen:Date.now()});
   if(audience && token)autosave();
+  else if(reclaimed)autosave();
   renderNetPlayers();renderPlayersPanel();
   if(pending){
     netSend('pending',{to:pid});
@@ -9142,7 +10097,37 @@ function hostHello(msg) {
   }
   if(S.settings.setup)netSend('setup',{to:pid,on:true});
   else netFullFor(pid,tokenId);
-  if(!prev?.online) toast((audience?'观众':'玩家')+'「'+name+'」加入房间');
+  if(typeof syncAudioToPeer==='function')syncAudioToPeer(pid);
+  if(probePid && !tokenId) {
+    const probeAt=Date.now();
+    const oldLink=NET.direct?.links.get(probePid);
+    if(oldLink?.open) {
+      try{oldLink.send(JSON.stringify({t:'who',from:S.net.pid}));}catch(_){}
+      setTimeout(()=>{
+        if(S.net.role!=='gm' || !NET.players.has(pid) || !NET.players.has(probePid))return;
+        const old=NET.players.get(probePid);
+        if(old && (old.lastSeen||0)<=probeAt && !NET.players.get(pid)?.tokenId)migrateSeat(probePid,pid);
+      },1200);
+    }
+  }
+  if(reclaimed) toast((audience?'观众':'玩家')+'「'+name+'」已重连并恢复原位');
+  else if(!prev) toast((audience?'观众':'玩家')+'「'+name+'」加入房间');
+  else if(!wasOnline && !msg.heartbeat) toast((audience?'观众':'玩家')+'「'+name+'」已重连');
+}
+function cleanOfflinePlayers() {
+  if(S.net.role!=='gm')return;
+  const now=Date.now();
+  let removed=0;
+  for(const [pid,info] of [...NET.players.entries()]) {
+    const on=NET.direct ? !!NET.direct.links.get(pid)?.open : (info.online && now-(info.lastSeen||0)<45000);
+    if(on)continue;
+    NET.players.delete(pid);
+    for(const t of S.tokens)if(t.owner===pid)delete t.owner;
+    removed++;
+  }
+  if(!removed){toast('当前没有离线成员');return;}
+  renderNetPlayers();renderPlayersPanel();renderPanel();draw();autosave();
+  toast('已清理 '+removed+' 个离线成员');
 }
 function refreshWaitState() {
   const pl=S.net.role==='player';
@@ -9182,6 +10167,49 @@ function netRoomCode(n = 6) {
 function netPid() { return 'p' + Array.from(crypto.getRandomValues(new Uint8Array(10)), x => x.toString(16).padStart(2, '0')).join(''); }
 
 const NET_SESSION_KEY = 'trpg-map.net.v1';
+const ROOM_ID_KEY = 'trpg-map.room-id.v1';
+const TAB_PID_PREFIX = 'trpg-map.tab-pid.';
+function readRoomIdentities() {
+  try {
+    const obj = JSON.parse(localStorage.getItem(ROOM_ID_KEY) || '{}');
+    return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {};
+  } catch (_) { return {}; }
+}
+function writeRoomIdentities(map) {
+  try { localStorage.setItem(ROOM_ID_KEY, JSON.stringify(map)); } catch (_) {}
+}
+function netPickPlayerPid(room, audience) {
+  try {
+    const tabPid = sessionStorage.getItem(TAB_PID_PREFIX + room);
+    if (tabPid && /^[a-zA-Z0-9]{6,48}$/.test(tabPid)) return tabPid;
+  } catch (_) {}
+  const map = readRoomIdentities();
+  const rec = map[room];
+  if (rec && /^[a-zA-Z0-9]{6,48}$/.test(rec.pid) && !!rec.audience === !!audience) {
+    const activeElsewhere = rec.liveAt && (Date.now() - rec.liveAt < 12000);
+    if (!activeElsewhere) {
+      try { sessionStorage.setItem(TAB_PID_PREFIX + room, rec.pid); } catch (_) {}
+      return rec.pid;
+    }
+  }
+  const pid = netPid();
+  try { sessionStorage.setItem(TAB_PID_PREFIX + room, pid); } catch (_) {}
+  return pid;
+}
+function netSaveRoomIdentity(live = true) {
+  if (S.net.role !== 'player' || !S.net.room || !S.net.pid) return;
+  try { sessionStorage.setItem(TAB_PID_PREFIX + S.net.room, S.net.pid); } catch (_) {}
+  const map = readRoomIdentities();
+  map[S.net.room] = { pid: S.net.pid, name: S.net.name || '', audience: !!S.net.audience, ts: Date.now(), liveAt: live ? Date.now() : 0 };
+  const entries = Object.entries(map).sort((a, b) => (b[1]?.ts || 0) - (a[1]?.ts || 0)).slice(0, 24);
+  writeRoomIdentities(Object.fromEntries(entries));
+}
+function netClearRoomIdentity(room) {
+  if (!room) return;
+  try { sessionStorage.removeItem(TAB_PID_PREFIX + room); } catch (_) {}
+  const map = readRoomIdentities();
+  if (map[room]) { delete map[room]; writeRoomIdentities(map); }
+}
 function netSaveSession() {
   try {
     if (S.net.role === 'solo' || !S.net.room) { sessionStorage.removeItem(NET_SESSION_KEY); return; }
@@ -9296,15 +10324,46 @@ function netConnect(room, onReady) {
 
 function netScheduleReconnect() {
   if (NET.reconnectT || S.net.role === 'solo') return;
+  if (document.hidden || navigator.onLine === false) {
+    netStatus(navigator.onLine === false ? '网络暂时断开，恢复网络后将自动重连…' : '页面切到后台，切回后自动重连…', true);
+    return;
+  }
   NET.attempt = (NET.attempt || 0) + 1;
-  const delay = Math.min(15000, Math.round(1000 * Math.pow(1.8, NET.attempt - 1)));
+  const delay = Math.min(12000, Math.round(900 * Math.pow(1.6, NET.attempt - 1)));
   NET.reconnectT = setTimeout(() => {
     NET.reconnectT = null;
     if (S.net.role === 'solo') return;
+    if (document.hidden || navigator.onLine === false) { netScheduleReconnect(); return; }
     toast('正在重新连接房间 ' + S.net.room + '…');
     netConnect(S.net.room, netReconnectReady);
   }, delay);
 }
+function netResumeOnWake() {
+  if (S.net.role === 'solo' || S.net.connected || NET.manualClose) return;
+  if (document.hidden || navigator.onLine === false) return;
+  clearTimeout(NET.reconnectT); NET.reconnectT = null;
+  if (NET.direct && !NET.direct.closed) return;
+  if (NET.ws && NET.ws.readyState === 0) return;
+  NET.attempt = Math.min(NET.attempt || 0, 2);
+  NET.resuming = true;
+  netConnect(S.net.room, netReconnectReady);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (S.net.role === 'player') netSaveRoomIdentity(false);
+  } else {
+    if (S.net.role === 'player' && S.net.connected) netSaveRoomIdentity(true);
+    netResumeOnWake();
+  }
+});
+window.addEventListener('online', netResumeOnWake);
+window.addEventListener('pagehide', () => {
+  if (S.net.role === 'player') {
+    netSaveRoomIdentity(false);
+    if (S.net.connected) netSend('bye', { keepSeat: true });
+  }
+});
+setInterval(() => { if (S.net.role === 'player' && S.net.connected && !document.hidden) netSaveRoomIdentity(true); }, 5000);
 
 function netReconnectReady() {
   NET.attempt = 0;
@@ -9704,7 +10763,7 @@ function renderPlayersPanel() {
   if (!gm) { panel.hidden = true; return; }
   const now = Date.now();
   const rows = [...NET.players.entries()].map(([pid, p]) => {
-    const on = NET.direct ? NET.direct.links.has(pid) : now - (p.lastSeen || 0) < 45000;
+    const on = linkAlive(pid, p);
     const tk = S.tokens.find(t => t.owner === pid || t.id === p.tokenId);
     return { pid, p, on, tk };
   }).sort((a, b) => (a.on === b.on ? 0 : a.on ? -1 : 1));
@@ -9787,7 +10846,17 @@ function netReceive(msg) {
     return;
   }
   if (msg.t === 'kick' && S.net.role === 'player' && msg.to === S.net.pid) {
-    leaveNet(true); toast(msg.reject?'未获旁观许可':'你已被主持人移出房间',5000); return;
+    const kickedRoom = S.net.room;
+    leaveNet(true); netClearRoomIdentity(kickedRoom);
+    toast(msg.reject?'未获旁观许可':'你已被主持人移出房间',5000); return;
+  }
+  if (msg.t === 'audioMeta' && S.net.role === 'player') {
+    if (!msg.to || msg.to === S.net.pid) {
+      AUDIO.rxMeta = { active: !!msg.active, track: String(msg.track || ''), sharing: !!msg.sharing };
+      if (!AUDIO.rxMeta.active && !AUDIO.rxStream) AUDIO.rxBlocked = false;
+      if (typeof renderAudioPanel === 'function') renderAudioPanel();
+    }
+    return;
   }
   if (S.net.role === 'gm') {
     if (msg.t === 'hello') {
@@ -9838,7 +10907,13 @@ function netReceive(msg) {
       S._editorKey='';renderPanel();draw();autosave();pushHistory();
     } else if (msg.t === 'bye') {
       const gone = NET.players.get(msg.from);
-      if (gone) { gone.lastSeen = 0; gone.online = false; }
+      const oldLink = NET.direct?.links.get(msg.from);
+      if (oldLink) { NET.direct.links.delete(msg.from); try { oldLink.close(); } catch (_) {} }
+      if (gone) {
+        gone.lastSeen = 0; gone.online = false;
+        const ownsToken = gone.tokenId || S.tokens.some(t => t.owner === msg.from);
+        if (!ownsToken && !msg.keepSeat) NET.players.delete(msg.from);
+      }
       renderNetPlayers(); renderPanel(); draw(); autosave();
     }
     return;
@@ -9970,6 +11045,7 @@ function netApplyRole() {
   }
   refreshWaitState();syncHistBtns();updateEmpty();
   renderNetUI();renderTableTitle();refreshTurnCard();
+  if(typeof renderAudioPanel==='function')renderAudioPanel();
 }
 
 function renderNetUI() {
@@ -10122,22 +11198,29 @@ function startNet(role, audience) {
     if (!/^(?:[A-Z0-9]{6}|[A-Z0-9]{4})$/.test(code)) { netStatus('请填写六位直连码或四位兼容码。', true); return; }
     if (audience && code.length!==6){netStatus('申请旁观需要六位码房间。',true);return;}
     const aud = !!audience;
+    const pid = netPickPlayerPid(code, aud);
     parkLocalScene();
-    S.net = { role: 'player', room: code, pid: netPid(), tokenId: '', name: ($('#netName').value || (aud ? '观众' : '玩家')), connected: false, audience: aud };
+    S.net = { role: 'player', room: code, pid, tokenId: '', name: ($('#netName').value || (aud ? '观众' : '玩家')), connected: false, audience: aud };
     netSaveSession();
     netConnect(code, () => { netSend('hello', { audience: aud });netApplyRole();closeNet();toast(aud?'已申请旁观':'已连接主持人，等待同步地图'); });
   }
   netApplyRole();
 }
 
-function leaveNet(silent) {
+function leaveNet(silent, keepSeat = false) {
   NET.manualClose = true;
   ++mapLoadRev;
   const wasHost=S.net.role==='gm';
+  const wasRoom=S.net.room;
+  if (S.net.role==='player' && wasRoom) {
+    if (keepSeat) netSaveRoomIdentity(false);
+    else if (S.net.connected) netSaveRoomIdentity(false);
+  }
+  if (typeof closeAllAudioCalls==='function') closeAllAudioCalls();
   if (S.net.connected) netSend('bye', {});
   netClose();
   restoreLocalScene();
-  netClearSession();
+  if (!keepSeat) netClearSession();
   netApplyRole();
   S.settings.setup = false;
   if (wasHost) {
@@ -10249,6 +11332,14 @@ function bindUI() {
     deg = ((deg % 360) + 540) % 360 - 180;
     p.rot = deg * Math.PI / 180;
     e.target.value = String(Math.round(deg * 10) / 10);
+    draw(); autosave(); pushHistory(); renderScene();
+  });
+  $('#propZ')?.addEventListener('change', e => {
+    const p = (S.selected && S.selected.type === 'prop') ? getProp(S.selected.id) : null;
+    if (!p) return;
+    const v = clamp(Math.round((parseFloat(e.target.value) || 0) * 100) / 100, -30, 100);
+    if (v) p.z = v; else delete p.z;
+    e.target.value = String(v);
     draw(); autosave(); pushHistory(); renderScene();
   });
   $('#dlgCancel')?.addEventListener('click', () => closeDlg($('#dlgInput')?.hidden ? false : null));
@@ -10393,6 +11484,7 @@ function bindUI() {
   const inf = $('#btnInitFloat'); if (inf) inf.addEventListener('click', () => toggleListFloat('init'));
   const pc = $('#playersClose'); if (pc) pc.addEventListener('click', () => { $('#playersPanel').hidden = true; });
   const pw = $('#btnPlayersWho'); if (pw) pw.addEventListener('click', () => { netSend('who', {}); renderPlayersPanel(); });
+  const pcl = $('#btnPlayersClean'); if (pcl) pcl.addEventListener('click', cleanOfflinePlayers);
   makePanelDraggable($('#playersPanel'), $('#playersPanelHead'));
   setInterval(() => { if (S.net.role === 'gm' && S.net.connected) { netSend('who', {}); renderPlayersPanel(); } }, 20000);
   $('#netCancel').onclick = () => leaveNet(true);
@@ -10607,6 +11699,15 @@ function bindUI() {
     if (!isFinite(deg)) deg = 0;
     deg = clamp(deg, -180, 180);
     a.angle = deg * Math.PI / 180;
+    draw(); autosave(); pushHistory(); renderAreas(); netPublish();
+  });
+  const areaZ = $('#areaZ');
+  if (areaZ) areaZ.addEventListener('change', () => {
+    const a = (S.selected && S.selected.type === 'area') ? getArea(S.selected.id) : null;
+    if (!a || a.follow) return;
+    const v = clamp(Math.round((parseFloat(areaZ.value) || 0) * 100) / 100, -30, 100);
+    if (v) a.z = v; else delete a.z;
+    areaZ.value = String(v);
     draw(); autosave(); pushHistory(); renderAreas(); netPublish();
   });
   const areaFollow = $('#areaFollow');
@@ -10856,6 +11957,7 @@ function init() {
   bindCampaignUI();
   bindLibrary();
   bindDiorama();
+  bindAudio();
   bindCanvas();
   bindKeys();
   loadLobby();
