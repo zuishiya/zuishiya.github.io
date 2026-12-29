@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="author" content="醉食 QQ 2180586028" />
-<meta name="version" content="0.8.0" />
+<meta name="version" content="0.8.1" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23102523%22/%3E%3Cg%20transform%3D%22translate%285%205%29%20scale%28.84375%29%22%3E%3Cg%20stroke%3D%22%23d8b775%22%20stroke-width%3D%222.4%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2224%22/%3E%3Cpath%20d%3D%22M14%2014l36%2036M14%2050l36-36%22%20opacity%3D%22.62%22%20stroke-width%3D%221.8%22/%3E%3C/g%3E%3Cpath%20fill%3D%22%23f3d693%22%20d%3D%22M32%200%2039%2025%2064%2032%2039%2039%2032%2064%2025%2039%200%2032%2025%2025Z%22/%3E%3Cpath%20fill%3D%22%23af874b%22%20d%3D%22m32%200%207%2025-7%207zm32%2032-25%207-7-7zM32%2064l-7-25%207-7zm-32-32%2025-7%207%207z%22/%3E%3Cpath%20fill%3D%22%23112422%22%20d%3D%22m32%2022%2010%2010-10%2010-10-10z%22/%3E%3Cpath%20fill%3D%22%23f7e5bb%22%20d%3D%22m32%2027%205%205-5%205-5-5z%22/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="manifest" href="./manifest.json">
 <title>跑团战术地图</title>
@@ -508,17 +508,40 @@ button.primary-action:hover{background:#317bf0}
 #tourVideo{margin-top:12px}
 .tour-card{max-height:90dvh;overflow:auto}
 #tableDialog{width:min(1440px,96vw)}
+#tableDialog[open]{display:flex;flex-direction:column}
+#tableDialog>:not(#tableView){flex:none}
+#tableDialog .studio-bar button{white-space:nowrap;flex:none;min-height:34px}
+#tableDialog .close-studio{margin-left:0}
+#tableMap{min-width:0}
+#tableMeasure{display:flex;align-items:center;gap:6px;margin-left:auto;font-weight:600;padding:5px 11px}
+#tableMeasure svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-width:1.8}
+#tableMeasure kbd{font:500 11px system-ui;color:inherit;background:#0002;padding:1px 5px;border:1px solid #ffffff2b;border-radius:4px}
+#tableDialog #tableMeasure[aria-pressed=true]{color:#251c0f;background:#f4d295;border-color:#ffe2aa}
+#tableClearMeasure{padding:5px 10px}
 #tableView{position:relative;height:clamp(260px,70vh,880px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#273746 0%,#111a27 56%,#080e15 100%)}
 #tableScene,#tableLabels{position:absolute;inset:0;display:block;width:100%;height:100%}
 #tableScene{touch-action:none;cursor:grab}
 #tableScene:active{cursor:grabbing}
+#tableView.measuring #tableScene{cursor:crosshair}
+#tableView.measuring .table-badge{background:#30281bea;border-color:#c7a66b88;color:#ffe3ac}
+#tableReadout{
+  position:absolute;top:0;left:0;pointer-events:none;white-space:nowrap;text-align:center;line-height:1.4;
+  padding:5px 11px;border-radius:8px;border:1px solid #e6c17d;background:#0b171bf5;box-shadow:0 3px 10px #03070866;
+  font-variant-numeric:tabular-nums;color:#ffdf9d;max-width:calc(100% - 12px)
+}
+#tableReadout strong{font-size:14px}
+#tableReadout small:not(:empty){display:block;color:#e2ecea;font-size:12px;white-space:normal}
 #tableLabels,#tableError,.table-badge{pointer-events:none}
 #tableError{position:absolute;inset:0;display:grid;place-items:center;padding:32px;font-size:15px;text-align:center}
-.table-badge{position:absolute;top:14px;left:18px;font-size:12px;background:#0f1621bf;border:1px solid #ffffff1f;padding:4px 9px;border-radius:8px;color:#c1cddd}
+.table-badge{position:absolute;top:14px;left:18px;max-width:calc(100% - 36px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;background:#0f1621dc;border:1px solid #ffffff1f;padding:4px 9px;border-radius:8px;color:#c1cddd}
 .table-controls{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px var(--pad) 0;flex-wrap:wrap}
 .table-controls button{min-width:36px;padding:6px 10px}
 .table-controls input[type=range]{width:110px;accent-color:#70b6ff}
-.table-controls .table-names{margin:0 6px}
+.table-camera,.table-options{display:flex;align-items:center;gap:inherit}
+.table-options{gap:14px;margin-inline:6px}
+.table-options label{min-height:34px;white-space:nowrap}
+.table-options input[type=checkbox]{margin:0;accent-color:var(--jade)}
+.table-options label:has(input:checked){color:#ceeee2}
 #tableZBar{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;background:#12252b;border:1px solid #355a66;font-size:12px;color:#cde4ec}
 #tableZBar[hidden]{display:none!important}
 #tableZBar span{max-width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#8ad4ff;font-weight:600}
@@ -576,11 +599,27 @@ button.primary-action:hover{background:#317bf0}
   #chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
   #chapters button{font-size:12px;padding:6px}
   .table-controls{gap:5px}
+  .table-options{gap:13px;margin:0 3px}
+  #tableMeasure kbd{display:none}
+  #tableDialog .table-badge{left:9px;top:9px;max-width:calc(100% - 18px)}
+  #tableReadout{padding:4px 8px}
+  #tableReadout strong{font-size:13px}
+  #tableReadout small:not(:empty){font-size:11px}
   .table-controls input[type=range]{width:80px}
   #tableView{height:52dvh;min-height:200px}
   .table-tip{font-size:11px}
 }
 @media (max-width:470px){
+  #tableDialog .table-controls{padding-inline:6px}
+  #tableDialog .table-options{gap:10px;margin-inline:2px;font-size:12px}
+  #tableDialog .table-options label{gap:4px}
+  #tableDialog .table-camera button{min-width:32px;padding-inline:7px}
+  #tableDialog .table-controls input[type=range]{width:clamp(52px,17vw,80px);margin:0}
+  #tableDialog #tableZBar{max-width:100%}
+  #tableZBar span{min-width:0}
+  #tableZBar label,#tableZBar button{flex:none}
+  #tableDialog .studio-bar{gap:6px}
+  #tableMeasure,#tableClearMeasure{padding-inline:8px}
   header{gap:3px;padding-inline:5px}
   #app .hdr-group #btnSnap,#app .hdr-group #btnFit{display:none}
   #app .hdr-group button,header>.icon-btn{min-width:27px;padding:3px 4px;font-size:12px}
@@ -594,6 +633,12 @@ button.primary-action:hover{background:#317bf0}
   .modal-foot button{font-size:12px;padding:6px 8px;white-space:nowrap}
 }
 @media(max-height:550px){
+  #tableDialog .table-controls{gap:4px;font-size:12px}
+  #tableDialog .table-options{gap:9px;margin-inline:2px}
+  #tableDialog .table-controls button{padding-inline:6px;min-width:31px}
+  #tableDialog .table-controls input[type=range]{width:68px}
+  #tableDialog #tableView{min-height:130px}
+  #tableDialog .table-badge{top:6px;left:8px;font-size:11px;padding:2px 6px}
   .atlas-content{display:grid;grid-template-columns:32% minmax(0,1fr)}
   #atlasTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;height:0}
   .atlas-tile{width:auto}
@@ -2128,7 +2173,7 @@ dialog.director{
 <body>
 <div id="app">
   <header>
-    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#d8b775" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M14 14l36 36M14 50l36-36" opacity=".62" stroke-width="1.8"/></g><path fill="#f3d693" d="M32 0 39 25 64 32 39 39 32 64 25 39 0 32 25 25Z"/><path fill="#af874b" d="m32 0 7 25-7 7zm32 32-25 7-7-7zM32 64l-7-25 7-7zm-32-32 25-7 7 7z"/><path fill="#112422" d="m32 22 10 10-10 10-10-10z"/><path fill="#f7e5bb" d="m32 27 5 5-5 5-5-5z"/></svg></div><span>跑团地图</span><small id="lobbyVersion">v0.8.0</small></div>
+    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#d8b775" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M14 14l36 36M14 50l36-36" opacity=".62" stroke-width="1.8"/></g><path fill="#f3d693" d="M32 0 39 25 64 32 39 39 32 64 25 39 0 32 25 25Z"/><path fill="#af874b" d="m32 0 7 25-7 7zm32 32-25 7-7-7zM32 64l-7-25 7-7zm-32-32 25-7 7 7z"/><path fill="#112422" d="m32 22 10 10-10 10-10-10z"/><path fill="#f7e5bb" d="m32 27 5 5-5 5-5-5z"/></svg></div><span>跑团地图</span><small id="lobbyVersion">v0.8.1</small></div>
     <button id="backLobby" title="保存进度并回到大厅" aria-label="回到大厅"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-2v11h5v-6h4v6h5V9"/></svg><span>大厅</span></button>
     <button id="toolFold" class="icon-btn" aria-label="收起绘图工具" aria-expanded="true" aria-controls="drawTools"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
     <div class="spacer"></div>
@@ -2143,7 +2188,7 @@ dialog.director{
         <button aria-label="重做" id="btnRedo" title="重做 (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span class="small-name">重做</span></button>
         <button aria-label="网格吸附" id="btnSnap" class="on" title="捕捉：格子中心 / 棋子（关闭后自由放置）"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.2 3h3.6v8.6a2.2 2.2 0 0 0 4.4 0V3h3.6v8.6a5.8 5.8 0 0 1-11.6 0Z" fill="currentColor"/><path d="M6.2 3h3.6v3.2H6.2zM14.2 3h3.6v3.2h-3.6z" fill="rgba(10,18,30,.55)"/></svg><span class="small-name">网格吸附</span></button>
         <button id="btnAtlas" title="浏览原创地图"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg>图库</button>
-        <button id="btnDiorama" title="查看 3D 沙盘，回到平面后编辑" aria-label="3D 沙盘预览"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10"/></svg>3D</button>
+        <button id="btnDiorama" title="打开 3D 沙盘 · 旋转、测距与调高" aria-label="3D 沙盘预览"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10"/></svg>3D</button>
         <button id="btnAudio" title="BGM 音乐与共享电脑音频" aria-label="音频控制"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>音频</button>
         <button id="btnVideo" title="观看开团教学视频"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>教程</button>
         <button aria-label="缩小" id="zoomOut" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span class="small-name">缩小</span></button>
@@ -2640,9 +2685,11 @@ dialog.director{
         </ul>
       </details>
       <details>
-        <summary>3D 沙盘和桥上桥下</summary>
+        <summary>3D 沙盘、反向旋转与测距</summary>
         <ul>
-          <li>主持人点「3D」旋转查看沙盘，回到平面后继续编辑。</li>
+          <li>点「3D」打开沙盘。勾选「反向旋转」后，向左拖会顺时针转，向右拖会逆时针转。手机单指拖动也适用，选择保存在当前浏览器。</li>
+          <li>点「测距」或按 <kbd>M</kbd>，拖一条线或依次点起点和终点。点棋子或名牌会吸附到脚下，取消「吸附棋子」或按住 <kbd>Alt</kbd> 可自由选地面。直线距离按地图比例计算，计入桥面和棋子高度。</li>
+          <li>再点「测距」可转动沙盘查看结果，点「清除」移除标尺。测量只在当前沙盘显示，返回平面后自动清除。</li>
           <li>在「雾峡双渡」的「布景」里试用石桥分层。东西两端上桥，南北穿过桥下。选中桥内棋子可在「战斗」调整站位。</li>
           <li>在地图底部筛选层级，或在沙盘里点「查看桥下」暂时隐藏桥面。</li>
         </ul>
@@ -2850,24 +2897,38 @@ dialog.director{
   </div>
 </dialog>
 <dialog id="tableDialog" class="studio" aria-labelledby="tableTitle">
-  <div class="studio-bar"><h2 id="tableTitle">3D 沙盘</h2><span id="tableMap"></span><button class="close-studio" data-close aria-label="返回平面地图">×</button></div>
+  <div class="studio-bar">
+    <h2 id="tableTitle">3D 沙盘</h2><span id="tableMap"></span>
+    <button type="button" id="tableMeasure" aria-pressed="false" aria-keyshortcuts="M" title="测距 (M) · 拖动或依次点两处">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 12-12 6 6L9 21zM6 12l3 3m0-6 2 2m1-5 3 3"/></svg>测距<kbd>M</kbd>
+    </button>
+    <button type="button" id="tableClearMeasure" aria-label="清除测距" title="清除测距 (Delete)" hidden>清除</button>
+    <button class="close-studio" data-close aria-label="返回平面地图">×</button>
+  </div>
   <div id="tableView">
-    <canvas id="tableScene" aria-label="立体棋盘，可拖动旋转"></canvas><canvas id="tableLabels" aria-hidden="true"></canvas>
+    <canvas id="tableScene" aria-label="立体棋盘" aria-describedby="tableBadge tableTip"></canvas><canvas id="tableLabels" aria-hidden="true"></canvas>
     <div id="tableError" hidden></div>
-    <div class="table-badge" id="tableBadge">只读预览</div>
+    <div class="table-badge" id="tableBadge"></div>
+    <output id="tableReadout" aria-label="测距结果" aria-atomic="true" hidden><strong></strong><small></small></output>
   </div>
   <div class="table-controls">
     <label>俯角 <input type="range" min="18" max="86" value="48" id="tablePitch"></label>
-    <button id="tableLeft" aria-label="左转">↶</button><button id="tableRight" aria-label="右转">↷</button>
-    <button id="tableMinus" aria-label="缩小">−</button><button id="tablePlus" aria-label="放大">＋</button>
-    <button id="tableReset">复位</button>
+    <div class="table-camera">
+      <button id="tableLeft" aria-label="左转">↶</button><button id="tableRight" aria-label="右转">↷</button>
+      <button id="tableMinus" aria-label="缩小">−</button><button id="tablePlus" aria-label="放大">＋</button>
+      <button id="tableReset">复位</button>
+    </div>
     <button id="cutDeck" hidden aria-pressed="false">查看桥下</button>
-    <label class="table-names"><input id="tableNames" type="checkbox" checked> 名牌</label>
-    <label class="table-names"><input id="tableAxes" type="checkbox" checked> XYZ 轴</label>
+    <div class="table-options">
+      <label id="tableReverseLabel" title="仅反转鼠标和单指左右拖动的方向"><input id="tableReverse" type="checkbox">反向旋转</label>
+      <label id="tableSnapLabel" title="点棋子或名牌吸附到脚下，按住 Alt 临时关闭" hidden><input id="tableSnap" type="checkbox" checked>吸附棋子</label>
+      <label><input id="tableNames" type="checkbox" checked>名牌</label>
+      <label><input id="tableAxes" type="checkbox" checked>XYZ 轴</label>
+    </div>
     <div id="tableZBar" hidden><span id="tableZName"></span><label>Z <input id="tableZInput" type="number" min="-30" max="100" step="0.5"> 米</label><button type="button" data-z3="-1.5">−1.5</button><button type="button" data-z3="0">0</button><button type="button" data-z3="1.5">+1.5</button></div>
     <button class="primary-action" data-close>返回平面</button>
   </div>
-  <div class="table-tip">拖动旋转 · 滚轮或双指缩放 · 右键拖动平移 · 点击棋子/摆件可拖蓝色 Z 轴手柄调高（Alt 自由微调）</div>
+  <div class="table-tip" id="tableTip"></div>
 </dialog>
 <script>
 /* PeerJS 1.5.5
@@ -2928,7 +2989,7 @@ const TOUR_STEPS = [
   { t: '4 · 测距、范围和视野',
     b: '<kbd>M</kbd> 测距，<kbd>C</kbd> 画圆，<kbd>F</kbd> 画扇形。从施法者拖到目标，在「战术」里查看命中名单。<br>选中角色，点「PC 视角」或按 <kbd>P</kbd>，查看它能看见哪些怪物。用左右方向键切换，按 <kbd>Esc</kbd> 返回。' },
   { t: '5 · 墙体和立体沙盘',
-    b: '按 <kbd>W</kbd> 画墙，阻挡移动和视线。点「3D」旋转查看沙盘，回到平面继续编辑。手机上先点「…」。<br>在「雾峡双渡」的「布景」里试用<b>石桥分层</b>。东西两端上桥，南北穿过桥下。' },
+    b: '按 <kbd>W</kbd> 画墙，阻挡移动和视线。点「3D」打开沙盘，手机上先点「…」。可勾选「反向旋转」切换左右拖动方向。<br>点「测距」或按 <kbd>M</kbd>，拖动或点两处测量直线距离。在「雾峡双渡」的「布景」里可试用<b>石桥分层</b>。' },
   { t: '6 · 开房和邀请同伴',
     b: '点「联机」开房，将六位码发给同伴。在「成员」里分配棋子或批准旁观。切换场景时核对角色分配，点「完成布场」再同步。<br>主持页面请保持打开。刷新后在大厅主动回房。连接超时可试「联机自检」。' },
   { t: '7 · 管理和备份战局',
@@ -9254,6 +9315,108 @@ function bindProjection(){
   window.addEventListener('pagehide',()=>{blackoutProjection();closeProjection(true);});
 }
 
+/* Local 3D ruler. The table mesh is centred on the map. Keep its display Z
+   separate from the rules height: the bridge mesh is clamped for readability. */
+function tableRulerPoint(model,view,labels,x,y,{free=false,touch=false,extend=false}={}) {
+  const {project,plane,k}=view;
+  if(!free){
+    let best=null,score=Infinity;
+    // Name tags can be easier to tap than the miniatures on a phone.
+    const tag=labels.findLast(r=>x>=r.l && x<=r.r && y>=r.t && y<=r.b);
+    for(const item of model.items){
+      if(item.type!=='token')continue;
+      if(tag && tag.id===item.id){best=item;break;}
+      const base=project(item.wx,item.wy,item.wz), top=project(item.wx,item.wy,item.topZ);
+      const radius=item.r*k;
+      const d=distToSeg(x,y,base.x,base.y,top.x,Math.min(base.y,top.y+radius*.35));
+      const reach=Math.max(touch?12:6,radius+(touch?4:2));
+      if(d<=reach && d<score){best=item;score=d;}
+    }
+    if(best)return {wx:best.wx,wy:best.wy,wz:best.wz,height:effectiveZ(best.obj),tokenId:best.id,name:best.name};
+  }
+  const halfW=model.w/2,halfH=model.h/2;
+  if(model.deckZ){
+    const p=plane(x,y,model.deckZ);
+    if(onFootprint(p.wx+halfW,p.wy+halfH))return {...p,wz:model.deckZ,height:BRIDGE.height,name:'桥面'};
+  }
+  const {wx,wy}=plane(x,y,0);
+  if(!extend && (Math.abs(wx)>halfW || Math.abs(wy)>halfH))return null;
+  return {wx:clamp(wx,-halfW,halfW),wy:clamp(wy,-halfH,halfH),wz:0,height:0,name:'地面'};
+}
+
+function tableRulerText(model,a,b) {
+  const pixels=Math.hypot(a.wx-b.wx,a.wy-b.wy);
+  const flat=pixels/model.ppm,cells=pixels/model.cell,dz=Math.abs(a.height-b.height);
+  const meters=Math.hypot(flat,dz);
+  const num=n=>String(Math.round(n*100)/100);
+  const horizontal=num(flat)+' 米 · '+num(cells)+' 格';
+  return {
+    cells,meters,
+    main:dz>.001?'直线 '+num(meters)+' 米':horizontal,
+    detail:dz>.001?'水平 '+num(flat)+' 米（'+num(cells)+' 格） · 高差 '+num(dz)+' 米':''
+  };
+}
+
+// Place the reading next to the line, away from endpoints and name tags.
+// It remains readable even with a steep slope, a short line, or an offscreen end.
+function placeTableReadout(el,result,a,b,view,labels) {
+  const main=el.firstElementChild,detail=el.lastElementChild;
+  if(main.textContent!==result.main)main.textContent=result.main;
+  if(detail.textContent!==result.detail)detail.textContent=result.detail;
+  el.hidden=false;
+  const {w,h}=view,bw=el.offsetWidth,bh=el.offsetHeight;
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+  const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;
+  const nx=-dy/L,ny=dx/L;
+  const gap=14+Math.abs(nx)*bw/2+Math.abs(ny)*bh/2;
+  let choice=null;
+  for(const [x,y] of [[mx+nx*gap,my+ny*gap],[mx-nx*gap,my-ny*gap],
+                      [mx,Math.max(a.y,b.y)+16+bh/2],[mx,Math.min(a.y,b.y)-16-bh/2],
+                      [w/2,h-12-bh/2]]){
+    const l=clamp(Math.round(x-bw/2),6,w-bw-6),t=clamp(Math.round(y-bh/2),h<240?32:47,h-bh-6);
+    const r=l+bw,bot=t+bh;
+    const overlaps=labels.filter(q=>q.r>l && q.l<r && q.t<bot && q.b>t).length;
+    const onLine=distToSeg(l+bw/2,t+bh/2,a.x,a.y,b.x,b.y)<gap-6;
+    const cost=overlaps+(onLine?10:0);
+    if(!choice || cost<choice.cost)choice={l,t,cost};
+    if(!cost)break;
+  }
+  el.style.transform='translate('+choice.l+'px,'+choice.t+'px)';
+}
+
+function drawTableRuler(g,model,view,labels,output,start,end,preview) {
+  const point=p=>view.project(p.wx,p.wy,p.wz);
+  const a=point(start),b=end && point(end);
+  const result=end && tableRulerText(model,start,end);
+  const ink='#0c181d',gold='#ffdc8c';
+  g.save();
+  g.lineCap='round';g.lineJoin='round';
+  if(result && result.meters>.004){
+    const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);
+    // Tick marks correspond to horizontal grid distances, just like the floor.
+    g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);
+    if(result.cells>1 && L/result.cells>12){
+      for(let i=1;i<Math.min(100,result.cells-.01);i++){
+        const x=a.x+dx*i/result.cells,y=a.y+dy*i/result.cells;
+        const s=(i%5===0?6:3.5)/L;
+        g.moveTo(x+dy*s,y-dx*s);g.lineTo(x-dy*s,y+dx*s);
+      }
+    }
+    if(preview)g.setLineDash([6,4]);
+    g.lineWidth=5;g.strokeStyle=ink;g.stroke();
+    g.lineWidth=2.4;g.strokeStyle=gold;g.stroke();
+    g.setLineDash([]);
+    placeTableReadout(output,result,a,b,view,labels);
+  } else output.hidden=true;
+  for(const p of b?[a,b]:[a]){
+    g.fillStyle=ink;g.strokeStyle=ink;g.lineWidth=5;
+    g.beginPath();g.arc(p.x,p.y,5.5,0,TAU);g.fill();g.stroke();
+    g.lineWidth=2.5;g.strokeStyle=gold;g.stroke();
+    g.fillStyle=gold;g.beginPath();g.arc(p.x,p.y,p===a?1.7:3,0,TAU);g.fill();
+  }
+  g.restore();
+}
+
 /* Orthographic 3D tabletop with XYZ axes & interactive Z-axis elevation.
  * Planar X/Y edits remain on the 2D board; Z elevation can be adjusted in 3D. */
 function stoneBridge(box,quad,vertex,w,h,z,cut) {
@@ -9578,9 +9741,9 @@ function tableGeometry(cut=false, axesOn=true, selected3D=null) {
     turned(x,y,r,base,[[.29,1.36],[.48,1.51],[.55,1.76],[.49,2.01],[.34,2.19],[.18,2.26],[0,2.29]],col);
     const hl=heightLabel(t);
     items.push({type:'token',id:t.id,name:t.name||'棋子',wx:x-midX,wy:y-midY,wz:base,groundZ:groundBase,r,topZ:base+r*2.32,obj:t});
-    names.push({x:x-midX,y:y-midY,z:base+r*2.32,groundZ:groundBase,zVal,name:(hl?hl+' · ':'')+(t.name||'棋子'),color:col,hidden:t.hidden,active,hp:t.hp,max:t.hpMax});
+    names.push({id:t.id,x:x-midX,y:y-midY,z:base+r*2.32,groundZ:groundBase,zVal,name:(hl?hl+' · ':'')+(t.name||'棋子'),color:col,hidden:t.hidden,active,hp:t.hp,max:t.hpMax});
   }
-  return {pixels,mesh:new Float32Array(vertices),names,items,w,h,size,cell,ppm,axisTopZ};
+  return {pixels,mesh:new Float32Array(vertices),names,items,w,h,size,cell,ppm,axisTopZ,deckZ:cut?0:deckZ};
 }
 
 function makeTableRenderer(canvas3D, geometry) {
@@ -9651,10 +9814,60 @@ function bindDiorama() {
   const d=$('#tableDialog'), host=$('#tableView'), scene=$('#tableScene'), layer=$('#tableLabels');
   const pitch=$('#tablePitch'), error=$('#tableError'), labelToggle=$('#tableNames'), axesToggle=$('#tableAxes');
   const zBar=$('#tableZBar'), zName=$('#tableZName'), zInput=$('#tableZInput');
+  const measureBtn=$('#tableMeasure'),clearBtn=$('#tableClearMeasure'),readout=$('#tableReadout');
+  const reverse=$('#tableReverse'),snap=$('#tableSnap'),badge=$('#tableBadge'),tip=$('#tableTip');
+  const reverseKey='trpg-map.table.reverseX';
+  try{reverse.checked=localStorage.getItem(reverseKey)==='1';}catch{}
   const g=layer.getContext('2d');
   let model=null,renderer=null, frame=0, yaw=0, scale=1, tx=0, ty=0;
-  let selected3D=null, dragZ=null, handleScreen=null, downPos=null, pointerMoved=false;
+  let selected3D=null, dragZ=null, handleScreen=null, gesture=null;
+  let measuring=false,ruler=null,hover=null,labels=[];
   const pointers=new Map();
+
+  function syncTools(){
+    measureBtn.setAttribute('aria-pressed',String(measuring));
+    host.classList.toggle('measuring',measuring);
+    $('#tableReverseLabel').hidden=measuring;
+    $('#tableSnapLabel').hidden=!measuring;
+    clearBtn.hidden=!ruler;
+    if(!ruler || (!ruler.b && !hover))readout.hidden=true;
+    const cut=cutBtn.getAttribute('aria-pressed')==='true';
+    const direction=reverse.checked?'向左拖顺时针 · 向右拖逆时针':'向左拖逆时针 · 向右拖顺时针';
+    reverse.title=direction;
+    tip.textContent=measuring
+      ? (snap.checked?'点棋子或名牌吸附到脚下 · 按住 Alt 自由选点':'自由选点 · 按地图比例测量')+' · 再点「测距」退出'
+      : direction+' · 滚轮或双指缩放 · 右键拖动平移 · 点棋子或摆件后拖蓝色 Z 轴调高';
+    const context=bridgeActive()?(cut?'桥下剖视':'桥面高 3 米'):'点击棋子调 Z 轴';
+    let hint=context;
+    if(measuring){
+      if(!ruler)hint='拖动或点两处测距 · '+(snap.checked?'可吸附棋子':'自由选点');
+      else if(!ruler.b)hint='起点 · '+ruler.a.name+'　请选择终点';
+      else hint=ruler.a.name+' → '+ruler.b.name+'　再点「测距」可旋转';
+    }
+    badge.textContent=hint;
+    syncZBar();schedule();
+  }
+  function setMeasuring(active){
+    if(!renderer || !d.open)return;
+    cancelGesture();
+    measuring=active;
+    if(!ruler?.b)ruler=null;
+    hover=null;
+    syncTools();
+  }
+  function clearRuler(){
+    if(gesture?.kind==='ruler')gesture=null;
+    if(document.activeElement===clearBtn)measureBtn.focus({preventScroll:true});
+    ruler=hover=null;
+    syncTools();
+  }
+  reverse.onchange=()=>{
+    try{localStorage.setItem(reverseKey,reverse.checked?'1':'0');}catch{}
+    syncTools();
+  };
+  measureBtn.onclick=()=>setMeasuring(!measuring);
+  clearBtn.onclick=clearRuler;
+  snap.onchange=()=>{hover=null;syncTools();};
 
   function findItem(sel) {
     if(!sel || !model?.items)return null;
@@ -9663,7 +9876,7 @@ function bindDiorama() {
   function syncZBar() {
     if(!zBar)return;
     const item=findItem(selected3D);
-    if(!item){zBar.hidden=true;return;}
+    if(!item || measuring){zBar.hidden=true;return;}
     zBar.hidden=false;
     zName.textContent=item.name;
     const val=dragZ?.id===item.id?dragZ.liveZ:objZ(item.obj);
@@ -9684,7 +9897,13 @@ function bindDiorama() {
     const bh=(model.h*Math.abs(c)+model.w*Math.abs(s))*sp + model.cell*1.35*cp;
     const k=Math.min(w/bw,h/bh)*.91*scale;
     const offset=ty+Math.min(h*.045,model.cell*cp*k*.32);
-    return {c,s,sp,cp,k,offset};
+    const project=(wx,wy,wz)=>({x:w/2+tx+(wx*c-wy*s)*k,y:h/2+offset+((wx*s+wy*c)*sp-wz*cp)*k});
+    // Invert the same orthographic camera at a specified horizontal plane.
+    const plane=(x,y,wz)=>{
+      const u=(x-w/2-tx)/k,v=((y-h/2-offset)/k+wz*cp)/sp;
+      return {wx:u*c+v*s,wy:v*c-u*s};
+    };
+    return {w,h,c,s,sp,cp,k,offset,project,plane};
   }
   function drawAxesHUD(c,s,sp,cp,k,w,h,ppm,selItem) {
     const ox=52, oy=h-52, len=28;
@@ -9704,11 +9923,13 @@ function bindDiorama() {
       g.fillStyle=axis.col;g.fillText(axis.lbl,ox+(axis.pt.x-ox)*1.28,oy+(axis.pt.y-oy)*1.28);
     }
     const rx=16, rBot=h-104, rTop=Math.max(48,h-260);
+    if(rBot-rTop<45){g.restore();return;}
     const maxM=Math.max(6,Math.ceil(Math.max(6,selItem?Math.abs(objZ(selItem.obj))+3:0)/3)*3);
     g.strokeStyle='rgba(91,181,255,.55)';g.lineWidth=1.5;
     g.beginPath();g.moveTo(rx,rBot);g.lineTo(rx,rTop);g.stroke();
     g.font='600 10px '+FONT;g.textAlign='left';g.fillStyle='#9fcfff';
-    for(let m=0;m<=maxM;m+=3) {
+    const stride=3*Math.max(1,Math.ceil(maxM*14/((rBot-rTop)*3)));
+    for(let m=0;m<=maxM;m+=stride) {
       const yy=rBot-(m/maxM)*(rBot-rTop);
       g.beginPath();g.moveTo(rx-4,yy);g.lineTo(rx+4,yy);g.stroke();
       g.fillText(m+'m',rx+7,yy);
@@ -9732,19 +9953,19 @@ function bindDiorama() {
       const px=Math.round(w*dpr),py=Math.round(h*dpr);
       if(el.width!==px||el.height!==py){el.width=px;el.height=py;}
     }
-    const {c,s,sp,cp,k,offset}=viewParams(w,h);
-    const proj=(wx,wy,wz)=>({x:w/2+tx+(wx*c-wy*s)*k,y:h/2+offset+((wx*s+wy*c)*sp-wz*cp)*k});
+    const view=viewParams(w,h);
+    const {c,s,sp,cp,k,offset,project:proj}=view;
     renderer.paint(c,s,sp,cp,k,tx,offset,w,h);
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-    const selItem=findItem(selected3D);
+    const selItem=measuring?null:findItem(selected3D);
     if(axesToggle?.checked){
       drawAxesHUD(c,s,sp,cp,k,w,h,model.ppm,selItem);
       const ox=-model.w/2-Math.min(model.cell*.14,model.size*.012)*.65;
       const oy=-model.h/2-Math.min(model.cell*.14,model.size*.012)*.65;
       const zTip=proj(ox,oy,model.axisTopZ);
-      if(zTip.x>0&&zTip.y>0&&zTip.x<w&&zTip.y<h){
+      if(zTip.x>0&&zTip.y>0&&zTip.x<w&&zTip.y<h && !(zTip.x<badge.offsetWidth+46 && zTip.y<62)){
         g.save();g.font='700 11px '+FONT;g.fillStyle='#8fd0ff';g.textAlign='center';
-        g.fillText('Z ('+fmtZ(model.axisTopZ/model.ppm)+'m)',zTip.x,Math.max(14,zTip.y-10));
+        g.fillText('Z ('+fmtZ(model.axisTopZ/model.ppm)+'m)',clamp(zTip.x,34,w-34),Math.max(14,zTip.y-10));
         g.restore();
       }
     }
@@ -9772,10 +9993,9 @@ function bindDiorama() {
       g.restore();
     }
     syncZBar();
-    if(!labelToggle.checked)return;
-    const labels=[];
+    labels=[];
     g.font='600 '+(w<600?11:13)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';
-    for(const t of model.names) {
+    if(labelToggle.checked)for(const t of model.names) {
       const p=proj(t.x,t.y,t.z);
       const x=p.x,y=p.y;
       if(x<0||y<0||x>w||y>h)continue;
@@ -9785,16 +10005,31 @@ function bindDiorama() {
       let top=y-28,steps=0;
       while(labels.some(r=>r.l<left+len&&r.r>left&&r.b>top&&r.t<top+23)&&steps++<4)top-=25;
       if(top<1)top=y+6;
-      labels.push({l:left,r:left+len,t:top,b:top+23});
+      labels.push({id:t.id,l:left,r:left+len,t:top,b:top+23});
       g.lineWidth=1.4;g.strokeStyle=t.active?'#ffdb82':hexA(t.color,.97);
       g.beginPath();g.moveTo(x,y);g.lineTo(left+len/2,top+12);g.stroke();
       g.fillStyle='#090f1cee';g.beginPath();g.roundRect(left,top,len,22,6);g.fill();g.stroke();
       g.fillStyle='#fff';g.fillText(name,left+len/2,top+11);
     }
+    if(ruler){
+      // Keep snapped endpoints at the base of a miniature after a Z edit.
+      const resolve=p=>{
+        if(!p?.tokenId)return p;
+        const item=findItem({type:'token',id:p.tokenId});
+        if(!item)return p;
+        const z=dragZ?.type==='token' && dragZ.id===item.id?dragZ.liveZ:objZ(item.obj);
+        return {...p,wx:item.wx,wy:item.wy,wz:item.groundZ+z*model.ppm,height:(item.groundZ?BRIDGE.height:0)+z};
+      };
+      drawTableRuler(g,model,view,labels,readout,resolve(ruler.a),resolve(ruler.b||hover),!ruler.b);
+    }
   }
   function schedule(){if(!frame&&renderer)frame=requestAnimationFrame(renderTable);}
   function reset(){yaw=viewRot()-.24;pitch.value='48';scale=1;tx=ty=0;schedule();}
   function fail(msg){
+    cancelGesture();pointers.clear();
+    measuring=false;ruler=hover=null;host.classList.remove('measuring');
+    clearBtn.hidden=badge.hidden=readout.hidden=zBar.hidden=true;
+    measureBtn.disabled=true;measureBtn.setAttribute('aria-pressed','false');
     error.textContent=msg;
     error.hidden=false;
     scene.hidden=layer.hidden=true;
@@ -9807,19 +10042,22 @@ function bindDiorama() {
     cutBtn.hidden=!bridgeActive();
     cutBtn.textContent=cut?'显示桥面':'查看桥下';
     cutBtn.setAttribute('aria-pressed',String(cut));
-    $('#tableBadge').textContent=bridgeActive()?(cut?'桥下剖视 · 拖 Z 轴调高':'石桥高 3 米 · 拖 Z 轴调高'):'3D 沙盘 · 点击棋子调 Z 轴';
+    labels=[];handleScreen=null;
     try {
       model=tableGeometry(cut, !!axesToggle?.checked, selected3D);
       renderer=makeTableRenderer(scene,model);
       model.mesh=null;model.pixels=null;
-      schedule();
+      syncTools();
     } catch(e) {
       console.warn('3D preview unavailable',e.message);
       fail('当前设备无法显示 WebGL 沙盘。可返回平面地图继续开团，存档不受影响。');
     }
   }
   cutBtn.onclick=()=>{
-    if(d.open && bridgeActive() && renderer)rebuildTable(cutBtn.getAttribute('aria-pressed')!=='true');
+    if(d.open && bridgeActive() && renderer){
+      clearRuler();
+      rebuildTable(cutBtn.getAttribute('aria-pressed')!=='true');
+    }
   };
   if(axesToggle)axesToggle.onchange=()=>{
     if(d.open && renderer)rebuildTable(cutBtn.getAttribute('aria-pressed')==='true');
@@ -9837,7 +10075,8 @@ function bindDiorama() {
     if(S.net.role==='player')return;
     if(!S.map.img){toast('先从图库选择一张地图，或导入底图');return;}
     selected3D=S.selected?.type==='token'||S.selected?.type==='prop'?{type:S.selected.type,id:S.selected.id}:null;
-    dragZ=null;
+    dragZ=gesture=ruler=hover=null;measuring=false;
+    badge.hidden=measureBtn.disabled=false;snap.checked=true;
     cutBtn.hidden=!bridgeActive();d.showModal();error.hidden=true;scene.hidden=layer.hidden=false;
     $('#tableMap').textContent=S.map.name;
     $$('.table-controls input,.table-controls button').forEach(b=>b.disabled=false);
@@ -9847,12 +10086,21 @@ function bindDiorama() {
     rebuildTable(false);reset();
   };
   d.addEventListener('close',()=>{
-    cancelAnimationFrame(frame);frame=0;pointers.clear();dragZ=null;handleScreen=null;
+    cancelAnimationFrame(frame);frame=0;pointers.clear();dragZ=handleScreen=gesture=null;
+    scene.style.cursor='';labels=[];measuring=false;ruler=hover=null;
+    clearBtn.hidden=readout.hidden=zBar.hidden=true;
+    measureBtn.setAttribute('aria-pressed','false');host.classList.remove('measuring');
     if(renderer)renderer.dispose();
     renderer=null;model=null;scene.width=layer.width=1;scene.height=layer.height=1;
   });
   d.addEventListener('keydown',e=>{
-    if(!d.open || !selected3D || document.activeElement===zInput)return;
+    if(!d.open || !renderer || !error.hidden || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.target===zInput)return;
+    if(e.key.toLowerCase()==='m'){
+      e.preventDefault();if(!e.repeat)setMeasuring(!measuring);return;
+    }
+    if(e.key==='Escape' && measuring){e.preventDefault();setMeasuring(false);return;}
+    if((e.key==='Delete' || e.key==='Backspace') && ruler){e.preventDefault();clearRuler();return;}
+    if(measuring || !selected3D || e.target===pitch)return;
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){
       e.preventDefault();
       const item=findItem(selected3D);
@@ -9874,75 +10122,134 @@ function bindDiorama() {
   $('#tablePlus').onclick=()=>zoom(1.22);$('#tableMinus').onclick=()=>zoom(1/1.22);
   scene.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001));},{passive:false});
   scene.oncontextmenu=e=>e.preventDefault();
-  scene.onpointerdown=e=>{
-    scene.setPointerCapture(e.pointerId);
+  // Pointer Events handle all canvas gestures. Suppress native touch scrolling
+  // here only so an inertial swipe cannot consume the next tap on the toolbar.
+  scene.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+  // Single-pointer actions are exclusive. A second finger cancels an
+  // unfinished drag and takes over the whole gesture for zoom/pan.
+  function cancelGesture(){
+    if(gesture?.kind==='ruler')ruler=gesture.before;
+    dragZ=gesture=hover=null;
+    scene.style.cursor='';
+    if(d.open && error.hidden)syncTools();
+  }
+  function scenePoint(e){
     const rect=scene.getBoundingClientRect();
-    const lx=e.clientX-rect.left, ly=e.clientY-rect.top;
-    downPos={x:e.clientX,y:e.clientY};pointerMoved=false;
-    if(e.button===0 && !e.shiftKey && handleScreen && model && Math.abs(lx-handleScreen.x)<=30 && Math.abs(ly-handleScreen.y)<=18){
-      const item=findItem(selected3D);
-      if(item){
-        dragZ={id:item.id,type:item.type,startY:e.clientY,z0:objZ(item.obj),liveZ:objZ(item.obj)};
-        scene.style.cursor='ns-resize';
-        schedule();
-        return;
-      }
+    return {x:e.clientX-rect.left,y:e.clientY-rect.top};
+  }
+  function pick(e,extend=false){
+    const {x,y}=scenePoint(e);
+    return tableRulerPoint(model,viewParams(host.clientWidth,host.clientHeight),labels,x,y,
+      {free:!snap.checked || e.altKey,touch:e.pointerType==='touch',extend});
+  }
+  function selectAt(e){
+    const {x,y}=scenePoint(e);
+    const {k,project}=viewParams(host.clientWidth,host.clientHeight);
+    let best=null,bd=Infinity;
+    for(const it of model.items){
+      const p=project(it.wx,it.wy,(it.wz+it.topZ)/2);
+      const dist=Math.hypot(x-p.x,y-p.y);
+      if(dist<=Math.max(20,it.r*k*1.25) && dist<bd){bd=dist;best=it;}
     }
+    const next=best?{type:best.type,id:best.id}:null;
+    const changed=next?.id!==selected3D?.id || next?.type!==selected3D?.type;
+    selected3D=next;
+    if(changed)rebuildTable(cutBtn.getAttribute('aria-pressed')==='true');
+    else schedule();
+  }
+  scene.onpointerdown=e=>{
+    if(!renderer || !model || !error.hidden || !d.open)return;
+    scene.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,e);
-  };
-  scene.onpointermove=e=>{
-    if(downPos && Math.hypot(e.clientX-downPos.x,e.clientY-downPos.y)>4)pointerMoved=true;
-    if(dragZ && model){
-      const w=host.clientWidth,h=host.clientHeight;
-      const {cp,k}=viewParams(w,h);
-      const raw=dragZ.z0-(e.clientY-dragZ.startY)/(Math.max(.15,cp*k)*model.ppm);
-      dragZ.liveZ=clamp(e.altKey?Math.round(raw*10)/10:Math.round(raw*2)/2,-30,100);
-      schedule();
+    if(pointers.size>1){cancelGesture();return;}
+    const {x,y}=scenePoint(e);
+    const start={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+    if(e.button!==0 || e.shiftKey){gesture={...start,kind:'pan'};return;}
+    if(measuring){
+      const hit=pick(e);
+      if(!hit){badge.textContent='请在地图范围内选点';return;}
+      const finishing=ruler && !ruler.b;
+      gesture={...start,kind:'ruler',before:ruler,finishing};
+      ruler={a:finishing?ruler.a:hit,b:null};
+      hover=finishing?hit:null;
+      syncTools();
       return;
     }
+    if(handleScreen && Math.abs(x-handleScreen.x)<=30 && Math.abs(y-handleScreen.y)<=18){
+      const item=findItem(selected3D);
+      if(item){
+        gesture={...start,kind:'z'};
+        dragZ={id:item.id,type:item.type,startY:e.clientY,z0:objZ(item.obj),liveZ:objZ(item.obj)};
+        scene.style.cursor='ns-resize';
+        schedule();return;
+      }
+    }
+    gesture={...start,kind:'rotate'};
+  };
+  function moved(e){
+    return Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>(e.pointerType==='touch'?7:4);
+  }
+  scene.onpointermove=e=>{
+    if(!renderer || !model || !d.open || !error.hidden)return;
     const old=pointers.get(e.pointerId);
-    if(!old)return;
-    const other=Array.from(pointers.values()).find(p=>p.pointerId!==e.pointerId);
+    if(!old){
+      if(measuring && ruler && !ruler.b && !pointers.size && e.pointerType!=='touch'){
+        hover=pick(e);schedule();
+      }
+      return;
+    }
+    pointers.set(e.pointerId,e);
     const dx=e.clientX-old.clientX,dy=e.clientY-old.clientY;
-    if(other){
+    if(pointers.size>1){
+      if(pointers.size>2)return;
+      const other=Array.from(pointers.values()).find(p=>p.pointerId!==e.pointerId);
       const distance=p=>Math.max(4,Math.hypot(p.clientX-other.clientX,p.clientY-other.clientY));
       zoom(distance(e)/distance(old));tx+=dx/2;ty+=dy/2;
-    }else if(e.buttons===2||e.shiftKey||e.buttons===4){
-      tx+=dx;ty+=dy;
-    }else{
-      yaw+=dx*.007;
-      pitch.value=String(clamp(Number(pitch.value)+dy*.35,18,86));
+      return;
     }
-    pointers.set(e.pointerId,e);schedule();
+    if(!gesture || gesture.id!==e.pointerId)return;
+    const firstMove=!gesture.moved;
+    if(firstMove && !moved(e))return;
+    gesture.moved=true;
+    if(gesture.kind==='ruler'){
+      hover=pick(e,true);
+    }else if(gesture.kind==='z'){
+      const {cp,k}=viewParams(host.clientWidth,host.clientHeight);
+      const raw=dragZ.z0-(e.clientY-dragZ.startY)/(Math.max(.15,cp*k)*model.ppm);
+      dragZ.liveZ=clamp(e.altKey?Math.round(raw*10)/10:Math.round(raw*2)/2,-30,100);
+    }else{
+      const mx=firstMove?e.clientX-gesture.x:dx,my=firstMove?e.clientY-gesture.y:dy;
+      if(gesture.kind==='pan' || e.shiftKey){tx+=mx;ty+=my;}
+      else{
+        yaw+=mx*.007*(reverse.checked?-1:1);
+        pitch.value=String(clamp(Number(pitch.value)+my*.35,18,86));
+      }
+    }
+    schedule();
   };
   const endPointer=e=>{
-    if(dragZ){
-      const finished=dragZ;dragZ=null;scene.style.cursor='';
-      apply3DZ(finished.type,finished.id,finished.liveZ);
-      pointers.delete(e.pointerId);downPos=null;return;
-    }
-    const wasTap=!pointerMoved && downPos && e.type==='pointerup' && e.button===0 && model;
-    pointers.delete(e.pointerId);downPos=null;
-    if(wasTap){
-      const rect=scene.getBoundingClientRect(),lx=e.clientX-rect.left,ly=e.clientY-rect.top;
-      const {c,s,sp,cp,k,offset}=viewParams(host.clientWidth,host.clientHeight);
-      const proj=(wx,wy,wz)=>({x:host.clientWidth/2+tx+(wx*c-wy*s)*k,y:host.clientHeight/2+offset+((wx*s+wy*c)*sp-wz*cp)*k});
-      let best=null,bd=Infinity;
-      for(const it of model.items||[]){
-        const mid=(it.wz+it.topZ)/2;
-        const p=proj(it.wx,it.wy,mid);
-        const dist=Math.hypot(lx-p.x,ly-p.y);
-        const hitR=Math.max(20,it.r*k*1.25);
-        if(dist<=hitR && dist<bd){bd=dist;best=it;}
+    if(!pointers.delete(e.pointerId) || gesture?.id!==e.pointerId)return;
+    if(e.type!=='pointerup' || !model || !d.open){cancelGesture();return;}
+    const dragged=gesture.moved || moved(e);
+    const action=gesture;gesture=null;
+    if(action.kind==='ruler'){
+      if(action.finishing || dragged){
+        const target=pick(e,true);
+        if(tableRulerText(model,ruler.a,target).meters>.004)ruler.b=target;
       }
-      const nextSel=best?{type:best.type,id:best.id}:null;
-      const changed=(nextSel?.id!==selected3D?.id)||(nextSel?.type!==selected3D?.type);
-      selected3D=nextSel;
-      if(changed)rebuildTable(cutBtn.getAttribute('aria-pressed')==='true');
+      hover=null;syncTools();
+    }else if(action.kind==='z'){
+      const finished=dragZ;dragZ=null;scene.style.cursor='';
+      if(finished.liveZ!==finished.z0)apply3DZ(finished.type,finished.id,finished.liveZ);
       else schedule();
-    }
+    }else if(action.kind==='rotate' && !dragged)selectAt(e);
   };
+  scene.onpointerleave=()=>{if(!pointers.size && hover){hover=null;schedule();}};
   scene.onpointerup=scene.onpointercancel=scene.onlostpointercapture=endPointer;
+  window.addEventListener('blur',()=>{
+    if(!d.open)return;
+    pointers.clear();cancelGesture();
+  });
 }
 
 /* PC 视角只改变本机镜头。清单和“谁能看见”都以当前场景为准。 */
