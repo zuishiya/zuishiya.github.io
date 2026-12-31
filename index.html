@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="author" content="醉食 QQ 2180586028" />
-<meta name="version" content="0.8.1" />
+<meta name="version" content="0.9.0" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23102523%22/%3E%3Cg%20transform%3D%22translate%285%205%29%20scale%28.84375%29%22%3E%3Cg%20stroke%3D%22%23d8b775%22%20stroke-width%3D%222.4%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2224%22/%3E%3Cpath%20d%3D%22M14%2014l36%2036M14%2050l36-36%22%20opacity%3D%22.62%22%20stroke-width%3D%221.8%22/%3E%3C/g%3E%3Cpath%20fill%3D%22%23f3d693%22%20d%3D%22M32%200%2039%2025%2064%2032%2039%2039%2032%2064%2025%2039%200%2032%2025%2025Z%22/%3E%3Cpath%20fill%3D%22%23af874b%22%20d%3D%22m32%200%207%2025-7%207zm32%2032-25%207-7-7zM32%2064l-7-25%207-7zm-32-32%2025-7%207%207z%22/%3E%3Cpath%20fill%3D%22%23112422%22%20d%3D%22m32%2022%2010%2010-10%2010-10-10z%22/%3E%3Cpath%20fill%3D%22%23f7e5bb%22%20d%3D%22m32%2027%205%205-5%205-5-5z%22/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="manifest" href="./manifest.json">
 <title>跑团战术地图</title>
@@ -1249,6 +1249,8 @@ body:not(.at-home) #app{display:grid;grid-template-areas:"head head" "tools desk
 #drawTools button svg{width:22px;height:22px}
 #app #drawTools button:hover{background:var(--ink-hover);color:#fff}
 #app #drawTools button.active{background:#443b29;border-color:#76603c;color:#ffdc9d;font-weight:600;box-shadow:inset 0 1px 0 #ffe4af12}
+#board.tool-block,#board.tool-wall{cursor:crosshair}
+body.player #app #drawTools [data-tool=block],
 body.player #app #drawTools [data-tool=token],body.player #app #drawTools [data-tool=wall],
 body.player #app header .hdr-group :is(#btnTables,#btnAtlas,#btnDiorama,#btnUndo,#btnRedo){display:none}
 #stage{background:radial-gradient(ellipse at 50% 50%,#112124,#070e10)}
@@ -1296,8 +1298,17 @@ body.player #app header .hdr-group :is(#btnTables,#btnAtlas,#btnDiorama,#btnUndo
   #app #drawTools button{flex:1;max-width:91px;height:48px;gap:3px}
 }
 @media(max-width:900px) and (orientation:landscape) and (min-width:690px){
-  #app #drawTools{justify-content:center}
-  #app #drawTools button{height:min(48px,13dvh);padding-block:2px}
+  #app #drawTools{justify-content:safe center}
+  #app #drawTools button{flex:0 1 48px;min-height:34px;padding-block:1px}
+}
+@media(min-width:690px) and (max-height:510px) {
+  #app #drawTools{gap:2px;padding-block:4px}
+  #app #drawTools button{flex:0 1 48px;min-height:33px;padding-block:1px;gap:1px}
+  #app #drawTools button svg{height:18px;width:18px}
+}
+@media(min-width:690px) and (max-height:355px) {
+  #app #drawTools button{font-size:11px}
+  #app #drawTools button svg{height:16px;width:16px}
 }
 @media(max-width:630px){
   body.at-home #app header{height:54px;padding-inline:14px}
@@ -1332,6 +1343,74 @@ body.player #app header .hdr-group :is(#btnTables,#btnAtlas,#btnDiorama,#btnUndo
 
 @media(min-width:901px){#app header .hdr-group #moreToggle{display:none}}
 #mapPane{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1;container-type:inline-size}
+/* 玩家席位 · 分配与切换 */
+#playersPanel{width:min(395px,calc(100vw - 20px))}
+#playersList .fp-row{gap:6px;flex-wrap:wrap;padding:8px 4px}
+#playersList .who{flex:1 1 85px}
+#playersList .bind-sel{min-width:66px;max-width:98px;height:32px}
+#playersList .kick{height:31px}
+#playersList .multi-assign,#netPlayers .multi-assign{
+  flex:none;padding:6px 9px;font-size:12px;min-height:32px;border-radius:8px;
+  color:#acf0d6;background:#153c35;border:1px solid #386855
+}
+#netPlayers .net-player{flex-wrap:wrap}
+#netPlayers .net-player select{width:0;min-width:72px}
+#assignDialog{
+  margin:auto;width:min(460px,calc(100vw - 22px));max-height:88dvh;overflow:hidden;
+  color:#eaf5f2;background:#101d21;border:1px solid #40585a;border-radius:18px;
+  padding:19px;box-shadow:0 14px 60px #0008
+}
+#assignDialog[open]{display:flex;flex-direction:column;gap:12px}
+#assignDialog::backdrop{background:#03090dbd;backdrop-filter:blur(3px)}
+#assignDialog h2{font-size:18px;line-height:1.4;margin:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:none}
+#assignDialog p{margin:0;color:#a4bdbd;font-size:13px;line-height:1.6}
+#assignDialog input[type=search]{width:100%;padding:10px 12px;flex:none;border-radius:9px;border:1px solid #385456;background:#091517;color:#e5f3ee}
+#assignList{overflow:auto;overscroll-behavior:contain;display:grid;gap:6px;min-height:0}
+#assignList .assign-item{display:flex;align-items:center;gap:10px;min-height:50px;padding:7px 11px;border-radius:10px;
+  background:#17282d;border:1px solid #273a40;cursor:pointer}
+#assignList .picked{color:#bdf9df;background:#183b34;border-color:#44816a}
+#assignList .unavailable{opacity:.65;cursor:default}
+#assignList .assign-item[hidden]{display:none}
+#assignList .assign-item:focus-within{outline:2px solid #a7e6cf;outline-offset:-3px}
+#assignList strong,#assignList small,#ownedBar strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#assignList strong{font-size:14px;flex:1;font-weight:550}
+#assignList small{color:#abc0c0;font-size:12px;max-width:42%}
+#assignList input{width:18px;height:18px;accent-color:#7edbb5;flex:none}
+.piece-disc{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;
+  box-shadow:inset 0 0 0 1px #ffffff36;font-size:14px;color:#0b1b1f;font-weight:700}
+.piece-disc img{width:100%;height:100%;object-fit:cover}
+.assign-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;padding-top:10px;border-top:1px solid #263f43}
+#assignCount{margin-right:auto;font-size:13px;color:#b4cbc7}
+.assign-foot button{padding:9px 13px;border-radius:9px;font-size:13px;color:#d2e0e1;background:#1d3035;border:1px solid #395256}
+.assign-foot button:disabled{opacity:.45;cursor:default}
+#assignClear{background:transparent;border-color:transparent;color:#c4d7d7}
+#assignSave{color:#10231e;font-weight:650;background:#98dcbd;border-color:#98dcbd}
+#ownedBar:not([hidden]){flex:none;min-width:0;display:flex;align-items:center;gap:12px;padding:5px 12px;background:#101e22;border-top:1px solid #304448}
+#ownedBar>span{flex:none;font-size:12px;color:#abc4c1}
+.owned-options{display:flex;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#526f6c transparent}
+#ownedBar button{display:flex;align-items:center;gap:6px;flex:none;border:1px solid #334b50;border-radius:10px;padding:5px 10px 5px 6px;
+  background:#17292e;color:#d2e2e0;min-height:36px;font-size:13px}
+#ownedBar button[aria-pressed=true]{color:#b4f4d7;background:#1a4339;border-color:#64af8c}
+#ownedBar strong{font-weight:550;max-width:10em}
+#ownedBar small{font-size:11px;color:#ebcb89}
+#ownedBar .piece-disc{width:24px;height:24px;font-size:12px}
+@media(max-width:540px) {
+  #assignDialog{padding:14px;gap:9px}
+  .assign-foot{gap:5px}
+  .assign-foot button{padding:9px}
+  #netPlayers .net-player .nm{flex-basis:54px}
+  #playersList .who{flex-basis:64px}
+  #playersList .bind-sel{max-width:82px}
+  #ownedBar:not([hidden]){gap:7px;padding:4px 7px}
+  #ownedBar>span{font-size:11px}
+  #ownedBar strong{max-width:6em}
+}
+@media(max-height:480px) {
+  #assignDialog[open]{gap:6px;padding:10px;max-height:96dvh}
+  #assignDialog p,#assignDialog h2{font-size:12px}
+  #ownedBar:not([hidden]){padding-block:2px}
+  #ownedBar button{min-height:31px;padding-block:2px}
+}
 body.at-home #actionBar{display:none}
 #actionBar{flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:4px 12px;color:var(--smoke);background:var(--ink);border-top:1px solid var(--rule);min-width:0}
 #actionBar :is(#coords,#hint,#hud){position:static;inset:auto;transform:none;opacity:1;border:none;margin:0;padding:0;z-index:auto;background:none;backdrop-filter:none;color:var(--smoke);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
@@ -2173,7 +2252,7 @@ dialog.director{
 <body>
 <div id="app">
   <header>
-    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#d8b775" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M14 14l36 36M14 50l36-36" opacity=".62" stroke-width="1.8"/></g><path fill="#f3d693" d="M32 0 39 25 64 32 39 39 32 64 25 39 0 32 25 25Z"/><path fill="#af874b" d="m32 0 7 25-7 7zm32 32-25 7-7-7zM32 64l-7-25 7-7zm-32-32 25-7 7 7z"/><path fill="#112422" d="m32 22 10 10-10 10-10-10z"/><path fill="#f7e5bb" d="m32 27 5 5-5 5-5-5z"/></svg></div><span>跑团地图</span><small id="lobbyVersion">v0.8.1</small></div>
+    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#d8b775" stroke-width="2.4"><circle cx="32" cy="32" r="24"/><path d="M14 14l36 36M14 50l36-36" opacity=".62" stroke-width="1.8"/></g><path fill="#f3d693" d="M32 0 39 25 64 32 39 39 32 64 25 39 0 32 25 25Z"/><path fill="#af874b" d="m32 0 7 25-7 7zm32 32-25 7-7-7zM32 64l-7-25 7-7zm-32-32 25-7 7 7z"/><path fill="#112422" d="m32 22 10 10-10 10-10-10z"/><path fill="#f7e5bb" d="m32 27 5 5-5 5-5-5z"/></svg></div><span>跑团地图</span><small id="lobbyVersion">v0.9.0</small></div>
     <button id="backLobby" title="保存进度并回到大厅" aria-label="回到大厅"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-2v11h5v-6h4v6h5V9"/></svg><span>大厅</span></button>
     <button id="toolFold" class="icon-btn" aria-label="收起绘图工具" aria-expanded="true" aria-controls="drawTools"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
     <div class="spacer"></div>
@@ -2231,6 +2310,9 @@ dialog.director{
       </button>
       <button data-tool="wall" title="画墙 (W) · 挡移动与视线">
         <svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="9" rx="1.4"/><path d="M9.2 7.5v9M14.8 7.5v9M3.5 12h5.7M14.8 12h5.7M9.2 7.5h5.6M9.2 16.5h5.6"/></svg><span>画墙</span>
+      </button>
+      <button data-tool="block" title="墙块 (B) · 单击放一格，拖动铺矩形">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10v10H7zM4 4l3 3m10 0 3-3m0 16-3-3M7 17l-3 3"/></svg><span>墙块</span>
       </button>
     </div>
   <main id="main">
@@ -2319,6 +2401,7 @@ dialog.director{
     </div>
 
     <div id="mobileTurn" role="status" hidden><b></b><span></span></div>
+    <div id="ownedBar" role="group" aria-label="切换我的棋子" hidden></div>
     <div id="myEffects" class="effect-chips" aria-label="我的计时状态" hidden></div>
     <div id="actionBar" role="group" aria-label="地图快捷操作">
       <div id="toolAdvice"><span id="hint"></span><button id="stopTool">结束工具</button></div>
@@ -2478,7 +2561,7 @@ dialog.director{
         <div class="presets props" id="propBook"></div>
         <div class="row"><button id="btnPropImport" class="grow">导入物品图片</button><button id="btnPropSave" class="mini">存入物品库</button></div>
         <input type="file" id="propFile" accept="image/*" hidden>
-        <div class="hint-row">点一种再点地图放置（纯装饰）；导入的图片会存进本机物品库，下次还能用；墙用工具栏「墙」拖拽画，挡移动和范围视线</div>
+        <div class="hint-row">摆件只作装饰，导入的图片会存进本机物品库。用「画墙」拉线，或用「墙块」点放方柱、拖出矩形。两者都挡移动和视线。</div>
         <div class="row"><span class="lbl">墙厚</span><input id="wallThick" type="number" min="0.05" max="20" step="0.05" value="0.3" class="grow"><span>米</span></div>
         <div class="row" id="wallDoorRow" hidden><label class="chk"><input type="checkbox" id="wallDoor"> 这是门（可通行、不挡视线）</label></div>
         <div class="row"><label class="check"><input type="checkbox" id="boundsOn" checked> 限制棋子在地图边界内</label></div>
@@ -2643,6 +2726,7 @@ dialog.director{
         <ul>
           <li>双击空白处添加棋子，或点「棋子」再点地图。在「战斗」里修改名字、体型、生命值和头像。相同队名的棋子归入同一小队。</li>
           <li>选中棋子可用地图下方的加减按钮调整生命值，点定位将镜头移到棋子身边。玩家只能控制分配给自己的棋子。</li>
+          <li>在「成员」点「多选分配」，给同一玩家勾选角色与召唤物。点「多控」可增减。玩家点击自己的棋子或下方「我的棋子」切换。共同控制的棋子共享视野，生命和先攻分别计算。</li>
           <li>「复制」会在附近放一枚保留生命值、状态、外观、小队和隐藏设置的新棋子。副本没有玩家绑定，也不会自动列入先攻。</li>
           <li>用「选择」拖动，或用方向键按步长移动。按住 <kbd>Alt</kbd> 临时关闭吸附。也可输入坐标或用九宫格移动，墙和边界仍然生效。</li>
         </ul>
@@ -2677,6 +2761,7 @@ dialog.director{
         <summary>墙体、迷雾和 PC 视角（玩家视角）</summary>
         <ul>
           <li>按 <kbd>W</kbd> 拖动画墙，选中墙后可拖动两端，调整厚度或改为门。墙会挡住移动和视线，门允许通过。</li>
+          <li>按 <kbd>B</kbd> 选择墙块。单击放一格方柱，拖动铺矩形，按住 Alt 可自由绘制。按 <kbd>V</kbd> 选中后拖角缩放，拖中间移动。棋子整个底座都得能穿过空隙。</li>
           <li>在「战术」启用战争迷雾和自动视野。按棋子中心、视距和墙体判定。玩家拥有自己的视野，也能看到同一小队中勾选「提供视野」的队友看到的区域。探索记忆只保留地形。单机准备时可勾选「本机布场看全图」，不会影响 PC 视角。</li>
           <li>选中角色，点地图下方的「PC 视角」或按 <kbd>P</kbd>。用左右箭头切换角色，点清单中的可见棋子定位。点击「看得见」或「看不见」筛选，再点一次看全部。按 <kbd>Esc</kbd> 返回原镜头。</li>
           <li>分配给玩家的棋子自动视作 PC。备团时可在「战斗」里把身份设为 PC 或怪物。选中怪物，查看「谁能看见」，点角色名字核对他的视角。身份标记不会改变阵营或视距。</li>
@@ -2709,7 +2794,7 @@ dialog.director{
         <ul>
           <li>手机玩家分配棋子后会自动定位。点下方的角色名回到自己，点四角图标查看全图，底部可直接调生命值。</li>
           <li>手机上单指拖动、双指缩放、长按打开菜单。点「面板」展开或收起工具，竖屏时拖动面板上沿可调高度。点「…」查看其余功能。</li>
-          <li>电脑用滚轮缩放、按住空格拖动地图，右键打开菜单。<kbd>V</kbd> 选择，<kbd>T</kbd> 棋子，<kbd>G</kbd> 网格，<kbd>W</kbd> 墙。</li>
+          <li>电脑用滚轮缩放、按住空格拖动地图，右键打开菜单。<kbd>V</kbd> 选择，<kbd>T</kbd> 棋子，<kbd>G</kbd> 网格，<kbd>W</kbd> 墙，<kbd>B</kbd> 墙块。</li>
           <li><kbd>M</kbd> 测距，<kbd>C</kbd> 圆，<kbd>F</kbd> 扇形。<kbd>Esc</kbd> 取消，<kbd>Delete</kbd> 删除。<kbd>Ctrl + Z</kbd> 撤销，<kbd>Ctrl + Shift + Z</kbd> 重做。</li>
         </ul>
       </details>
@@ -2740,11 +2825,23 @@ dialog.director{
     </div>
     <div class="row" id="setFiles" style="margin-top:14px"><button id="setExport" class="grow">导出单场</button><button id="setImport" class="grow">导入存档</button></div>
     <div class="row" style="margin-top:8px"><button id="setClearCache" class="grow danger">清理离线资源</button></div>
-    <div class="hint" style="margin-top:12px">快捷键：V 选择 · T 棋子 · C 圆 · F 扇形 · M 测距 · W 墙 · G 网格 · Delete 删除 · Ctrl+Z 撤销</div>
+    <div class="hint" style="margin-top:12px">快捷键：V 选择 · T 棋子 · C 圆 · F 扇形 · M 测距 · W 墙 · B 墙块 · G 网格 · Delete 删除 · Ctrl+Z 撤销</div>
     <div class="modal-foot"><span class="credit">醉食版跑团战斗地图 · QQ 2180586028</span><button id="setClose">关闭</button></div>
   </div>
 </div>
 
+<dialog id="assignDialog" aria-labelledby="assignTitle" aria-describedby="assignNote">
+  <h2 id="assignTitle">分配棋子</h2>
+  <p id="assignNote"></p>
+  <input id="assignSearch" type="search" placeholder="搜索棋子名称" aria-label="搜索棋子名称" autocomplete="off">
+  <div id="assignList"></div>
+  <p id="assignEmpty" hidden>没有匹配的棋子</p>
+  <div class="assign-foot">
+    <span id="assignCount" aria-live="polite"></span>
+    <button id="assignClear">清空</button><button id="assignCancel">取消</button>
+    <button id="assignSave" class="primary">确认分配</button>
+  </div>
+</dialog>
 <div class="float-panel" id="playersPanel" hidden>
   <div class="fp-head" id="playersPanelHead"><b>玩家列表</b><button id="playersClose" title="关闭">×</button></div>
   <div class="fp-body" id="playersList"></div>
@@ -2989,9 +3086,9 @@ const TOUR_STEPS = [
   { t: '4 · 测距、范围和视野',
     b: '<kbd>M</kbd> 测距，<kbd>C</kbd> 画圆，<kbd>F</kbd> 画扇形。从施法者拖到目标，在「战术」里查看命中名单。<br>选中角色，点「PC 视角」或按 <kbd>P</kbd>，查看它能看见哪些怪物。用左右方向键切换，按 <kbd>Esc</kbd> 返回。' },
   { t: '5 · 墙体和立体沙盘',
-    b: '按 <kbd>W</kbd> 画墙，阻挡移动和视线。点「3D」打开沙盘，手机上先点「…」。可勾选「反向旋转」切换左右拖动方向。<br>点「测距」或按 <kbd>M</kbd>，拖动或点两处测量直线距离。在「雾峡双渡」的「布景」里可试用<b>石桥分层</b>。' },
+    b: '按 <kbd>W</kbd> 画墙，按 <kbd>B</kbd> 点放方柱或拖出墙块。墙会挡住底座和视线。点「3D」打开沙盘，手机上先点「…」。可勾选「反向旋转」切换左右拖动方向。<br>点「测距」或按 <kbd>M</kbd>，拖动或点两处测量直线距离。在「雾峡双渡」的「布景」里可试用<b>石桥分层</b>。' },
   { t: '6 · 开房和邀请同伴',
-    b: '点「联机」开房，将六位码发给同伴。在「成员」里分配棋子或批准旁观。切换场景时核对角色分配，点「完成布场」再同步。<br>主持页面请保持打开。刷新后在大厅主动回房。连接超时可试「联机自检」。' },
+    b: '点「联机」开房，将六位码发给同伴。在「成员」点「多选分配」勾选角色和召唤物。玩家可点地图下方的名字切换。切换场景时核对角色分配，点「完成布场」再同步。<br>主持页面请保持打开。刷新后在大厅主动回房。连接超时可试「联机自检」。' },
   { t: '7 · 管理和备份战局',
     b: '点「战局」给团命名、复制场景，或点「另开一团」在新标签页开房。点「大厅」可回去选团。<br>进度保存在当前浏览器。换设备前先<b>「导出整团」</b>，在新设备上点「导入存档」。' }
 ];
@@ -3076,10 +3173,11 @@ function setMapBounds(img, force) {
 }
 function boundsRect() { return S.settings.boundsOn ? S.settings.bounds : null; }
 function blockedMove(t, nx, ny) {
+  if (t.x===nx && t.y===ny) return false;
   const layer=floorCrosses(t,nx,ny);
   if(layer.blocked)return true;
   if(!S.walls?.length)return false;
-  return wallAt(nx,ny,1,true,layer.ground)||losBlocked(t.x,t.y,nx,ny,layer.ground);
+  return hitsSolidWall(t.x,t.y,nx,ny,tokenWorldR(t),layer.ground,true);
 }
 function moveTokenTo(t, nx, ny) {
   const cb = clampToBounds(nx, ny, tokenWorldR(t));
@@ -3096,10 +3194,23 @@ function clampToBounds(x, y, rad) {
   };
 }
 function initEntryForToken(id) { return (S.init.list || []).find(e => e.tokenId === id) || null; }
+function piecesFor(pid) {
+  return pid ? S.tokens.filter(t=>t.owner===pid && !t.hidden) : [];
+}
+function ownsPiece(t,pid) {
+  return !!(pid && t && !t.hidden && t.owner===pid);
+}
+function isMine(t) {
+  return S.net.role==='player' && !S.net.audience && ownsPiece(t,S.net.pid);
+}
+function firstPiece(pid,preferred) {
+  const t=getToken(preferred);
+  return ownsPiece(t,pid)?t:piecesFor(pid)[0];
+}
 function canActWithToken(t) {
   if (!t) return false;
   if (S.net.role !== 'player') return !S.previewId;
-  if (!S.net.connected || S.net.syncing || S.net.audience || S.setupWait || !S.net.tokenId || S.net.tokenId!==t.id || t.owner!==S.net.pid) return false;
+  if (!S.net.connected || S.net.syncing || S.setupWait || !isMine(t)) return false;
   if (!S.settings.initLock) return true;
   const e = initEntryForToken(t.id);
   if (!e) return true;
@@ -3341,7 +3452,7 @@ function levelVisible(t,viewerId) {
   const me=getToken(viewerId);
   if(!me || !S.fog.on || t===me)return true;
   if(!heightBlocked(me,t))return true;
-  return !!me.team && S.tokens.some(q=>q.team===me.team && !q.hidden && q.sight!==false && !heightBlocked(q,t));
+  return sightSources(me).some(q=>!heightBlocked(q,t));
 }
 function shownOnLayer(t) {
   if(!bridgeActive())return true;
@@ -3422,9 +3533,14 @@ function sightRadius() {
 }
 function sightSources(me) {
   if(!me || me.hidden)return [];
-  const others=me.team?S.tokens.filter(t=>t!==me && !t.hidden && t.sight!==false && t.team===me.team):[];
-  // The player's own sight never depends on the team-sharing checkbox.
-  return [me,...others];
+  // 玩家在所有获分配的棋子间共享视野；队友仍须主动提供视野。
+  // 切换当前操作对象不会改变主持人发送的可见集合。
+  const own=me.owner?[me,...piecesFor(me.owner).filter(t=>t!==me)]:[me];
+  const teams=new Set(own.map(t=>t.team).filter(Boolean));
+  if (!teams.size) return own;
+  const allies=S.tokens.filter(t=>!t.hidden && t.sight!==false && teams.has(t.team)
+    && t!==me && !ownsPiece(t,me.owner));
+  return [...own,...allies];
 }
 function makeSight(me) {
   const sources=sightSources(me), radius=sightRadius(), levels=bridgeActive();
@@ -3457,6 +3573,7 @@ function makeSight(me) {
     if(!t || t.hidden)return {visible:false,reason:'手动隐藏'};
     if(!sources.length)return {visible:false,reason:'未绑定棋子'};
     if(t===me)return {visible:true,reason:'自己'};
+    if(ownsPiece(t,me.owner))return {visible:true,reason:'同一玩家控制'};
     if(!S.fog.on)return {visible:true,reason:'迷雾未开启'};
     let sameLevel=false,wall=false,deck=false;
     for(const source of sources){
@@ -3467,7 +3584,7 @@ function makeSight(me) {
       if(S.fog.auto===false || !inRange)continue;
       if(blocked(source,t)){wall=true;continue;}
       if(source===me)return {visible:true,reason:'直接可见'};
-      return {visible:true,reason:'队友共享',via:source};
+      return {visible:true,reason:ownsPiece(source,me.owner)?'同控棋子共享':'队友共享',via:source};
     }
     if(!sameLevel)return {visible:false,reason:'桥面遮挡'};
     if((S.fog.revealed||[]).some(p=>p.r>0 && Math.hypot(t.x-p.x,t.y-p.y)<=p.r))
@@ -3503,6 +3620,85 @@ function playerTurns() {
   if(S.net.role!=='player' || S.net.audience || !S.fog.on)return S.init.list;
   const sight=currentSight();
   return S.init.list.filter(e=>!e.tokenId || sight.sees(getToken(e.tokenId)));
+}
+
+/* 线墙与墙块共用同一矩形，碰撞、视线和两种渲染都用地图坐标。
+ * 墙块保留水平中心线和米制墙厚，便于旧版读取。重新标定时以原图高度为准。 */
+function isBlock(w) {
+  return !!w && Number.isFinite(w.blockH) && w.blockH > 0 && w.y1 === w.y2 && w.x2 > w.x1;
+}
+function wallDepth(w) {
+  return isBlock(w) ? w.blockH : Math.max(1, (Number(w.t) || .3) * S.grid.ppm);
+}
+function blockShape(x1, y1, x2, y2) {
+  const h = Math.abs(y2-y1), y = (y1+y2)/2;
+  return {x1:Math.min(x1,x2), x2:Math.max(x1,x2), y1:y, y2:y,
+    blockH:h, t:h/S.grid.ppm, door:false};
+}
+function blockCorners(w) {
+  const top=w.y1-w.blockH/2, bottom=w.y1+w.blockH/2;
+  return [[w.x1,top],[w.x2,top],[w.x2,bottom],[w.x1,bottom]];
+}
+function blockLabel(w) {
+  const cells = n => +((n/cellWorld()).toFixed(2));
+  return cells(w.x2-w.x1)+' × '+cells(w.blockH)+' 格';
+}
+function gridCorner(x,y) {
+  const g=cellWorld(), ox=S.grid.ox||0, oy=S.grid.oy||0;
+  return {x:ox+Math.round((x-ox)/g)*g, y:oy+Math.round((y-oy)/g)*g};
+}
+function blockDraftAt(d,x,y,alt) {
+  const g=cellWorld(), snap=S.grid.snap && !alt;
+  const clicked=Math.hypot(x-d.x,y-d.y)*S.view.scale<4;
+  const a=snap?snapPoint(d.x,d.y):d;
+  if (snap || clicked) {
+    const b=clicked?a:snapPoint(x,y);
+    return blockShape(Math.min(a.x,b.x)-g/2,Math.min(a.y,b.y)-g/2,
+                      Math.max(a.x,b.x)+g/2,Math.max(a.y,b.y)+g/2);
+  }
+  // 自由绘制时只拖一个方向也能得到一格宽的长条。
+  const end=(start,v)=>Math.abs(v-start)>=4?v:start+(v<start?-g:g);
+  return blockShape(a.x,a.y,end(a.x,x),end(a.y,y));
+}
+
+// 沿整条位移扫过一个圆盘。把路径变换到墙的局部坐标系，
+// 最近点只能是路径端点、墙角在路径上的投影，或两者相交。
+function sweepsWall(w, x, y, nx, ny, radius, escape) {
+  const h=wallDepth(w)/2, pad=radius+h;
+  if (Math.max(x,nx)<Math.min(w.x1,w.x2)-pad || Math.min(x,nx)>Math.max(w.x1,w.x2)+pad ||
+      Math.max(y,ny)<Math.min(w.y1,w.y2)-pad || Math.min(y,ny)>Math.max(w.y1,w.y2)+pad) return false;
+  const wx=w.x2-w.x1, wy=w.y2-w.y1, length=Math.hypot(wx,wy);
+  if (!length) return false;
+  const c=wx/length, s=wy/length, l=length/2;
+  const ax=(x-w.x1)*c+(y-w.y1)*s-l, ay=(y-w.y1)*c-(x-w.x1)*s;
+  const dx=(nx-x)*c+(ny-y)*s, dy=(ny-y)*c-(nx-x)*s;
+  const bx=ax+dx, by=ay+dy;
+  const eps=1e-7, r=radius-eps;
+  const qx=ax-clamp(ax,-l,l), qy=ay-clamp(ay,-h,h);
+  if (qx*qx+qy*qy < r*r) {
+    if (!escape) return true;
+    // 旧存档或后画的墙可能压住棋子。只准沿原侧退出，不能借此穿墙。
+    if (qx || qy) return qx*dx+qy*dy < -eps;
+    const ex=l-Math.abs(ax), ey=h-Math.abs(ay);
+    const outward=(a,d)=>Math.abs(a)<eps?Math.abs(d):Math.sign(a)*d;
+    return !((ex<=ey+eps && outward(ax,dx)>eps) || (ey<=ex+eps && outward(ay,dy)>eps));
+  }
+  if (!dx && !dy) return false;
+  const rx=Math.max(0,Math.abs(bx)-l), ry=Math.max(0,Math.abs(by)-h);
+  if (rx*rx+ry*ry < r*r) return true;
+  // 分离轴检测覆盖两端均在墙外的高速穿越；圆角处仅相切可通过。
+  if (Math.abs(ax+bx)<=2*l+Math.abs(dx) && Math.abs(ay+by)<=2*h+Math.abs(dy) &&
+      Math.abs(ax*dy-ay*dx)<=l*Math.abs(dy)+h*Math.abs(dx)) return true;
+  for (const u of [-l,l]) for (const v of [-h,h]) {
+    if (distToSeg(u,v,ax,ay,bx,by)<r) return true;
+  }
+  return false;
+}
+function hitsSolidWall(x,y,nx,ny,r,ground,escape=false) {
+  return S.walls.some(w=>!w.door && !(ground && bridgeRail(w)) && sweepsWall(w,x,y,nx,ny,r,escape));
+}
+function wallOccupies(x,y,r,ground) {
+  return hitsSolidWall(x,y,x,y,r,ground);
 }
 
 /* ---------------- 绘制 ---------------- */
@@ -3550,6 +3746,10 @@ function render() {
   if (!S.previewId)for (const a of S.localAreas) drawArea(a, { draft: true, selected: isSel('local', a.id) });
   if (!masked || sight) pieces();
   drawBounds();
+  if (!S.previewId && S.tool==='block' && !S.draft && !S.drag && S.mouse.inside && !S.mouse.touch) {
+    const {wx:x,wy:y}=S.mouse;
+    drawBlockDraft(blockDraftAt({x,y},x,y,S.mouse.alt),false);
+  }
   if (S.draft && !S.previewId) {
     const d = draftArea();
     if (d) drawArea(d, { draft: true });
@@ -3904,7 +4104,7 @@ function applyTokenBookToSelected(id) {
   if (it.team) t.team = it.team;
   S._editorKey = '';
   renderPanel(); draw(); autosave(); pushHistory();
-  if (S.net.role === 'player' && t.id === S.net.tokenId) netSend('profile', { name: t.name, imgSrc: t.imgSrc });
+  if (isMine(t)) netSend('profile', { id:t.id, name:t.name, imgSrc:t.imgSrc });
   toast('已套用存档「' + it.name + '」到当前棋子');
 }
 function deleteTokenBook(id) {
@@ -3948,7 +4148,11 @@ function wallAt(wx, wy, padPx, skipDoor, ground=false) {
   for (let i = S.walls.length - 1; i >= 0; i--) {
     const w = S.walls[i];
     if ((skipDoor && w.door) || (ground && bridgeRail(w))) continue;
-    const half = (Number(w.t) || .3) * S.grid.ppm / 2;
+    const half = wallDepth(w) / 2;
+    if (isBlock(w)) {
+      if (wx>=w.x1-pad && wx<=w.x2+pad && Math.abs(wy-w.y1)<=half+pad) return w;
+      continue;
+    }
     if (distToSeg(wx, wy, w.x1, w.y1, w.x2, w.y2) <= half + pad) return w;
   }
   return null;
@@ -3974,6 +4178,7 @@ function addWall(x1, y1, x2, y2, opts) {
   opts = opts || {};
   if (Math.hypot(x2 - x1, y2 - y1) < 4) return null;
   const wl = { id: uid(), x1, y1, x2, y2, t: clamp(Number(opts.t) || S.wallT || .3, .05, 20), door: !!opts.door };
+  if (isBlock(opts)) Object.assign(wl,{blockH:opts.blockH,t:opts.blockH/S.grid.ppm,door:false});
   S.walls.push(wl);
   S.selected = { type: 'wall', id: wl.id };
   S._editorKey = '';
@@ -4159,6 +4364,50 @@ function drawBounds() {
   ctx.restore();
 }
 
+function drawBlock(w,sel,k) {
+  const h=w.blockH, width=w.x2-w.x1, x=w.x1, y=w.y1-h/2;
+  const line=Math.min(width*.09,h*.09,1.6/k);
+  ctx.save();
+  ctx.globalAlpha=1;
+  ctx.fillStyle=sel?'#766340':'#485663';
+  ctx.fillRect(x,y,width,h);
+  ctx.lineWidth=2*line;
+  ctx.strokeStyle=sel?'#ffcb71':'#18222c';
+  ctx.strokeRect(x,y,width,h);
+  if (Math.min(width,h)*k>10) {
+    const g=Math.min(.15*width,.15*h,6/k);
+    ctx.fillStyle=sel?'#c29d5e':'#81909c';
+    ctx.fillRect(x+g,y+g,width-2*g,h-2*g);
+    ctx.beginPath(); ctx.moveTo(x,y+h); ctx.lineTo(x,y); ctx.lineTo(x+width,y);
+    ctx.lineTo(x+width-g,y+g);ctx.lineTo(x+g,y+g);ctx.lineTo(x+g,y+h-g);ctx.closePath();
+    ctx.fillStyle=sel?'#ffe0a3':'#b6c3ca';ctx.fill();
+    ctx.strokeStyle='rgba(14,27,35,.55)';ctx.lineWidth=line;ctx.strokeRect(x+g,y+g,width-2*g,h-2*g);
+  }
+  if (sel && S.tool==='select') {
+    ctx.fillStyle='#ffda93';ctx.strokeStyle='#312711';ctx.lineWidth=1.4/k;
+    for (const [cx,cy] of blockCorners(w)) {
+      ctx.beginPath();ctx.arc(cx,cy,Math.min(4.8/k,width*.22,h*.22),0,TAU);ctx.fill();ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+function drawBlockDraft(w,active) {
+  const k=S.view.scale;
+  ctx.save();
+  ctx.translate(S.view.tx,S.view.ty); ctx.rotate(viewRot()); ctx.scale(k,k);
+  const top=w.y1-w.blockH/2, width=w.x2-w.x1;
+  ctx.fillStyle=active?'rgba(88,213,191,.45)':'rgba(88,213,191,.22)';
+  ctx.fillRect(w.x1,top,width,w.blockH);
+  ctx.lineWidth=2/k; ctx.strokeStyle='#9fffe8';ctx.setLineDash([6/k,4/k]);
+  ctx.strokeRect(w.x1,top,width,w.blockH);
+  ctx.restore();
+  if (!active) return;
+  const p=w2s((w.x1+w.x2)/2,w.y1);
+  ctx.save();ctx.font='600 13px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const text=blockLabel(w), tw=ctx.measureText(text).width+20;
+  ctx.fillStyle='#0e2028ef';ctx.fillRect(p.x-tw/2,p.y-13,tw,26);
+  ctx.fillStyle='#baffec';ctx.fillText(text,p.x,p.y);ctx.restore();
+}
 function drawWalls() {
   if (!S.walls.length) return;
   const k = S.view.scale;
@@ -4166,8 +4415,9 @@ function drawWalls() {
   ctx.translate(S.view.tx, S.view.ty); ctx.rotate(viewRot()); ctx.scale(k, k);
   ctx.lineCap = 'butt';
   for (const w of S.walls) {
-    const tw = Math.max(1.2, (Number(w.t) || .3) * S.grid.ppm);
+    const tw = wallDepth(w);
     const sel = !S.previewId && isSel('wall', w.id);
+    if (isBlock(w)) {drawBlock(w,sel,k); continue;}
     ctx.beginPath(); ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x2, w.y2);
     ctx.globalAlpha = w.door ? .28 : 1;
     ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = tw + 5 / k; ctx.stroke();
@@ -4226,7 +4476,7 @@ function drawWalls() {
   }
   // 选中墙体的端点手柄
   const sw = (S.selected && S.selected.type === 'wall') ? getWall(S.selected.id) : null;
-  if (sw) {
+  if (sw && !isBlock(sw) && !S.previewId) {
     ctx.fillStyle = 'rgba(255,210,120,.95)';
     ctx.strokeStyle = 'rgba(20,24,30,.8)';
     ctx.lineWidth = 1.5 / k;
@@ -4239,6 +4489,7 @@ function drawWalls() {
 function drawWallDraft() {
   const d = S.draft;
   if (!d) return;
+  if (d.block) return drawBlockDraft(d.block,true);
   const k = S.view.scale, tw = Math.max(1.5, (S.wallT || .3) * S.grid.ppm);
   ctx.save();
   ctx.translate(S.view.tx, S.view.ty); ctx.rotate(viewRot()); ctx.scale(k, k);
@@ -4496,7 +4747,7 @@ function raySegT(px, py, dx, dy, x3, y3, x4, y4) {
   return Infinity;
 }
 function wallSegs(w) {
-  const t = Math.max(1, (Number(w.t) || .3) * S.grid.ppm);
+  const t = wallDepth(w);
   const L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1) || 1;
   const nx = -(w.y2 - w.y1) / L * t / 2, ny = (w.x2 - w.x1) / L * t / 2;
   const a = [w.x1 + nx, w.y1 + ny], b = [w.x1 - nx, w.y1 - ny];
@@ -4510,7 +4761,7 @@ function wallSig() {
   let h = S.walls.length + '|' + S.grid.ppm;
   for (let i = 0; i < S.walls.length; i++) {
     const w = S.walls[i];
-    h += ';'+[w.x1,w.y1,w.x2,w.y2,w.door?1:0,w.t||.3,bridgeRail(w)?1:0].join(',');
+    h += ';'+[w.x1,w.y1,w.x2,w.y2,w.door?1:0,wallDepth(w),bridgeRail(w)?1:0].join(',');
   }
   return h;
 }
@@ -4523,7 +4774,7 @@ function visionPolygon(cx, cy, R, world = false, ground=false) {
     const activeSegs = [];
     for (const w of S.walls) {
       if (w.door || (ground && bridgeRail(w))) continue;
-      const pad = Math.max(1, (Number(w.t) || .3) * S.grid.ppm) / 2 + R + 4;
+      const pad = wallDepth(w) / 2 + R + 4;
       if (Math.min(w.x1, w.x2) - pad > cx || Math.max(w.x1, w.x2) + pad < cx) continue;
       if (Math.min(w.y1, w.y2) - pad > cy || Math.max(w.y1, w.y2) + pad < cy) continue;
       for (const s of wallSegs(w)) activeSegs.push(s);
@@ -4661,6 +4912,15 @@ function drawTokenDrag() {
   if (!S.drag || S.drag.kind !== 'token') return;
   const t = getToken(S.drag.id);
   if (!t) return;
+  const hit=S.drag.obstruction, piece=hit && getToken(hit.id);
+  if(piece){
+    const dest=w2s(hit.x,hit.y), from=w2s(piece.x,piece.y);
+    const r=Math.max(7,tokenWorldR(piece)*S.view.scale);
+    ctx.save();ctx.lineWidth=2;ctx.strokeStyle='#ff8e79';ctx.fillStyle='#e0554128';
+    ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(dest.x,dest.y);ctx.stroke();
+    ctx.beginPath();ctx.arc(dest.x,dest.y,r,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+    tag((piece.size||1)+' 格底座 · 路径被挡',dest.x,Math.max(16,dest.y-r-17),'#ffb19e');
+  }
   const p1 = w2s(S.drag.ox, S.drag.oy), p2 = w2s(t.x, t.y);
   const d = Math.hypot(t.x - S.drag.ox, t.y - S.drag.oy) / S.grid.ppm;
   ctx.save();
@@ -4773,9 +5033,9 @@ function distToSeg(px, py, x1, y1, x2, y2) {
 }
 function tokenAt(wx, wy, padPx) {
   const pad = (padPx || 0) / S.view.scale;
-  if (bridgeActive() && S.net.role==='player') {
+  if (S.net.role==='player' && !S.net.audience) {
     const own=getToken(S.net.tokenId);
-    if(own && Math.hypot(wx-own.x,wy-own.y)<=tokenWorldR(own)+pad)return own;
+    if(isMine(own) && Math.hypot(wx-own.x,wy-own.y)<=tokenWorldR(own)+pad)return own;
   }
   for (let i = S.tokens.length - 1; i >= 0; i--) {
     const t = S.tokens[i];
@@ -4827,6 +5087,15 @@ function snapPoint(x, y) {
     y: (Math.floor((y - oy) / g) + .5) * g + oy,
   };
 }
+// 2×2、4×4 等底座的中心在格线交点，才可以正好对齐同宽的通道。
+// 方向键保留旧档中未沿移动方向的偏移，避免按右键时顺带上下跳格。
+function snapPiece(t,x,y,step=false) {
+  const size=Number(t?.size);
+  if (!(size>=2 && size%2===0)) return snapPoint(x,y);
+  if(!step)return gridCorner(x,y);
+  const g=cellWorld();
+  return {x:t.x+Math.round((x-t.x)/g)*g,y:t.y+Math.round((y-t.y)/g)*g};
+}
 /* 捕捉开关打开时：优先棋子中心，其次格子中心 */
 function snapTo(x, y, padPx, skipId) {
   if (!S.grid.snap) return { x, y, snap: null };
@@ -4850,6 +5119,12 @@ function translateShapeDrag(d, w, alt) {
   const dx = w.x-d.wx, dy = w.y-d.wy;
   if (!d.started && Math.hypot(dx,dy)*S.view.scale < 2) return;
   d.started = true;
+  if (d.kind==='wall' && isBlock(b)) {
+    const top=b.y1-b.blockH/2;
+    const p=alt || !S.grid.snap ? {x:b.x1+dx,y:top+dy} : gridCorner(b.x1+dx,top+dy);
+    Object.assign(shape,blockShape(p.x,p.y,p.x+b.x2-b.x1,p.y+b.blockH));
+    return;
+  }
   const x = d.ax+dx, y = d.ay+dy;
   const target = alt || !S.grid.snap ? {x,y} : d.kind === 'wall' ? snapPoint(x,y) : snapTo(x,y,16,null);
   const mx = target.x-d.ax, my = target.y-d.ay;
@@ -4861,6 +5136,14 @@ function translateShapeDrag(d, w, alt) {
 function updateWallEnd(d, w, alt) {
   const wl = getWall(d.id);
   if (!wl) return;
+  if (isBlock(d.base)) {
+    const [fx,fy]=blockCorners(d.base)[(d.end+2)%4];
+    const p=alt || !S.grid.snap ? w : gridCorner(w.x,w.y);
+    if (Math.abs(p.x-fx)<4 || Math.abs(p.y-fy)<4) return;
+    Object.assign(wl,blockShape(fx,fy,p.x,p.y));
+    d.moved = true;
+    return;
+  }
   let p = (alt || !S.grid.snap) ? { x: w.x, y: w.y } : snapPoint(w.x, w.y);
   p = clampToBounds(p.x, p.y, 2);
   const ex = d.end === 1 ? wl.x2 : wl.x1;
@@ -4893,10 +5176,10 @@ function duplicateToken(t) {
   let place=null;
   for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
     const x=t.x+dx*stride,y=t.y+dy*stride;
-    const pos=S.grid.snap?snapPoint(x,y):{x,y};
+    const pos=S.grid.snap?snapPiece(t,x,y):{x,y};
     const pt=clampToBounds(pos.x,pos.y,radius);
     const under=bridgeActive() && onFootprint(pt.x,pt.y) && S.levelFocus==='ground';
-    if(wallAt(pt.x,pt.y,0,true,under))continue;
+    if(wallOccupies(pt.x,pt.y,radius,under))continue;
     if(S.tokens.some(q=>Math.hypot(q.x-pt.x,q.y-pt.y)<radius+(q.size||1)*cw*.46))continue;
     place=pt;break;
   }
@@ -4911,10 +5194,10 @@ function duplicateToken(t) {
 
 function addToken(wx, wy, opts) {
   opts = opts || {};
-  let p = (S.grid.snap && !opts.noSnap) ? snapPoint(wx, wy) : { x: wx, y: wy };
+  let p = (S.grid.snap && !opts.noSnap) ? snapPiece(opts,wx,wy) : { x: wx, y: wy };
   p = clampToBounds(p.x, p.y, Math.max(3, (opts.size || 1) * cellWorld() * .46));
   const under=bridgeActive() && onFootprint(p.x,p.y) && S.levelFocus==='ground';
-  if (wallAt(p.x, p.y, 0, true,under)) { toast('这里被墙占了，换个位置'); return null; }
+  if (wallOccupies(p.x,p.y,tokenWorldR(opts),under)) { toast('棋子会和墙重叠，请换个位置'); return null; }
   const t = {
     id: uid(), x: p.x, y: p.y,
     name: opts.name || ('棋子 ' + (S.tokens.length + 1)),
@@ -4975,6 +5258,10 @@ function addArea(a) {
 }
 
 function select(sel) {
+  if (S.net.role==='player' && sel?.type==='token') {
+    if (!isMine(getToken(sel.id))) return;
+    if (sel.id!==S.net.tokenId) applyAssignment(sel.id,true);
+  }
   if (!(sel && sel.type === 'token' && (S.group || []).includes(sel.id))) S.group = [];
   S.selected = sel;
   if(sel?.type==='token' && S.net.role!=='player') {
@@ -5201,6 +5488,11 @@ function commitDraft() {
     return;
   }
   if (d.kind === 'wall') {
+    if (d.block) {
+      const b=d.block;
+      addWall(b.x1,b.y1,b.x2,b.y2,b);
+      return;
+    }
     if (Math.hypot(d.x2 - d.x, d.y2 - d.y) > 4) addWall(d.x, d.y, d.x2, d.y2);
     return;
   }
@@ -5452,7 +5744,8 @@ function renderScene() {
   }
   const dr = $('#wallDoorRow'), dc = $('#wallDoor');
   const selW = (S.selected && S.selected.type === 'wall') ? getWall(S.selected.id) : null;
-  if (dr) dr.hidden = !selW;
+  if (wt) wt.parentElement.hidden = isBlock(selW) && S.tool!=='wall';
+  if (dr) dr.hidden = !selW || isBlock(selW);
   if (dc) dc.checked = !!(selW && selW.door);
   const bi = $('#boundsInfo');
   if (bi) {
@@ -5473,7 +5766,8 @@ function renderScene() {
     row.textContent = '选中：' + propLabel(selP) + ' · 拖上方圆点可旋转 · Delete 删除';
   } else if (S.selected && S.selected.type === 'wall') {
     const ww = getWall(S.selected.id);
-    row.textContent = '选中：' + (ww && ww.door ? '门' : '墙体') + (ww ? ' · 墙厚 ' + (Number(ww.t) || .3) + ' 米' : '') + ' · 拖两端可改长度 · Delete 删除';
+    row.textContent = isBlock(ww) ? '墙块 · '+blockLabel(ww)+' · 选择后拖四角调整大小 · Delete 删除' :
+      '选中：' + (ww && ww.door ? '门' : '墙体') + (ww ? ' · 墙厚 ' + (Number(ww.t) || .3) + ' 米' : '') + ' · 拖两端可改长度 · Delete 删除';
   } else {
     row.textContent = '';
   }
@@ -5690,7 +5984,7 @@ function buildPlayerEditor(box, t) {
     '<div class="hint-row">范围工具画出的线/圆/扇形只在本机显示，用于量距离，不会同步给其他人。</div>';
 
   $('#tkName').addEventListener('input', e => { t.name = e.target.value; renderTokens(); draw(); autosave(); });
-  $('#tkName').addEventListener('change', () => { netSend('profile', { name: t.name }); pushHistory(); });
+  $('#tkName').addEventListener('change', () => { if(isMine(t)) netSend('profile', { id:t.id,name:t.name }); pushHistory(); });
   $('#tkAva').addEventListener('click', () => { avatarTarget = t.id; $('#avatarFile').click(); });
   const cropBtn = $('#tkAvaCrop'); if (cropBtn) cropBtn.addEventListener('click', () => editTokenAvatarPos(t));
   $('#btnLocalClear').addEventListener('click', () => { S.localAreas = []; S.lastLocal = null; draw(); toast('本机测量已清空'); });
@@ -5722,7 +6016,7 @@ function buildPlayerEditor(box, t) {
     const wx = dx * cs + dy * sn, wy = -dx * sn + dy * cs;
     let nx = t.x + wx * step * k * S.grid.ppm;
     let ny = t.y + wy * step * k * S.grid.ppm;
-    if (S.grid.snap) { const sp = snapPoint(nx, ny); nx = sp.x; ny = sp.y; }
+    if (S.grid.snap) { const sp = snapPiece(t,nx,ny,true); nx = sp.x; ny = sp.y; }
     if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t, true); return; }
     logMove(t, ox, oy);
     netSend('move', { id: t.id, x: t.x, y: t.y });
@@ -5744,6 +6038,7 @@ function buildEditor() {
   const t = getToken(sel.id);
   if (!t) { box.innerHTML = ''; return; }
   if (S.net.role === 'player') {
+    if (!isMine(t)) {box.replaceChildren();return;}
     buildPlayerEditor(box, t);
     if (!canActWithToken(t)) {
       box.insertAdjacentHTML('afterbegin','<div class="hint-row">'+(S.net.syncing||!S.net.connected?'正在同步，完成后可操作。':'还没轮到你行动，轮到你后自动解锁。')+'</div>');
@@ -5809,6 +6104,11 @@ function buildEditor() {
     let v = parseFloat(e.target.value);
     if (!isFinite(v)) v = 1;
     v = Math.max(.1, Math.min(100, v));
+    if (v>t.size && wallOccupies(t.x,t.y,tokenWorldR({size:v}),!!t.under)) {
+      e.target.value=t.size;
+      toast('放大会和墙重叠，请先把棋子移到空地');
+      return;
+    }
     e.target.value = v;
     t.size = v; draw(); autosave(); pushHistory();
   });
@@ -5850,7 +6150,7 @@ function buildEditor() {
     let nx = t.x + wx * step * k * S.grid.ppm;
     let ny = t.y + wy * step * k * S.grid.ppm;
     if (S.grid.snap) {
-      const sp = snapPoint(nx, ny);
+      const sp = snapPiece(t,nx,ny,true);
       nx = sp.x; ny = sp.y;
     }
     if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t, true); return; }
@@ -5988,6 +6288,9 @@ function fitContent() {
 function setTool(t) {
   if (S.net.role === 'player' && !['select','measure','circle','cone'].includes(t)) t = 'select';
   S.tool = t;
+  if (t==='wall' && S.selected?.type==='wall' && isBlock(getWall(S.selected.id))) {
+    S.selected=null;renderScene();
+  }
   S.draft = null;
   $$('.tools button').forEach(b=>{
     const on=b.dataset.tool===t;
@@ -6277,7 +6580,7 @@ async function assignAvatar(t, file) {
     t.imgRaw = raw;
     t.avaCrop = crop;
     t.imgSrc = renderAvatarCrop(im, crop);
-    if (S.net.role === 'player' && t.id === S.net.tokenId) netSend('profile', { imgSrc: t.imgSrc });
+    if (isMine(t)) netSend('profile', { id:t.id, name:t.name, imgSrc:t.imgSrc });
     S._editorKey = '';
     renderPanel();
     draw();
@@ -6470,6 +6773,7 @@ function validScene(d) {
       if(!a || !a.id || typeof a!=='object' || typeof a.id!=='string' || a.id.length>160)return false;
       const coords=key==='walls'||(key==='areas'&&a.type==='line')?[a.x1,a.y1,a.x2,a.y2]:[a.x,a.y];
       if (!coords.every(n))return false;
+      if (key==='walls' && a.blockH!=null && (!n(a.blockH) || !isBlock(a) || a.door)) return false;
       if (key==='areas' && a.type!=='line' && !(n(a.r) && a.r>=0))return false;
     }
   }
@@ -7398,14 +7702,14 @@ function refreshTurnCard() {
   }
   const hp=Number(actor?.hp)||0, max=Number(actor?.hpMax)||0;
   $('#turnVitals').textContent=obscured?'请等待主持人推进':max>0?'HP  '+hp+' / '+max:
-    action?(player && actor?.id===S.net.tokenId?'轮到你了':'当前行动'):(player?'主持人还未设置回合':'可选中棋子加入，或一次加入全员');
+    action?(player && isMine(actor)?'轮到你了':'当前行动'):(player?'主持人还未设置回合':'可选中棋子加入，或一次加入全员');
   $('#turnHP').hidden=!max;
   $('#turnHP i').style.width=clamp(hp/Math.max(1,max)*100,0,100)+'%';
   $('#turnNext').textContent=obscured?'':following?'下一位 · '+(following.name||'角色'):(player && action?'等待主持人推进':player && S.fog.on && !S.net.audience?'仅显示当前可见角色':S.tokens.length+' 枚棋子');
   const mobile=$('#mobileTurn');
   mobile.hidden=!player || S.net.audience || !S.net.tokenId || S.setupWait || !!S.net.syncing;
   if(!mobile.hidden) {
-    const myTurn=actor && actor.id===S.net.tokenId;
+    const myTurn=isMine(actor);
     $('b',mobile).textContent=obscured?'视野外行动':myTurn?'轮到你了':action?(title+' 行动'):'尚未开始先攻';
     $('span',mobile).textContent=following?'下一位 · '+(following.name||'角色'):action||obscured?'等待主持人推进':'点名字定位 · 双指缩放';
     mobile.classList.toggle('mine',!!myTurn);
@@ -7724,7 +8028,7 @@ function bindCampaignUI() {
   $('#turnActor').onclick=()=>{
     const act=playerTurns().find(x=>x.id===S.init.activeId),t=act && getToken(act.tokenId);
     if(!t)return;
-    if(S.net.role!=='player'||t.id===S.net.tokenId)select({type:'token',id:t.id});
+    if(S.net.role!=='player'||isMine(t))select({type:'token',id:t.id});
     centerOnToken(t);
   };
   bindPreview();bindConditions();bindDesk();
@@ -8086,9 +8390,13 @@ function partyBeforeChange() {
   const seats=[];
   for(const [pid,p] of NET.players){
     if(p.audience || p.pending)continue;
-    const t=S.tokens.find(q=>q.owner===pid && !q.hidden);
-    const cast=t?{key:castKey(t),name:t.name||'未命名'}:p.lastCast;
-    seats.push({pid,name:p.name,cast,was:t?.id,online:linkAlive(pid,p)});
+    const current=piecesFor(pid).sort((a,b)=>Number(b.id===p.tokenId)-Number(a.id===p.tokenId));
+    const entries=current.map(t=>({cast:{key:castKey(t),name:t.name||'未命名'},was:t.id}));
+    for(const cast of p.lastCasts||[]) {
+      if(!entries.some(e=>e.cast.key===cast.key))entries.push({cast});
+    }
+    if(!entries.length)entries.push({cast:null});
+    for(const item of entries)seats.push({pid,name:p.name,...item,online:linkAlive(pid,p)});
   }
   return seats;
 }
@@ -8159,7 +8467,7 @@ async function planHandoff(id,restore,duplicate,name){
       sel.closest('label').classList.toggle('missing',!sel.value);
     }
     const invalid=taken.size!==seq.length;
-    count.textContent=invalid?'同一枚棋子不能重复分配':seq.length+' 位已匹配 · '+(select.length-seq.length)+' 位待分配';
+    count.textContent=invalid?'同一枚棋子不能重复分配':seq.length+' 枚已匹配 · '+(select.length-seq.length)+' 枚待分配';
     ok.textContent=seq.length?'确认分配并布场':'进入布场';ok.disabled=invalid;
     reset.disabled=!seq.length;note.hidden=!different;
   };
@@ -8174,21 +8482,25 @@ async function planHandoff(id,restore,duplicate,name){
 function applyHandoff(seats) {
   if(S.net.role!=='gm')return;
   const taken=new Set();
+  for(const p of NET.players.values()){p.lastCasts=[];p.tokenId='';}
   for(const seat of seats){
     const p=NET.players.get(seat.pid);
     if(!p || p.pending || p.audience)continue;
-    p.lastCast=seat.cast;
     const t=getToken(seat.tokenId);
-    if(!canTravel(t) || taken.has(t.id))continue;
+    if(!canTravel(t) || taken.has(t.id)){
+      if(seat.cast)p.lastCasts.push(seat.cast);
+      continue;
+    }
     // An explicit re-link can associate differently drawn versions of the
     // same PC. Never create an ambiguous key in a scene.
     if(seat.remember && seat.cast && !S.tokens.some(q=>q!==t && castKey(q)===seat.cast.key))t.castKey=seat.cast.key;
-    t.owner=seat.pid;t.gmRole='pc';p.lastCast={key:castKey(t),name:t.name};
+    t.owner=seat.pid;t.gmRole='pc';
+    if(!p.tokenId)p.tokenId=t.id;
     taken.add(t.id);
   }
   reconcileBindings();renderNetPlayers();renderPlayersPanel();
   renderPanel();draw();
-  if(seats.length)toast('已沿用 '+taken.size+' 位玩家的分配'+(seats.length>taken.size?' · '+(seats.length-taken.size)+' 位待分配':''),3400);
+  if(seats.length)toast('已沿用 '+taken.size+' 枚棋子的分配'+(seats.length>taken.size?' · '+(seats.length-taken.size)+' 枚待分配':''),3400);
 }
 
 function closeHelp(){
@@ -8286,14 +8598,17 @@ function onDown(e) {
     draw();
     return;
   }
-  if (e.pointerType === 'touch') startLongPress(e, p);
+  if (e.pointerType === 'touch' && S.tool!=='block') startLongPress(e, p);
 
   if (S.tool === 'select') {
     const t = tokenAt(w.x, w.y, e.pointerType === 'touch' ? 12 : 0);
     if (t) {
-      if (S.net.role === 'player' && t.id !== S.net.tokenId) { toast('只能移动自己的棋子'); return; }
+      if (S.net.role==='player') {
+        if (!isMine(t)) {toast('只能移动主持人分给你的棋子');return;}
+        if (t.id!==S.net.tokenId) select({type:'token',id:t.id});
+      }
       if (!canActWithToken(t)) { toast('还没轮到你行动'); return; }
-      if (e.shiftKey) {
+      if (e.shiftKey && S.net.role!=='player') {
         let g = (S.group || []).slice();
         if (g.includes(t.id)) g = g.filter(x => x !== t.id); else g.push(t.id);
         S.group = g;
@@ -8342,10 +8657,11 @@ function onDown(e) {
     // 已选中的墙：先判断是否抓住了端点
     const selWall = (S.selected && S.selected.type === 'wall') ? getWall(S.selected.id) : null;
     if (selWall) {
-      const hit = 10 / S.view.scale;
-      for (const end of [1, 2]) {
-        const ex = end === 1 ? selWall.x1 : selWall.x2;
-        const ey = end === 1 ? selWall.y1 : selWall.y2;
+      const block=isBlock(selWall);
+      const hit = block ? Math.min((e.pointerType==='touch'?15:10)/S.view.scale,
+        .38*Math.min(selWall.x2-selWall.x1,selWall.blockH)) : 10 / S.view.scale;
+      for (const end of block?[0,1,2,3]:[1,2]) {
+        const [ex,ey]=block?blockCorners(selWall)[end]:end===1?[selWall.x1,selWall.y1]:[selWall.x2,selWall.y2];
         if (Math.hypot(w.x - ex, w.y - ey) <= hit) {
           S.drag = { kind: 'wallEnd', id: selWall.id, end: end, base: Object.assign({}, selWall) };
           if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
@@ -8423,9 +8739,10 @@ function onDown(e) {
     return;
   }
 
-  if (S.tool === 'wall') {
-    const sp = S.grid.snap ? snapPoint(w.x, w.y) : { x: w.x, y: w.y };
+  if (S.tool === 'wall' || S.tool === 'block') {
+    const sp = S.grid.snap && S.tool==='wall' ? snapPoint(w.x, w.y) : { x: w.x, y: w.y };
     S.draft = { kind: 'wall', x: sp.x, y: sp.y, x2: sp.x, y2: sp.y };
+    if (S.tool==='block') S.draft.block=blockDraftAt(S.draft,w.x,w.y,e.altKey);
     if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
     draw();
     return;
@@ -8461,28 +8778,26 @@ function updateAt(w, alt) {
     if (t) {
       let nx = w.x + S.drag.offX, ny = w.y + S.drag.offY;
       if (S.grid.snap && !alt) {
-        const sp = snapPoint(nx, ny);
+        const sp = snapPiece(t,nx,ny);
         nx = sp.x; ny = sp.y;
       }
       const cb = clampToBounds(nx, ny, tokenWorldR(t));
       nx = cb.x; ny = cb.y;
-      const start={x:S.drag.ox,y:S.drag.oy,under:S.drag.under};
-      if (blockedMove(start,nx,ny)) {
-        S._blockedMove = true;
-      } else {
-        S._blockedMove = false;
-        const anchor = (S.drag.group && S.drag.group[t.id]) || { x: t.x, y: t.y };
-        const dx = nx - anchor.x, dy = ny - anchor.y;
-        setPosition(t,nx,ny,start);
-        if (S.drag.group) {
-          for (const [gid, p0] of Object.entries(S.drag.group)) {
-            if (gid === t.id) continue;
-            const q = getToken(gid); if (!q) continue;
-            const cb2 = clampToBounds(p0.x + dx, p0.y + dy, tokenWorldR(q));
-            if(!blockedMove(p0,cb2.x,cb2.y))setPosition(q,cb2.x,cb2.y,p0);
-          }
+      const start={x:S.drag.ox,y:S.drag.oy,under:S.drag.under,size:t.size};
+      const moves=[[t,nx,ny,start]];
+      if (S.drag.group) {
+        const dx=nx-start.x, dy=ny-start.y;
+        for (const [gid,p0] of Object.entries(S.drag.group)) {
+          const q=getToken(gid);
+          if (!q || gid===t.id) continue;
+          const pos=clampToBounds(p0.x+dx,p0.y+dy,tokenWorldR(q));
+          moves.push([q,pos.x,pos.y,{...p0,size:q.size}]);
         }
       }
+      const hit=moves.find(([,x,y,from])=>blockedMove(from,x,y));
+      S._blockedMove=!!hit;
+      S.drag.obstruction=hit?{id:hit[0].id,x:hit[1],y:hit[2]}:null;
+      if (!S._blockedMove) for (const move of moves) setPosition(...move);
     }
     return true;
   }
@@ -8540,6 +8855,10 @@ function updateAt(w, alt) {
       S.draft.x2 = w.x; S.draft.y2 = w.y; return true;
     }
     if (S.draft.kind === 'wall') {
+      if (S.draft.block) {
+        S.draft.block=blockDraftAt(S.draft,w.x,w.y,alt);
+        return true;
+      }
       const sp = S.grid.snap ? snapPoint(w.x, w.y) : { x: w.x, y: w.y };
       S.draft.x2 = sp.x; S.draft.y2 = sp.y;
     } else {
@@ -8576,6 +8895,7 @@ function onMove(e) {
   if (S._lp && Math.hypot(p.x - S._lp.p.x, p.y - S._lp.p.y) > 10) cancelLongPress();
   const w = s2w(p.x, p.y);
   S.mouse = {
+    alt:e.altKey,touch:e.pointerType==='touch',
     x: p.x, y: p.y, wx: w.x, wy: w.y,
     inside: p.x >= 0 && p.y >= 0 && p.x <= W && p.y <= H,
   };
@@ -8590,6 +8910,7 @@ function onMove(e) {
 
   if(S.previewId)return;
   if (updateAt(w, e.altKey)) { draw(); return; }
+  if (S.tool==='block') draw();
 
   const prevCursor = canvas.style.cursor;
   if (S.tool === 'select') {
@@ -8768,7 +9089,10 @@ function onDrop(e) {
   const p = evPoint(e);
   const w = s2w(p.x, p.y);
   const t = tokenAt(w.x, w.y);
-  if (S.net.role==='player' && (!t || t.id!==S.net.tokenId))return;
+  if (S.net.role==='player') {
+    if (!isMine(t)) return;
+    if (t.id!==S.net.tokenId) select({type:'token',id:t.id});
+  }
   if (t) { assignAvatar(t, f); return; }
   importMap(f);
 }
@@ -8819,9 +9143,9 @@ function openCtxAt(cx, cy) {
   } else if (wl) {
     const head = document.createElement('div');
     head.className = 'ctx-title';
-    head.textContent = wl.door ? '门' : '墙体';
+    head.textContent = isBlock(wl)?'墙块 · '+blockLabel(wl):wl.door ? '门' : '墙体';
     body.appendChild(head);
-    body.appendChild(ctxBtn(wl.door ? '改回墙体（挡移动与视线）' : '切换为门（可通行/不挡视线）', () => {
+    if (!isBlock(wl)) body.appendChild(ctxBtn(wl.door ? '改回墙体（挡移动与视线）' : '切换为门（可通行/不挡视线）', () => {
       wl.door = !wl.door;
       draw(); autosave(); pushHistory(); renderScene();
       toast(wl.door ? '已设为门：可通行、不挡视线' : '已改回墙');
@@ -9655,7 +9979,7 @@ function tableGeometry(cut=false, axesOn=true, selected3D=null) {
     if(cut && base)continue;
     const x=(wall.x1+wall.x2)/2,y=(wall.y1+wall.y2)/2;
     const L=Math.hypot(wall.x2-wall.x1,wall.y2-wall.y1), a=Math.atan2(wall.y2-wall.y1,wall.x2-wall.x1);
-    const depth=Math.max(cell*.08,(wall.t||.3)*ppm);
+    const depth=isBlock(wall)?wallDepth(wall):Math.max(cell*.08,wallDepth(wall));
     if(wall.door) {
       for(const [xx,yy] of [[wall.x1,wall.y1],[wall.x2,wall.y2]]){
         box(xx,yy,base,depth,depth,cell*.9,oak,a);
@@ -10583,6 +10907,7 @@ const TOOL_ADVICE={
   cone:'从圆心向目标拖出扇形',
   measure:'从起点拖向终点测量距离',
   wall:'拖动画墙，阻挡移动与视线',
+  block:'点放方柱，拖出墙块 · 选中后拖角调整',
   prop:'点按地图放置装饰物',
   fog:'拖动笔刷揭开迷雾'
 };
@@ -10594,6 +10919,7 @@ function currentPiece(){
 }
 let barState='';
 function updateActionBar(){
+  renderOwnedBar();
   const t=currentPiece(), player=S.net.role==='player';
   const name=t && (t.name||'未命名'), hp=Number(t?.hp)||0, max=Number(t?.hpMax)||0;
   const editing=canActWithToken(t),drawing=S.tool!=='select';
@@ -11235,6 +11561,168 @@ function bindAudio() {
   });
 }
 
+/* 每枚棋子只属于一名玩家。席位的 tokenId 是首选棋子，玩家的
+ * S.net.tokenId 是本机当前操作对象，授权始终按棋子上的 owner 校验。 */
+function assignmentOptions(pid) {
+  const p=NET.players.get(pid), count=piecesFor(pid).length;
+  const empty=count>1?'解除全部':'未绑定棋子';
+  return '<option value="">'+empty+'</option>'+S.tokens.filter(t=>!t.hidden).map(t=>{
+    const other=t.owner && t.owner!==pid;
+    const note=other?' · 转自'+(NET.players.get(t.owner)?.name||'其他玩家'):count>1 && t.owner===pid && t.id!==p?.tokenId?' · 已分配':'';
+    return '<option value="'+esc(t.id)+'"'+(t.id===p?.tokenId?' selected':'')+'>'+esc((t.name||'棋子')+note)+'</option>';
+  }).join('');
+}
+function multiButton(pid) {
+  const count=piecesFor(pid).length;
+  return '<button class="multi-assign" type="button" data-multi="'+esc(pid)+'" title="给这名玩家分配多枚棋子">'+
+    (count>1?'多控 '+count:'多选分配')+'</button>';
+}
+function bindPlayer(pid,tokenId) {
+  const p=NET.players.get(pid);
+  if(!p || !tokenId)return assignPieces(pid,[]);
+  const ids=piecesFor(pid).map(t=>t.id);
+  // 下拉框更换主棋子时保留已分配的召唤物；选择已有棋子只改变首选项。
+  if(!ids.includes(tokenId)) {
+    const i=ids.indexOf(p.tokenId);
+    if(i<0)ids.push(tokenId);else ids[i]=tokenId;
+  }
+  return assignPieces(pid,ids,tokenId,true);
+}
+function assignPieces(pid,ids,preferred,transfer=false) {
+  const p=NET.players.get(pid);
+  if(S.net.role!=='gm' || !p || p.pending || p.audience)return false;
+  const selected=new Set(ids);
+  const chosen=[...selected].map(id=>getToken(id));
+  if(chosen.some(t=>!t || t.hidden || (!transfer && t.owner && t.owner!==pid)))return false;
+  const affected=new Set([pid]);
+  for(const t of piecesFor(pid))if(!selected.has(t.id))delete t.owner;
+  for(const t of chosen){
+    if(t.owner && t.owner!==pid)affected.add(t.owner);
+    t.owner=pid;
+  }
+  p.tokenId=selected.has(preferred)?preferred:selected.has(p.tokenId)?p.tokenId:chosen[0]?.id||'';
+  for(const key of affected) {
+    const info=NET.players.get(key);
+    if(!info)continue;
+    info.tokenId=firstPiece(key,info.tokenId)?.id||'';
+    // 显式撤回后不再自动带回旧角色。
+    info.lastCasts=[];
+    if(!S.settings.setup && info.online){
+      if(!info.tokenId)netSend('bind',{to:key,tokenId:''});
+      netFullFor(key,info.tokenId);
+    }
+  }
+  renderNetPlayers();renderPlayersPanel();renderPanel();draw();autosave();flushAutosave(true);
+  toast(chosen.length?'已给「'+p.name+'」分配 '+chosen.length+' 枚棋子':'已解除「'+p.name+'」的全部分配');
+  return true;
+}
+function pieceDisc(t) {
+  const icon=document.createElement('span');icon.className='piece-disc';
+  icon.style.backgroundColor=t.color||'#82bbae';icon.setAttribute('aria-hidden','true');
+  if(t.imgSrc && isImageSource(t.imgSrc)){
+    const img=new Image();img.alt='';img.src=t.imgSrc;icon.append(img);
+  }else icon.textContent=Array.from(t.name||'棋')[0];
+  return icon;
+}
+function openAssignment(pid) {
+  const player=NET.players.get(pid), room=S.net.room;
+  if(S.net.role!=='gm' || !player || player.pending || player.audience)return;
+  const dlg=$('#assignDialog'), list=$('#assignList'), search=$('#assignSearch');
+  const ok=$('#assignSave'), note=$('#assignNote');
+  const available=S.tokens.filter(t=>!t.hidden);
+  const checked=new Set(piecesFor(pid).map(t=>t.id));
+  const before=JSON.stringify([...checked].sort()), scene=activeTable.meta?.active;
+  $('#assignTitle').textContent='分配给「'+player.name+'」';
+  search.value='';note.textContent='勾选角色和召唤物。该玩家可逐个操作，并共享这些棋子的视野。';
+  const labels=new Map();
+  const refresh=()=>{
+    const query=search.value.trim().toLocaleLowerCase();
+    let shown=0;
+    for(const [id,{row,input,name}] of labels){
+      input.checked=checked.has(id);
+      row.classList.toggle('picked',input.checked);
+      row.hidden=!!query && !name.includes(query);
+      if(!row.hidden)shown++;
+    }
+    $('#assignEmpty').hidden=!!shown;
+    $('#assignEmpty').textContent=available.length?'没有匹配的棋子':'请先在地图上放置可见棋子';
+    $('#assignCount').textContent='已选 '+checked.size+' 枚';
+    $('#assignClear').disabled=!checked.size;
+    ok.textContent=checked.size?'确认分配':'解除全部';
+    ok.disabled=before===JSON.stringify([...checked].sort());
+  };
+  list.replaceChildren();
+  for(const [i,t] of available.entries()) {
+    const row=document.createElement('label'),input=document.createElement('input');
+    const name=document.createElement('strong'),details=document.createElement('small');
+    input.type='checkbox';input.value=t.id;input.disabled=!!t.owner && t.owner!==pid;
+    const title=t.name||'未命名';
+    name.textContent=title;input.setAttribute('aria-label',title);
+    details.textContent=input.disabled?'已分给 '+(NET.players.get(t.owner)?.name||'其他玩家'):
+      t.id===player.tokenId?'主棋子':(t.size||1)+' 格 · #'+(i+1);
+    row.className='assign-item'+(input.disabled?' unavailable':'');
+    row.append(pieceDisc(t),name,details,input);list.append(row);
+    labels.set(t.id,{row,input,name:title.toLocaleLowerCase()});
+    input.onchange=()=>{if(input.checked)checked.add(t.id);else checked.delete(t.id);refresh();};
+  }
+  search.oninput=refresh;
+  $('#assignClear').onclick=()=>{checked.clear();refresh();};
+  $('#assignCancel').onclick=()=>dlg.close();
+  ok.onclick=()=>{
+    if(room!==S.net.room || scene!==activeTable.meta?.active || before!==JSON.stringify(piecesFor(pid).map(t=>t.id).sort()) ||
+       !assignPieces(pid,[...checked],player.tokenId)){
+      note.textContent='分配情况已变化，请取消后重新打开。';ok.disabled=true;return;
+    }
+    dlg.close();
+  };
+  // 手机打开时不要弹出搜索键盘，给棋子列表留足空间。
+  dlg.onclose=()=>{
+    list.replaceChildren();search.oninput=null;ok.onclick=null;
+    $('#assignClear').onclick=$('#assignCancel').onclick=null;
+  };
+  search.autofocus=!smallScreen();
+  $('#assignCancel').autofocus=smallScreen();
+  refresh();dlg.showModal();
+}
+
+let ownedBarKey='';
+function renderOwnedBar() {
+  const bar=$('#ownedBar');
+  const tokens=S.net.role==='player' && !S.net.audience && !S.net.syncing && S.net.connected &&
+    !S.setupWait && !S.previewId ? piecesFor(S.net.pid) : [];
+  const on=tokens.length>1;
+  bar.hidden=!on;
+  if(!on){if(ownedBarKey)bar.replaceChildren();ownedBarKey='';return;}
+  const active=S.init.list.find(e=>e.id===S.init.activeId)?.tokenId;
+  const key=JSON.stringify([S.net.tokenId,active,tokens.map(t=>[t.id,t.name,t.color,t.imgSrc?netImgSig(t.imgSrc):'',canActWithToken(t)])]);
+  if(key===ownedBarKey)return;
+  ownedBarKey=key;
+  const label=document.createElement('span');label.textContent='我的棋子 '+tokens.length;
+  const scroll=document.createElement('div');scroll.className='owned-options';
+  const left=bar.querySelector('.owned-options')?.scrollLeft||0;
+  for(const t of tokens) {
+    const btn=document.createElement('button'), name=document.createElement('strong');
+    const selected=t.id===S.net.tokenId;
+    btn.type='button';btn.dataset.own=t.id;btn.setAttribute('aria-pressed',String(selected));
+    name.textContent=t.name||'未命名';btn.title='切换并定位「'+name.textContent+'」';
+    btn.append(pieceDisc(t),name);
+    if(t.id===active || !canActWithToken(t)){
+      const info=document.createElement('small');info.textContent=t.id===active?'行动':'等待';btn.append(info);
+    }
+    btn.onclick=()=>{
+      const q=getToken(t.id);
+      if(!isMine(q) || S.drag || S.setupWait || S.net.syncing)return;
+      setTool('select');select({type:'token',id:q.id});focusMyToken(q);
+      if(!canActWithToken(q))toast('已切换到「'+q.name+'」，请等待它的回合');
+    };
+    scroll.append(btn);
+  }
+  bar.replaceChildren(label,scroll);
+  scroll.scrollLeft=left;
+  const chosen=scroll.querySelector('[aria-pressed=true]');
+  if(chosen)chosen.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+
 /* Test the two services used by direct rooms. Run only on a button click.
    Use an isolated ID, do not join a room, and do not retain candidate addresses. */
 const directIceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
@@ -11334,7 +11822,7 @@ function directConnect(room, ready, deadline = 0) {
   const hostId = 'zsmap-v5-host-' + room;
   const prefix = 'zsmap-v5-player-';
   const links = new Map();
-  const state = NET.direct = { links, peer:null, closed:false, timer:0, retry:0, receipts:false, nextMove:0, pendingMove:null };
+  const state = NET.direct = { links, peer:null, closed:false, timer:0, retry:0, receipts:false, nextMove:0, pendingMoves:new Map() };
   const active = () => NET.direct === state && !state.closed;
   let started = false, signalled = false;
   S.net.brokerReady=false;joinProgress();
@@ -11600,14 +12088,13 @@ function finishAssignmentFocus(){
 /* Access belongs to the current room, never to the undo stack. */
 function reconcileBindings() {
   if(S.net.role!=='gm')return;
-  const owned=new Map();
   for(const t of S.tokens) {
     if(!t.owner)continue;
-    if(t.hidden || owned.has(t.owner) || NET.players.get(t.owner)?.audience) delete t.owner;
-    else owned.set(t.owner,t.id);
+    const p=NET.players.get(t.owner);
+    if(t.hidden || p?.audience || p?.pending) delete t.owner;
   }
   for(const [pid,info] of NET.players) {
-    const id=info.audience?'':owned.get(pid)||'';
+    const id=info.audience?'':firstPiece(pid,info.tokenId)?.id||'';
     if(id===info.tokenId)continue;
     info.tokenId=id;
     if(!S.settings.setup && info.online)netSend('bind',{to:pid,tokenId:id});
@@ -11619,16 +12106,15 @@ function reconcileBindings() {
     renderNetPlayers();renderPlayersPanel();
   }
 }
-function applyAssignment(value) {
+function applyAssignment(value,manual=false) {
   const t=getToken(value);
   const id=(!S.net.audience && t && !t.hidden && t.owner===S.net.pid)?t.id:'';
   if (S.net.tokenId!==id) {
     S.net.tokenId=id;
-    S.net.focusPending=smallScreen()?id:'';
-    if(NET.direct)NET.direct.pendingMove=null;
+    S.net.focusPending=!manual && smallScreen()?id:'';
     S.drag=null;S.group=[];S._editorKey='';
     S.selected=id?{type:'token',id}:null;
-    S.fog._mem=[];
+    if(!id)S.fog._mem=[];
     netSaveSession();
   }
   if(!id && S.selected?.type==='token') S.selected=null;
@@ -11660,7 +12146,8 @@ function migrateSeat(oldPid,newPid) {
   NET.players.delete(oldPid);
   const oldLink=NET.direct?.links.get(oldPid);
   if(oldLink){NET.direct.links.delete(oldPid);try{oldLink.close();}catch(_){}}
-  const token=S.tokens.find(t=>t.owner===newPid && !t.hidden);
+  const token=firstPiece(newPid,oldInfo.tokenId);
+  curInfo.lastCasts=oldInfo.lastCasts;
   curInfo.tokenId=curInfo.audience?'':token?.id||'';
   if(oldInfo.audience && oldInfo.pending===false && curInfo.audience)curInfo.pending=false;
   autosave();
@@ -11709,11 +12196,11 @@ function hostHello(msg) {
   }
   const pending=audience && !(prev?.audience && prev.pending===false);
   if(link)link.admitted=!pending;
-  const token=S.tokens.find(t=>t.owner===pid && !t.hidden);
-  if(audience && token)delete token.owner;
+  const token=firstPiece(pid,prev?.tokenId);
+  if(audience)for(const t of S.tokens)if(t.owner===pid)delete t.owner;
   const tokenId=audience?'':token?.id||'';
   const wasOnline=!!prev?.online;
-  NET.players.set(pid,{name,tokenId,audience,pending,online:true,lastSeen:Date.now(),lastCast:audience?null:prev?.lastCast});
+  NET.players.set(pid,{name,tokenId,audience,pending,online:true,lastSeen:Date.now(),lastCasts:audience?null:prev?.lastCasts});
   if(audience && token)autosave();
   else if(reclaimed)autosave();
   renderNetPlayers();renderPlayersPanel();
@@ -11772,8 +12259,17 @@ function refreshWaitState() {
   $('#bindOverlay p').textContent=copy[1];
 }
 function confirmClientState(st) {
-  const token=(st.tokens||[]).find(t=>t.owner===S.net.pid && !t.hidden);
-  applyAssignment(token?.id || '');
+  const mine=piecesFor(S.net.pid), keys=JSON.stringify(mine.map(t=>t.id).sort());
+  if(S.net.ownedKeys!==keys){
+    S.net.ownedKeys=keys;
+    S.fog._mem=[];
+  }
+  const turn=S.init.list.find(e=>e.id===S.init.activeId)?.tokenId;
+  const actor=getToken(turn), active=getToken(S.net.tokenId);
+  let id=isMine(active)?active.id:firstPiece(S.net.pid,st.primary)?.id;
+  if(S.settings.initLock && isMine(actor) && !S.drag && (S.net.prevTurn!==turn || !isMine(active)))id=turn;
+  S.net.prevTurn=turn;
+  applyAssignment(id || '');
   refreshWaitState();renderNetUI();
 }
 function rejectClientEdit(pid,reason) {
@@ -11865,9 +12361,9 @@ function netSend(t, extra) {
   // Consecutive key presses can straddle a broadcast already in flight.
   // Remember the most recent predicted position until the host has handled
   // that command. Only newer direct hosts advertise receipt support.
-  if (t==='move' && NET.direct?.receipts && S.net.role==='player' && extra.id===S.net.tokenId) {
+  if (t==='move' && NET.direct?.receipts && isMine(getToken(extra.id))) {
     payload.moveNo=++NET.direct.nextMove;
-    NET.direct.pendingMove={id:extra.id,number:payload.moveNo,at:performance.now()};
+    NET.direct.pendingMoves.set(extra.id,{number:payload.moveNo,at:performance.now()});
   }
   if(NET.direct && t==='hello')payload.mapReceipt=true;
   if (NET.direct) { NET.direct.send(payload); return; }
@@ -12067,6 +12563,7 @@ function netStateFor(pid, light) {
   const hidden = new Set(S.tokens.filter(t => t.hidden).map(t => t.id));
   const info=NET.players.get(pid);
   const limits=S.fog.on && !info?.audience;
+  if(info && !info.audience)st.primary=info.tokenId || '';
   const viewer=limits && link && makeSight(getToken(info?.tokenId));
   if(viewer){
     // With direct delivery, withhold names, positions, effects and initiative
@@ -12156,7 +12653,7 @@ function netFullFor(to, you) {
     return;
   }
   const info = NET.players.get(to) || {};
-  you=S.tokens.find(t=>t.owner===to && !t.hidden)?.id||'';
+  you=firstPiece(to,info.tokenId||you)?.id||'';
   if(info.audience)you='';
   info.tokenId=you;
   const delivery=mapDelivery(to,mp);
@@ -12169,20 +12666,24 @@ function netApplyState(st, mapSrc, mapName, mapVersion) {
   if (st.grid && typeof st.grid === 'object') mergeGrid(st.grid);
   if (st.settings) S.settings.initLock = !!st.settings.initLock;
   if (Array.isArray(st.tokens)) {
-    let predicted;
+    const predictions=new Map();
     if(NET.direct && S.net.role==='player') {
-      const conn=NET.direct, last=conn.pendingMove, id=S.net.tokenId;
+      const conn=NET.direct;
       conn.receipts=!!st.receipts;
-      const dragging=S.drag?.kind==='token' && S.drag.id===id;
-      const waiting=last && last.id===id && conn.receipts && st.receipts[id]<last.number && performance.now()-last.at<5000;
-      if (mapSrc===undefined && id && (waiting || dragging))predicted=getToken(id);
-      if(!waiting || mapSrc!==undefined)conn.pendingMove=null;
+      for(const [id,last] of conn.pendingMoves){
+        const waiting=mapSrc===undefined && conn.receipts && st.receipts[id]<last.number &&
+          performance.now()-last.at<5000 && st.tokens.some(t=>t.id===id && isMine(t));
+        if(waiting) predictions.set(id,getToken(id));
+        else conn.pendingMoves.delete(id);
+      }
+      if(mapSrc===undefined && S.drag?.kind==='token')predictions.set(S.drag.id,getToken(S.drag.id));
     }
     const oldImgs = new Map(S.tokens.map(t => [t.id, t.imgSrc || '']));
     let missImg = false;
     S.tokens = st.tokens.filter(t => t && t.id).map(t => {
       const c = Object.assign({}, t);
-      if(predicted && c.id===predicted.id && c.owner===S.net.pid){
+      const predicted=predictions.get(c.id);
+      if(predicted && isMine(c)){
         c.x=predicted.x;c.y=predicted.y;
         if(predicted.under && st.settings?.bridge)c.under=true;
         else delete c.under;
@@ -12423,19 +12924,20 @@ function renderPlayersPanel() {
   const now = Date.now();
   const rows = [...NET.players.entries()].map(([pid, p]) => {
     const on = linkAlive(pid, p);
-    const tk = S.tokens.find(t => t.owner === pid || t.id === p.tokenId);
+    const tk = firstPiece(pid,p.tokenId);
     return { pid, p, on, tk };
   }).sort((a, b) => (a.on === b.on ? 0 : a.on ? -1 : 1));
   const hint0 = $('#playersHint'); if (hint0) hint0.textContent = '在线 0 人';
   if (!rows.length) { list.innerHTML = '<div class="hint-row">还没有玩家加入。把房间码发给他们。</div>'; return; }
   list.innerHTML = rows.map(r => {
     if (r.p.pending) return '<div class="fp-row pending"><div class="who"><b>'+esc(r.p.name)+'</b><i>'+(r.on?'申请全图旁观':'已离线')+'</i></div>'+(r.on?spectatorActions(r.pid):'')+'</div>';
-    const opts = '<option value="">未绑定</option>' + S.tokens.map(t => '<option value="' + esc(t.id) + '"' + (r.tk && r.tk.id === t.id ? ' selected' : '') + '>' + esc(t.name || '棋子') + '</option>').join('');
+    const opts=assignmentOptions(r.pid);
+    const names=piecesFor(r.pid).map(t=>t.name||'未命名').join('、');
     return '<div class="fp-row' + (r.on ? '' : ' off') + '" data-pid="' + r.pid + '">' +
       '<span class="dot"></span><div class="who"><b>' + esc(r.p.name || '玩家') +
       (r.p.audience ? ' <span class="badge">观众</span>' : '') + '</b><i>' +
-      (r.on ? '在线' : '离线') + (r.p.audience?' · 全图视野':r.tk ? (' · 棋子：' + esc(r.tk.name || '未命名')) : ' · 未绑定棋子') +
-      '</i></div>' + (r.p.audience ? '' : '<select class="bind-sel" data-bind="' + r.pid + '" title="绑定棋子">' + opts + '</select>') +
+      (r.on ? '在线' : '离线') + (r.p.audience?' · 全图视野':r.tk ? (' · ' + esc(names)) : ' · 未绑定棋子') +
+      '</i></div>' + (r.p.audience ? '' : '<select class="bind-sel" data-bind="' + r.pid + '" title="更换主棋子">' + opts + '</select>'+multiButton(r.pid)) +
       '<button class="kick" data-kick="' + r.pid + '">踢出</button></div>';
   }).join('');
   list.querySelectorAll('[data-kick]').forEach(b => b.addEventListener('click', () => kickPlayer(b.dataset.kick)));
@@ -12458,7 +12960,7 @@ function togglePlayersPanel() {
   const panel = $('#playersPanel'); if (!panel) return;
   if (panel.hidden) {
     panel.hidden = false;
-    panel.style.left = '16px';
+    panel.style.left = Math.min(16,Math.max(0,(innerWidth-panel.offsetWidth)/2))+'px';
     panel.style.top = '86px';
     renderPlayersPanel();
   } else panel.hidden = true;
@@ -12526,7 +13028,7 @@ function netReceive(msg) {
       const source=NET.direct?.links.get(msg.from);
       if(source && Number.isSafeInteger(msg.moveNo) && msg.moveNo>0)source.handledMove=msg.moveNo;
       const t = getToken(msg.id);
-      if (!t || t.owner !== msg.from || t.hidden || known.tokenId!==t.id) {rejectClientEdit(msg.from,'assignment');return;}
+      if (!ownsPiece(t,msg.from)) {rejectClientEdit(msg.from,'assignment');return;}
       const nx = Number(msg.x), ny = Number(msg.y);
       if (!isFinite(nx) || !isFinite(ny)) {rejectClientEdit(msg.from,'position');return;}
       const turn = initEntryForToken(t.id);
@@ -12543,17 +13045,16 @@ function netReceive(msg) {
       logMove(t, ox, oy);
       S._editorKey='';autosave(); pushHistory();renderPanel();draw();
     } else if (msg.t === 'profile') {
-      const t = S.tokens.find(x => x.owner === msg.from);
-      if (t) {
-        if (msg.name != null) t.name = String(msg.name).slice(0, 24);
-        if (isImageSource(msg.imgSrc) && msg.imgSrc.length<2500000) t.imgSrc = msg.imgSrc;
-        const e = (S.init.list || []).find(x => x.tokenId === t.id);
-        if (e) e.name = t.name;
-        S._editorKey='';renderPanel();draw();autosave();pushHistory();
-      }
+      const t = getToken(msg.id ?? known.tokenId);
+      if (!ownsPiece(t,msg.from)) {rejectClientEdit(msg.from,'assignment');return;}
+      if (msg.name != null) t.name = String(msg.name).slice(0, 24);
+      if (isImageSource(msg.imgSrc) && msg.imgSrc.length<2500000) t.imgSrc = msg.imgSrc;
+      const e = initEntryForToken(t.id);
+      if (e) e.name = t.name;
+      S._editorKey='';renderPanel();draw();autosave();pushHistory();
     } else if (msg.t === 'vitals') {
       const t = getToken(msg.id);
-      if (!t || t.owner !== msg.from || t.hidden || known.tokenId!==t.id) {rejectClientEdit(msg.from,'assignment');return;}
+      if (!ownsPiece(t,msg.from)) {rejectClientEdit(msg.from,'assignment');return;}
       const turn=initEntryForToken(t.id);
       if(S.settings.initLock&&turn&&turn.id!==S.init.activeId){rejectClientEdit(msg.from,'notTurn');return;}
       const ox = Number(t.hp) || 0, om = Number(t.hpMax) || 0;
@@ -12625,7 +13126,7 @@ function netReceive(msg) {
       if (!msg.to || msg.to === S.net.pid) {
         if (!msg.tokenId) applyAssignment('');
         else if(getToken(msg.tokenId)?.owner!==S.net.pid)return;
-        else applyAssignment(msg.tokenId);
+        else if(!isMine(getToken(S.net.tokenId))) applyAssignment(msg.tokenId);
         netSaveSession();
         $('#bindOverlay').hidden = S.net.audience || !!S.net.tokenId;
         if (S.net.tokenId && getToken(S.net.tokenId)) select({ type: 'token', id: S.net.tokenId });
@@ -12635,8 +13136,8 @@ function netReceive(msg) {
     } else if (msg.t === 'who') {
       netSend('hello', { rejoin: true, heartbeat:!!NET.direct, audience: !!S.net.audience });
     } else if (msg.t === 'profile') {
-      const t = S.tokens.find(x => x.owner === msg.from);
-      if (t) {
+      const t = msg.id ? getToken(msg.id) : firstPiece(msg.from);
+      if (ownsPiece(t,msg.from)) {
         if (msg.name != null) t.name = String(msg.name).slice(0, 24);
         if (isImageSource(msg.imgSrc) && msg.imgSrc.length<2500000) t.imgSrc = msg.imgSrc;
         renderTokens(); renderInit(); draw(); autosave();
@@ -12664,39 +13165,9 @@ function renderNetPlayers() {
       rows.push('<div class="net-player"><span class="nm">' + esc(info.name) + '</span><span class="badge aud">观众</span><span class="hint">全图视野</span></div>');
       continue;
     }
-    const opts = ['<option value="">未绑定棋子</option>'].concat(S.tokens.map(t =>
-      '<option value="' + esc(t.id) + '"' + (info.tokenId === t.id ? ' selected' : '') + '>' + esc(t.name || '棋子') + '</option>'
-    )).join('');
-    rows.push('<div class="net-player"><span class="nm">' + esc(info.name) + '</span><span class="badge">玩家</span><select data-pid="' + esc(pid) + '">' + opts + '</select></div>');
+    rows.push('<div class="net-player"><span class="nm">'+esc(info.name)+'</span><select title="更换主棋子" data-pid="'+esc(pid)+'">'+assignmentOptions(pid)+'</select>'+multiButton(pid)+'</div>');
   }
   box.innerHTML = rows.join('');
-}
-
-function bindPlayer(pid, tokenId) {
-  if (S.net.role !== 'gm') return;
-  const info = NET.players.get(pid);
-  if (!info || info.audience) return;
-  tokenId = String(tokenId || '');
-  if (tokenId) {
-    const t = getToken(tokenId);
-    if (!t) return;
-    for (const [op, oi] of NET.players.entries()) {
-      if (op !== pid && oi.tokenId === tokenId) { oi.tokenId = ''; oi.lastCast=null; netSend('bind', { to: op, tokenId: '' }); }
-    }
-    for (const q of S.tokens) { if (q.owner === pid && q.id !== tokenId) q.owner = null; }
-    t.owner = pid; t.hidden = false;
-  }
-  const old = getToken(info.tokenId);
-  if (old && old.owner === pid && old.id !== tokenId) old.owner = null;
-  info.tokenId = tokenId;
-  const assigned=getToken(tokenId);
-  info.lastCast=assigned?{key:castKey(assigned),name:assigned.name||'未命名'}:null;
-  if(!S.settings.setup) {
-    if(!tokenId)netSend('bind',{to:pid,tokenId:''});
-    netFullFor(pid, tokenId);
-  }
-  renderNetPlayers(); renderPanel(); draw(); autosave();flushAutosave(true);
-  toast(tokenId ? ('已绑定「' + (getToken(tokenId).name || '棋子') + '」') : '已解除绑定');
 }
 
 function netApplyRole() {
@@ -12988,6 +13459,7 @@ function bindUI() {
   if (wallDoor) wallDoor.addEventListener('change', () => {
     const w = (S.selected && S.selected.type === 'wall') ? getWall(S.selected.id) : null;
     if (!w) return;
+    if (isBlock(w)) return;
     w.door = wallDoor.checked;
     draw(); autosave(); pushHistory(); renderScene();
     toast(w.door ? '已设为门：可通行、不挡视线' : '已改回墙');
@@ -13000,7 +13472,7 @@ function bindUI() {
     S.wallT = v;
     if (S.selected && S.selected.type === 'wall') {
       const w = getWall(S.selected.id);
-      if (w) w.t = v;
+      if (w && !isBlock(w)) w.t = v;
     }
     draw(); autosave(); pushHistory(); renderScene();
   });
@@ -13115,7 +13587,7 @@ function bindUI() {
       t.imgSrc = AVA_CROP.prev.imgSrc || '';
       t.imgRaw = AVA_CROP.prev.imgRaw || '';
       t.avaCrop = AVA_CROP.prev.avaCrop || null;
-      if (S.net.role === 'player' && t.id === S.net.tokenId) netSend('profile', { imgSrc: t.imgSrc });
+      if (isMine(t)) netSend('profile', { id:t.id, name:t.name, imgSrc:t.imgSrc });
       renderTokens(); draw(); autosave();
     }
     AVA_CROP.token = null; AVA_CROP.img = null;
@@ -13127,7 +13599,7 @@ function bindUI() {
       t.imgRaw = AVA_CROP.rawSrc || t.imgRaw || '';
       t.avaCrop = Object.assign({}, AVA_CROP.crop);
       t.imgSrc = renderAvatarCrop(im, t.avaCrop);
-      if (S.net.role === 'player' && t.id === S.net.tokenId) netSend('profile', { imgSrc: t.imgSrc });
+      if (isMine(t)) netSend('profile', { id:t.id, name:t.name, imgSrc:t.imgSrc });
       S._editorKey = '';
       renderPanel(); draw(); autosave(); pushHistory();
       toast('头像位置已应用');
@@ -13183,6 +13655,10 @@ function bindUI() {
   $('#btnNetCreate').addEventListener('click', () => startNet('gm'));
   $('#btnNetJoin').addEventListener('click', () => startNet('player', ($('#netJoinAs') || {}).value === 'audience'));
   const np = $('#netPlayers');
+  for(const host of [np,$('#playersList')])host.addEventListener('click',e=>{
+    const button=e.target.closest('[data-multi]');
+    if(button)openAssignment(button.dataset.multi);
+  });
   if (np) np.addEventListener('change', (e) => {
     const sel = e.target.closest('select[data-pid]');
     if (sel) bindPlayer(sel.dataset.pid, sel.value);
@@ -13594,7 +14070,7 @@ function bindKeys() {
         const th = viewRot(), cs = Math.cos(th), sn = Math.sin(th);
         let nx = t.x + (dx * cs + dy * sn) * S.grid.ppm;
         let ny = t.y + (-dx * sn + dy * cs) * S.grid.ppm;
-        if (S.grid.snap) { const sp = snapPoint(nx, ny); nx = sp.x; ny = sp.y; }
+        if (S.grid.snap) { const sp = snapPiece(t,nx,ny,true); nx = sp.x; ny = sp.y; }
         if (!canActWithToken(t)) { toast('还没轮到你行动'); return; }
         const ox = t.x, oy = t.y;
         if (!moveTokenTo(t, nx, ny)) { syncTokenPos(t, true); return; }
@@ -13631,6 +14107,7 @@ function bindKeys() {
     else if (k === 'f') setTool('cone');
     else if (k === 'm') setTool('measure');
     else if (k === 'w') setTool('wall');
+    else if (k === 'b') setTool('block');
     else if (k === 'g') { S.grid.show = !S.grid.show; $('#gridShow').checked = S.grid.show; draw(); autosave(); pushHistory(); }
   });
   window.addEventListener('keyup', e => {
@@ -13690,6 +14167,7 @@ window.__TRPG_API = { tokensInArea, hitNames, labelRects: () => LAST_LABELS, add
   netSession: () => netLoadSession() };
 if (new URLSearchParams(location.search).get('test')==='1') {
   window.__TRPG_API.observeReceived = fn => { NET.inspect=fn; };
+  Object.assign(window.__TRPG_API,{sweepsWall,wallOccupies,blockedMove});
 }
 init();
 })();
